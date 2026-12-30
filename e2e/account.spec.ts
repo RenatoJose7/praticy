@@ -142,6 +142,19 @@ test("avisa um erro com print, e ele chega ao painel", async ({ page, site }, in
   await expect(page.getByRole("button", { name: "Reabrir" }).first()).toBeVisible();
 });
 
+test("a roupa escolhida na Conta veste o mascote nas outras telas", async ({
+  page,
+  site,
+}, info) => {
+  await enter(page, site, `roupa-${info.project.name}@example.test`);
+  await page.goto(`${site.origin}/academy/conta`);
+  await page.getByText("Pirata", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Pirata" })).toBeChecked();
+  await expectAccessible(page);
+  await page.goto(`${site.origin}/academy/`);
+  await expect(page.locator('.rig img[src*="pirate-hat"]').first()).toBeVisible();
+});
+
 test("o servidor só entrega arquivos das aplicações", async ({ request, site }) => {
   for (const path of [
     "/academy/%2e%2e%2f%2e%2e%2fpackage.json",

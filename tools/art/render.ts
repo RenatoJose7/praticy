@@ -1,4 +1,5 @@
-// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people|builder|icon]
+// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people|builder|outfits|icon]
+// Uma roupa só: pnpm art outfits pirate. Rápido, para olhar: acrescente --rascunho.
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { FLOOR_W, NEAR, PERSON, PROPS, STAGE } from "../../apps/stories/src/map/layout.ts";
@@ -194,9 +195,10 @@ if (!only || only === "character")
         save(characterFolder, `${name}.webp`, await (await page()).evaluate(renderShader, args));
       })(),
     );
-/** Obra: peças da roupa de trabalho e engrenagens. O último número é a cor (`uTint`). */
+/** Peças da obra e roupas completas. O último número é a cor ou a roupa (`uTint`). */
+const extras: [part: number, name: string, tint: number][] = [];
 if (!only || only === "character" || only === "builder")
-  for (const [part, name, tint] of [
+  extras.push(
     [11, "overalls", 0],
     [12, "helmet-yellow", 0],
     [12, "helmet-white", 1],
@@ -208,25 +210,41 @@ if (!only || only === "character" || only === "builder")
     [17, "mug", 0],
     [18, "gear-yellow", 0],
     [18, "gear-blue", 2],
-  ] as [number, string, number][])
-    jobs.push(
-      (async () => {
-        const w = quick ? 360 : 600;
-        const args = {
-          shader,
-          ints: { uPart: part, uTint: tint },
-          floats: { uWindow: whole },
-          w,
-          h: w,
-          n: quick ? 1 : 3,
-        };
-        save(
-          part === 18 ? landscapeFolder : characterFolder,
-          `${name}.webp`,
-          await (await page()).evaluate(renderShader, args),
-        );
-      })(),
-    );
+  );
+const one = process.argv[3];
+const OUTFITS = "chef detective astronaut pajama pirate wizard king caipira".split(" ");
+if (!only || only === "character" || only === "outfits")
+  extras.push(
+    ...OUTFITS.flatMap((name, i): typeof extras =>
+      !one || one.startsWith("--") || one === name
+        ? [
+            [19, `${name}-wear`, i],
+            [20, `${name}-hat`, i],
+          ]
+        : [],
+    ),
+  );
+for (const [part, name, tint] of extras)
+  jobs.push(
+    (async () => {
+      const w = quick ? 360 : 600;
+      // Peça e roupa fixas no código: o compilador descarta o resto do desenho.
+      const args = {
+        shader: shader
+          .replace("uniform int uPart;", `const int uPart = ${part};`)
+          .replace("uniform int uTint;", `const int uTint = ${tint};`),
+        floats: { uWindow: whole },
+        w,
+        h: w,
+        n: quick ? 1 : 3,
+      };
+      save(
+        part === 18 ? landscapeFolder : characterFolder,
+        `${name}.webp`,
+        await (await page()).evaluate(renderShader, args),
+      );
+    })(),
+  );
 if (!only || only === "stage" || only === "people") jobs.push(...stageJobs(only === "people"));
 if (!only || only === "landscape")
   for (const [name, options] of Object.entries<LandscapeOptions>({
