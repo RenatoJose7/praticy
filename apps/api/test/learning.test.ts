@@ -111,6 +111,7 @@ describe("Stories", () => {
     // O painel lembra a palavra consultada e conta o dia, sem criar aula nem domínio.
     const plan = await today(leo);
     expect(plan.words).toEqual([{ term: "figure out", pt: "descobrir, entender" }]);
+    expect(plan.wordCount).toBe(1);
     expect(plan.recent).toHaveLength(1);
     expect(plan.completed).toBe(0);
   });

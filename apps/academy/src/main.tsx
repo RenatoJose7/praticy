@@ -11,10 +11,16 @@ import { Report } from "./report.tsx";
 import { AccountSkeleton, LessonSkeleton, ReportSkeleton, TodaySkeleton } from "./skeletons.tsx";
 import { Today } from "./today.tsx";
 
-const inside = (page: (me: Me) => ReactNode, skeleton: ReactNode) => (
-  <SessionGate loading={<AppFrame app="academy">{skeleton}</AppFrame>}>
+const inside = (page: (me: Me) => ReactNode, skeleton: ReactNode, wide = false) => (
+  <SessionGate
+    loading={
+      <AppFrame app="academy" wide={wide}>
+        {skeleton}
+      </AppFrame>
+    }
+  >
     {(me) => (
-      <AppFrame app="academy" me={me}>
+      <AppFrame app="academy" me={me} wide={wide}>
         {page(me)}
       </AppFrame>
     )}
@@ -67,6 +73,7 @@ mountApp(
           <Today me={me} />
         ),
         <TodaySkeleton />,
+        true,
       )}
     </Route>
   </Switch>,

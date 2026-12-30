@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { PlacementResult } from "./placement.ts";
 import type { LanguageNote } from "./stories.ts";
 
 export type PublicExercise = {
@@ -46,6 +47,10 @@ export type StudyPlan = {
   recent: string[];
   /** Consultadas nas histórias, da mais nova para a mais antiga. */
   words: LookedUpWord[];
+  /** Total de palavras diferentes já consultadas; `words` traz só as últimas. */
+  wordCount: number;
+  /** Onde as aulas começam, pelo teste de nível. `null` antes dele. */
+  start: PlacementResult["start"] | null;
   /** `unavailable`: o teste ainda não foi publicado. */
   placement: "unavailable" | "pending" | "skipped" | "done";
 };

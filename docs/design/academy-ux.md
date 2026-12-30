@@ -40,14 +40,15 @@ Quatro destinos fixos: Hoje, Curso, Vocabulário, Progresso. No celular, barra i
 
 O motivo aparece só quando há um, em uma linha, com link para a evidência.
 
-**Como está no código (29/12/2026, `apps/academy/src/today.tsx` e `trail.tsx`):**
+**Como está no código (30/12/2026, `apps/academy/src/today.tsx` e `trail.tsx`):** três colunas a partir de 1024 px. Abaixo disso, uma só, na ordem abaixo.
 
-1. Semana de segunda a domingo, com os dias em que houve estudo ou consulta. Dia vazio não é cobrado.
-2. Próxima aula em destaque, com objetivo e motivo, e o personagem sobre a paisagem.
+1. **Esquerda, quem estuda:** mascote com a roupa escolhida, nome, ponto de partida do teste de nível, total de palavras consultadas e semana de segunda a domingo, com os dias em que houve estudo ou consulta. Dia vazio não é cobrado.
+2. **Centro, o que fazer:** convite ao teste de nível, enquanto não for feito nem pulado, e a próxima aula em destaque, com objetivo e motivo.
 3. "Se sobrar tempo": as outras aulas sugeridas.
 4. "Seu caminho": trilha das unidades de A1 ou B1 sobre a paisagem (`trail.webp`, que se repete na vertical). Concluída: verde com sinal de feito. Atual: azul. Prevista: tracejada e não abre. Os nomes estão em `course.ts` e vêm do currículo.
-5. "Você lembra?": até 6 palavras consultadas nas histórias, com a tradução escondida. Não gera evidência.
-6. História em andamento.
+5. **Direita, o resto:** história em andamento.
+6. "Você lembra?": até 6 palavras consultadas nas histórias, com a tradução escondida. Não gera evidência.
+7. "Novidades": as três mais novas de `news.ts`, escritas à mão a cada entrega.
 
 Falta: sessão com vários blocos seguidos, duração ajustável na tela, retomar a aula no exercício exato e link do motivo para a evidência.
 

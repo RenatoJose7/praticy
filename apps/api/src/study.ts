@@ -60,7 +60,8 @@ export function studyRoutes(
       .filter((e) => e.type === "lexicon.lookup")
       .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt))
       .flatMap((e) => e.targets.map((t) => t.id));
-    return [...new Set(ids)].flatMap((id) => senses.get(id) ?? []).slice(0, WORDS_SHOWN);
+    const words = [...new Set(ids)].flatMap((id) => senses.get(id) ?? []);
+    return { words: words.slice(0, WORDS_SHOWN), wordCount: words.length };
   };
 
   api.get("/study/today", account, async (c) => {
@@ -72,7 +73,8 @@ export function studyRoutes(
     const skipped = onboarding?.steps.includes("placement_skipped");
     return c.json({
       ...recommend(infos, events, new Date(), onboarding?.placement?.start),
-      words: wordsOf(events),
+      ...wordsOf(events),
+      start: onboarding?.placement?.start ?? null,
       placement: !onboarding
         ? "unavailable"
         : onboarding.placement
