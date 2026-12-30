@@ -44,6 +44,9 @@ export function Lines({
   });
 }
 
+/** Aberto na última linha visível, o significado ficaria escondido abaixo da caixa. */
+const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "nearest" });
+
 function Line({
   speaker,
   tokens,
@@ -108,7 +111,7 @@ function Line({
       </button>
       {all && <WordList id={list} tokens={tokens} glosses={glosses} />}
       {gloss && (
-        <div role="status" className="rounded-control bg-tint px-4 py-3">
+        <div ref={reveal} key={open} role="status" className="rounded-control bg-tint px-4 py-3">
           <p>
             <strong lang="en">{gloss.term}</strong>: {gloss.pt}
           </p>

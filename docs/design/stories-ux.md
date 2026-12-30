@@ -39,6 +39,7 @@ O detalhe mostra premissa, duração, nível, gêneros e avisos genéricos. **N�
 - Texto aparece por frase; um toque mostra tudo. Efeito de digitação é opcional.
 - Expressão é selecionada **inteira** ao tocar em qualquer palavra.
 - O cartão não cobre a frase consultada.
+- A história rola dentro da própria caixa; cena, lugares e opções ficam no lugar. Cena nova começa do alto e resposta nova vem à vista sozinha.
 - Voz: aparece a transcrição **editável** antes do envio.
 - Antes de ação importante vinda de texto livre, a própria cena confirma: "So you want me to call him?"
 
