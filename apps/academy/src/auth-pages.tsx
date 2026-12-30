@@ -48,14 +48,14 @@ function AuthLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="relative isolate grid min-h-dvh items-start sm:place-items-center sm:p-6 lg:p-10">
+    <div className="relative isolate grid min-h-dvh place-items-center p-3 sm:p-6 lg:p-10">
       <div
         aria-hidden="true"
         style={cover(backdrop)}
-        className="fixed inset-0 -z-10 hidden bg-cover bg-center sm:block"
+        className="fixed inset-0 -z-10 bg-cover bg-center"
       />
-      <div className="grid w-full max-w-md gap-2 bg-surface p-3 sm:rounded-[36px] lg:min-h-[min(46rem,calc(100dvh-5rem))] lg:max-w-5xl lg:grid-cols-[1fr_1.05fr]">
-        <aside className="relative isolate flex flex-row-reverse items-end justify-end gap-4 overflow-hidden rounded-panel p-4 lg:flex-col lg:items-stretch lg:justify-between lg:p-6">
+      <div className="grid w-full max-w-md gap-2 rounded-[36px] bg-surface p-3 lg:min-h-[min(46rem,calc(100dvh-5rem))] lg:max-w-5xl lg:grid-cols-[1fr_1.05fr]">
+        <aside className="relative isolate flex flex-row-reverse items-end justify-end gap-3 overflow-hidden rounded-panel p-3 sm:gap-4 sm:p-4 lg:flex-col lg:items-stretch lg:justify-between lg:p-6">
           <div
             aria-hidden="true"
             style={cover(landscape)}
@@ -73,7 +73,7 @@ function AuthLayout({
           <Character
             pose={pose}
             mood={mood}
-            className="w-24 shrink-0 lg:mx-auto lg:w-full lg:max-w-80"
+            className="w-20 shrink-0 sm:w-24 lg:mx-auto lg:w-full lg:max-w-80"
           />
         </aside>
         <main className="grid content-center px-3 py-6 sm:px-6 lg:px-12 lg:py-10">
