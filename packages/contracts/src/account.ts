@@ -89,3 +89,7 @@ export type FlagKey = z.infer<typeof FlagKey>;
 export const Flags = z.record(FlagKey, z.boolean());
 export type Flags = z.infer<typeof Flags>;
 export const SetFlagRequest = z.strictObject({ value: z.boolean() });
+
+export const AccountLookup = z.strictObject({ email: Email });
+export const AccountBlock = z.strictObject({ id: z.uuid(), blocked: z.boolean() });
+export type ManagedAccount = z.infer<typeof AccountBlock> & { displayName: string };

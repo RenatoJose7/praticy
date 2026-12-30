@@ -1,4 +1,9 @@
-import type { AttemptResult, PlacementResult, ProblemReport } from "@praticy/contracts";
+import type {
+  AttemptResult,
+  ManagedAccount,
+  PlacementResult,
+  ProblemReport,
+} from "@praticy/contracts";
 import {
   type AccountRow,
   type NewEvent,
@@ -28,6 +33,12 @@ export function createStore(t: Transport): Store {
     },
     async updatePreferences(p_user, p_patch) {
       await t.rpc("update_preferences", { p_user, p_patch });
+    },
+    async findManagedAccount(p_actor, p_email) {
+      return (await t.rpc("find_managed_account", { p_actor, p_email })) as ManagedAccount | null;
+    },
+    async setAccountBlocked(p_actor, p_user, p_blocked) {
+      return (await t.rpc("set_account_blocked", { p_actor, p_user, p_blocked })) === true;
     },
     async setFlag(p_actor, p_key, p_value) {
       await t.rpc("set_flag", { p_actor, p_key, p_value });
