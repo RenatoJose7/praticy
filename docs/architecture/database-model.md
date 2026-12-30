@@ -1,6 +1,6 @@
 # Modelo de dados
 
-**Responsabilidade:** modelo conceitual e lógico. **Existe:** identidade e operação ([0001](../../packages/database/migrations/0001_identity.sql)); eventos, respostas e partidas ([0002](../../packages/database/migrations/0002_learning_and_stories.sql)). Na 0002, o retrato da partida fica em `playthrough.state`, sem tabela `save_snapshot`, e o texto escrito no jogo fica em `narrative_action.payload`. O restante entra com a fase que o usa.
+**Responsabilidade:** modelo conceitual e lógico. **Existe:** identidade e operação ([0001](../../packages/database/migrations/0001_identity.sql)); eventos, respostas e partidas ([0002](../../packages/database/migrations/0002_learning_and_stories.sql)); avisos de erro ([0003](../../packages/database/migrations/0003_problem_reports.sql)). Na 0002, o retrato da partida fica em `playthrough.state`, sem tabela `save_snapshot`, e o texto escrito no jogo fica em `narrative_action.payload`. O restante entra com a fase que o usa.
 
 ## 1. Princípios
 
@@ -85,6 +85,7 @@ Evidências, relacionamentos e fatos ficam em `save_snapshot.state`. Normalizá-
 | `deletion_ledger` | id da conta apagada, data. Usado após restaurar backup |
 | `content_release` | pacote, versão, publicado_por, publicado_em |
 | `content_report` | exercício ou cena, motivo, estado |
+| `problem_report` | user_id, description, page, device, screenshot (JPEG em base64), resolved_at. Só a administração lê, por função |
 | `audit_log` | ator, ação, alvo, metadados sem conteúdo sensível |
 | `consent` | user_id, finalidade, versão do texto, data |
 | `feature_flag` | chave, valor |
@@ -135,6 +136,7 @@ Esta tabela é a **referência única** de prazos.
 | Diálogos do jogo | 90 dias após o último acesso à partida | Contexto; **retomar não depende deles**, só do retrato |
 | Conversas com o tutor | 90 dias, com resumo pedagógico | Contexto |
 | Registros técnicos e IP | 30 dias | Segurança |
+| Avisos de erro e prints | 90 dias | Corrigir defeitos |
 | Consumo de IA por pedido | 90 dias; depois total por mês | Custo |
 | Auditoria administrativa | 24 meses | Responsabilização |
 | Incidentes de dados | 5 anos | Resolução CD/ANPD 15/2024 |

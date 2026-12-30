@@ -44,6 +44,25 @@ export function AppFrame({ app, me, children }: FrameProps) {
       <main id="conteudo" className="mx-auto max-w-4xl overflow-x-clip px-4 py-10">
         {children}
       </main>
+      {location.pathname !== REPORT_PAGE && (
+        <footer className="mx-auto max-w-4xl px-4 pb-8 text-center">
+          <ReportLink>Achou um erro? Avise a gente</ReportLink>
+        </footer>
+      )}
     </>
+  );
+}
+
+const REPORT_PAGE = "/academy/avisar";
+
+/** Leva ao aviso de erro e conta de que tela a pessoa veio. */
+export function ReportLink({ children }: { children: ReactNode }) {
+  return (
+    <a
+      href={`${REPORT_PAGE}?de=${encodeURIComponent(location.pathname)}`}
+      className="inline-flex min-h-11 items-center font-bold"
+    >
+      {children}
+    </a>
   );
 }

@@ -1,4 +1,4 @@
-// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people|icon]
+// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people|builder|icon]
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { FLOOR_W, NEAR, PERSON, PROPS, STAGE } from "../../apps/stories/src/map/layout.ts";
@@ -192,6 +192,39 @@ if (!only || only === "character")
           n: quick ? 1 : 3,
         };
         save(characterFolder, `${name}.webp`, await (await page()).evaluate(renderShader, args));
+      })(),
+    );
+/** Obra: peças da roupa de trabalho e engrenagens. O último número é a cor (`uTint`). */
+if (!only || only === "character" || only === "builder")
+  for (const [part, name, tint] of [
+    [11, "overalls", 0],
+    [12, "helmet-yellow", 0],
+    [12, "helmet-white", 1],
+    [12, "helmet-blue", 2],
+    [13, "mustache", 0],
+    [14, "boots", 0],
+    [15, "wrench", 0],
+    [16, "hammer", 0],
+    [17, "mug", 0],
+    [18, "gear-yellow", 0],
+    [18, "gear-blue", 2],
+  ] as [number, string, number][])
+    jobs.push(
+      (async () => {
+        const w = quick ? 360 : 600;
+        const args = {
+          shader,
+          ints: { uPart: part, uTint: tint },
+          floats: { uWindow: whole },
+          w,
+          h: w,
+          n: quick ? 1 : 3,
+        };
+        save(
+          part === 18 ? landscapeFolder : characterFolder,
+          `${name}.webp`,
+          await (await page()).evaluate(renderShader, args),
+        );
       })(),
     );
 if (!only || only === "stage" || only === "people") jobs.push(...stageJobs(only === "people"));

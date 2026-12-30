@@ -21,6 +21,7 @@ import type { AppDeps } from "./deps.ts";
 import { ApiError } from "./errors.ts";
 import { limitAttempts, readBody, requireOrigin } from "./http.ts";
 import { finishDeletions } from "./maintenance.ts";
+import { reportRoutes } from "./reports.ts";
 import { reviewRoutes } from "./reviews.ts";
 import {
   clearSession,
@@ -79,12 +80,13 @@ export function createApp(deps: AppDeps) {
     c.header("cache-control", "no-store");
   });
   api.use(requireOrigin(deps.origin));
-  api.use(
+  const upTo = (kilobytes: number) =>
     bodyLimit({
-      maxSize: 64 * 1024,
+      maxSize: kilobytes * 1024,
       onError: () => new ApiError("VALIDATION_FAILED").toResponse(),
-    }),
-  );
+    });
+  const [common, withImage] = [upTo(64), upTo(800)];
+  api.use((c, next) => (c.req.path === "/api/v1/reports" ? withImage(c, next) : common(c, next)));
 
   api.get("/config", async (c) => {
     const flags = await deps.store.readFlags();
@@ -202,6 +204,7 @@ export function createApp(deps: AppDeps) {
 
   // Administração --------------------------------------------------------
   const admin = requireRole("admin");
+  reportRoutes(api, deps, account, admin);
   api.get("/admin/flags", account, admin, async (c) => c.json(await deps.store.readFlags()));
   api.put("/admin/flags/:key", account, admin, async (c) => {
     const key = FlagKey.safeParse(c.req.param("key"));

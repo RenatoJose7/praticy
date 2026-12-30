@@ -1,0 +1,162 @@
+/* Medidas em cqw: 1% da largura da cena. */
+.workshop {
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+.gear {
+  --size: 34cqw;
+  position: absolute;
+  top: 46%;
+  left: calc(50% + var(--slot) * var(--size) * 0.655);
+  width: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+}
+/* São 10 dentes: a cada 36 graus o desenho se repete, e a volta não dá salto. */
+.gear img {
+  width: 100%;
+  animation: gear-stuck 3.2s ease-in-out infinite;
+}
+.gear .gear-back {
+  animation-name: gear-stuck-back;
+}
+.workshop[data-fixed] .gear img {
+  animation: gear-turn 1.8s linear infinite;
+}
+.workshop[data-fixed] .gear .gear-back {
+  animation-direction: reverse;
+}
+
+.worker {
+  position: absolute;
+}
+.worker-left {
+  left: 1cqw;
+  bottom: 0;
+  width: 29cqw;
+}
+.worker-middle {
+  left: 35.5cqw;
+  bottom: 0;
+  width: 27cqw;
+}
+.worker-right {
+  right: 1cqw;
+  bottom: 0;
+  width: 29cqw;
+}
+/* A viga suspensa de onde os dois assistem. */
+.beam {
+  --thick: 1.6cqw;
+  position: absolute;
+  top: 14cqw;
+  right: -2cqw;
+  width: 25cqw;
+  height: var(--thick);
+  border-radius: 0.5cqw;
+  background: #ffc21a;
+  box-shadow: 0 0.6cqw 0 #c98a00;
+}
+.beam::before {
+  position: absolute;
+  bottom: 100%;
+  left: 2cqw;
+  width: 0.5cqw;
+  height: 20cqw;
+  background: #22303c;
+  content: "";
+}
+.watcher-near {
+  top: 3.2cqw;
+  right: 1cqw;
+  width: 11cqw;
+}
+.watcher-far {
+  top: 3.2cqw;
+  right: 10.5cqw;
+  width: 11cqw;
+}
+
+@media (min-width: 640px) {
+  .workshop {
+    aspect-ratio: 5 / 2;
+  }
+  .gear {
+    --size: 28cqw;
+    top: 42%;
+  }
+  .worker-left {
+    left: 15cqw;
+    width: 21cqw;
+  }
+  .worker-middle {
+    left: 40cqw;
+    width: 20cqw;
+  }
+  .worker-right {
+    right: 15cqw;
+    width: 21cqw;
+  }
+  .beam {
+    --thick: 1.1cqw;
+    top: 15cqw;
+    width: 21cqw;
+  }
+  .watcher-near {
+    top: 5.8cqw;
+    right: 0.5cqw;
+    width: 9.4cqw;
+  }
+  .watcher-far {
+    top: 5.8cqw;
+    right: 9cqw;
+    width: 9.4cqw;
+  }
+}
+
+@keyframes gear-stuck {
+  0%,
+  45% {
+    transform: rotate(0deg);
+  }
+  8%,
+  24%,
+  40% {
+    transform: rotate(3deg);
+  }
+  16%,
+  32% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(36deg);
+  }
+}
+@keyframes gear-stuck-back {
+  0%,
+  45% {
+    transform: rotate(0deg);
+  }
+  8%,
+  24%,
+  40% {
+    transform: rotate(-3deg);
+  }
+  16%,
+  32% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(-36deg);
+  }
+}
+@keyframes gear-turn {
+  to {
+    transform: rotate(36deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gear img,
+  .workshop[data-fixed] .gear img {
+    animation: none;
+  }
+}

@@ -126,6 +126,8 @@ Só mudam com sua aprovação.
 | T-70 | No servidor Node com Supabase, restringir a IPv4 a resolução automática do host configurado. Restaurar o lookup ao encerrar | Em 29/12/2026, quatro GET de saúde com pausas de 6 s passaram de 3.089 para 751 ms em média | DNS local corrigido ou host sem IPv4 |
 | T-71 | Consultar Auth e perfil com RLS em paralelo no PostgREST. Exigir IDs iguais e conta ativa. Ao renovar, reler o perfil. Manter o banco local sequencial | Elimina uma espera em série sem guardar sessão, perfil ou flags. A leitura e a gravação da partida continuam separadas | Mudança na identidade usada pela RLS |
 | T-72 | Preparar módulo e imagens do mapa ao carregar um catálogo com histórias. Manter o botão escolhido pressionado durante o envio, aguardando o servidor | Em 29/12/2026, mediana de três aberturas isoladas no Chromium passou de 822 para 60 ms com preparo concluído | Custo de transferência ou lentidão no catálogo |
+| T-73 | Avisos de erro em `/academy/avisar`, lidos no Painel. O print é reduzido no aparelho para JPEG de até 500 kB e guardado no próprio banco, por 90 dias. 1 aviso a cada 3 minutos (pedido em 30/12/2026) e 20 por dia, por conta | Sem contratar armazenamento nem depender de e-mail; refazer a imagem apaga local e data da foto | Avisos passarem de 100 MB no banco, ou você querer aviso por e-mail |
+| T-74 | Roupas do mascote em peças separadas (`tools/art/character.glsl`), vestidas por cima de qualquer pose. A primeira é a de obra: capacete em três cores, macacão, botas e bigode | Pedido em 30/12/2026; roupa nova não exige redesenhar o mascote | — |
 
 ## 3. HIPÓTESE A VALIDAR
 

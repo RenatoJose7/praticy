@@ -5,6 +5,8 @@ import type {
   LearningEvent,
   Preferences,
   PreferencesPatch,
+  ProblemReport,
+  ReportRequest,
   Role,
 } from "@praticy/contracts";
 
@@ -56,6 +58,13 @@ export interface Store {
   takeRateLimit(hashedKey: string, limit: number, windowSeconds: number): Promise<boolean>;
   applyRetention(): Promise<void>;
 
+  /** Recusa com `too_soon` antes de 3 minutos do último aviso da mesma conta. */
+  createReport(userId: string, report: ReportRequest & { device: string }): Promise<void>;
+  listReports(actorId: string): Promise<ProblemReport[]>;
+  /** JPEG em base64. */
+  readScreenshot(actorId: string, reportId: string): Promise<string | null>;
+  resolveReport(actorId: string, reportId: string, resolved: boolean): Promise<void>;
+
   /** Lê com a identidade da pessoa: a RLS decide o que volta. */
   readOwnEvents(session: { userId: string; accessToken: string }): Promise<NewEvent[]>;
   recordEvents(userId: string, events: NewEvent[]): Promise<void>;
@@ -92,7 +101,7 @@ export interface Store {
 }
 
 export class StoreError extends Error {
-  readonly reason: "forbidden" | "not_active" | "conflict" | "not_found" | "failed";
+  readonly reason: "forbidden" | "not_active" | "conflict" | "not_found" | "too_soon" | "failed";
   constructor(reason: StoreError["reason"], message: string) {
     super(message);
     this.name = "StoreError";
@@ -104,7 +113,9 @@ export class StoreError extends Error {
 export function toStoreError(message: string): StoreError {
   if (message.includes("forbidden")) return new StoreError("forbidden", message);
   if (message.includes("revision_conflict")) return new StoreError("conflict", message);
-  if (message.includes("playthrough_not_found")) return new StoreError("not_found", message);
+  if (message.includes("report_too_soon")) return new StoreError("too_soon", message);
+  if (message.includes("playthrough_not_found") || message.includes("report_not_found"))
+    return new StoreError("not_found", message);
   if (message.includes("account_not_active") || message.includes("account_not_found"))
     return new StoreError("not_active", message);
   return new StoreError("failed", message);

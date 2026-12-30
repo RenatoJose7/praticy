@@ -155,7 +155,7 @@ try {
         ? `?${key}=eq.${idB}`
         : table === "narrative_action"
           ? `?playthrough_id=eq.${idB}`
-          : ["deletion_ledger", "playthrough"].includes(table)
+          : ["deletion_ledger", "playthrough", "problem_report"].includes(table)
             ? `?user_id=eq.${idB}`
             : table === "audit_log"
               ? "?id=eq.-1"

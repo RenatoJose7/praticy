@@ -1,4 +1,4 @@
-import type { AttemptResult } from "@praticy/contracts";
+import type { AttemptResult, ProblemReport } from "@praticy/contracts";
 import {
   type AccountRow,
   type NewEvent,
@@ -48,6 +48,18 @@ export function createStore(t: Transport): Store {
     },
     async applyRetention() {
       await t.rpc("apply_retention", {});
+    },
+    async createReport(p_user, p_report) {
+      await t.rpc("create_problem_report", { p_user, p_report });
+    },
+    async listReports(p_actor) {
+      return (await t.rpc("list_problem_reports", { p_actor })) as ProblemReport[];
+    },
+    async readScreenshot(p_actor, p_id) {
+      return (await t.rpc("read_problem_screenshot", { p_actor, p_id })) as string | null;
+    },
+    async resolveReport(p_actor, p_id, p_resolved) {
+      await t.rpc("resolve_problem_report", { p_actor, p_id, p_resolved });
     },
     async readOwnEvents(session) {
       return (await t.ownEvents(session)).map((row) => row.body);

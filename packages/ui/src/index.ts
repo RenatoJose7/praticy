@@ -1,8 +1,15 @@
 export { AiReview } from "./ai-review.tsx";
 export { ApiFailure, api } from "./api.ts";
-export { Bubble, Character, CharacterSays, type Mood, type Pose } from "./character.tsx";
-export { Button, Card, Choice, Notice, SelectField, TextField } from "./controls.tsx";
-export { AppFrame } from "./frame.tsx";
+export {
+  Bubble,
+  type Builder,
+  Character,
+  CharacterSays,
+  type Mood,
+  type Pose,
+} from "./character.tsx";
+export { Button, Card, Choice, Notice, SelectField, TextArea, TextField } from "./controls.tsx";
+export { AppFrame, ReportLink } from "./frame.tsx";
 export { GlossedSentence } from "./glossed-sentence.tsx";
 export { mountApp } from "./mount.tsx";
 export { SessionGate, useSession } from "./session.tsx";

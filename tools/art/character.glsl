@@ -5,13 +5,15 @@ uniform vec2 uSize;
 uniform vec2 uJitter;
 uniform vec3 uWindow; // centro e tamanho do recorte, em alturas do quadro
 uniform int uPart;
+uniform int uTint; // cor do capacete e da engrenagem: amarelo, branco ou azul
 
 // Cada peça sai em uma imagem; o movimento é feito em CSS (packages/ui).
 const int FEET = 0, BODY = 1, TUFT = 2, HAND = 3, BUBBLE = 4, PENCIL = 5, STANDING = 6, LANTERN = 7, CLOTHES = 8, GLASSES = 9, POINTER = 10;
+const int OVERALLS = 11, HELMET = 12, MUSTACHE = 13, BOOTS = 14, WRENCH = 15, HAMMER = 16, MUG = 17, GEAR = 18;
 int part;
 out vec4 outColor;
 
-const float INK = 1.0, YELLOW = 2.0, DARK_YELLOW = 3.0, WOOD = 5.0, BLUE = 6.0, GLASS = 7.0, WHITE = 8.0, BODY_HOLE = 9.0, DARK_YELLOW_CLOTH = 10.0;
+const float INK = 1.0, YELLOW = 2.0, DARK_YELLOW = 3.0, WOOD = 5.0, BLUE = 6.0, GLASS = 7.0, WHITE = 8.0, BODY_HOLE = 9.0, DARK_YELLOW_CLOTH = 10.0, BROWN = 11.0, STEEL = 12.0;
 
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 float smin(float a, float b, float k) {
@@ -102,13 +104,92 @@ vec2 clothes(vec3 p, vec2 r) {
   return r;
 }
 
+float tinted() { return uTint == 0 ? YELLOW : uTint == 1 ? WHITE : BLUE; }
+
+/** Macacão com peitilho, alças e faixa, por cima do corpo. */
+vec2 overalls(vec3 p, vec2 r) {
+  float skin = bodyShape(bodySpace(p)), x = abs(p.x);
+  float cloth = abs(skin - 0.045) - 0.035;
+  r = add(r, max(cloth, p.y - 1.10), BLUE);
+  if (p.z > 0.0) {
+    r = add(r, max(cloth, roundRect(p.xy - vec2(0.0, 1.14), vec2(0.46, 0.32), 0.10)), BLUE);
+    r = add(r, max(abs(skin - 0.085) - 0.03, roundRect(p.xy - vec2(0.0, 1.20), vec2(0.21, 0.14), 0.06)), BLUE);
+    vec2 s = vec2(x, p.y) - vec2(0.36, 1.36);
+    s = rot(-0.80) * s;
+    r = add(r, max(cloth, roundRect(s - vec2(0.0, 0.40), vec2(0.075, 0.46), 0.03)) * 0.9, BLUE);
+    r = add(r, max(length(vec2(x, p.y) - vec2(0.36, 1.36)) - 0.065, abs(skin - 0.10) - 0.035), YELLOW);
+  }
+  return add(r, max(abs(skin - 0.06) - 0.035, abs(p.y - 0.90) - 0.045), YELLOW);
+}
+/** Casco, aba e a nervura do meio. O topete sai por trás dele. */
+vec2 helmet(vec3 p, vec2 r) {
+  vec3 q = p - vec3(0.0, 2.44, -0.02);
+  float dome = max(ellipsoid(q, vec3(0.90, 0.62, 0.80)), -q.y);
+  float ridge = max(max(ellipsoid(q, vec3(0.97, 0.70, 0.87)), abs(q.x) - 0.12), -q.y) - 0.02;
+  float brim = ellipsoid(q - vec3(0.0, 0.0, 0.13), vec3(1.02, 0.075, 0.98));
+  return add(r, min(smin(dome, brim, 0.08), ridge), tinted());
+}
+float mustache(vec3 p) {
+  vec3 q = vec3(abs(p.x - 0.015), p.y - 1.63, p.z - 0.84);
+  float m = roundCone(q, vec3(0.10, 0.02, 0.02), vec3(0.34, -0.05, -0.05), 0.125, 0.085);
+  return smin(m, roundCone(q, vec3(0.34, -0.05, -0.05), vec3(0.50, 0.05, -0.16), 0.085, 0.03), 0.05);
+}
+/** Bota com biqueira de aço; o cano some dentro do macacão. */
+vec2 boot(vec3 p, float side, vec2 r) {
+  vec3 f = p - vec3(side * 0.60, 0.23, 0.20);
+  f.xz = rot(side * 0.55) * f.xz;
+  f.x *= side;
+  float foot = ellipsoid(f - vec3(0.08, 0.02, 0.0), vec3(0.50, 0.27, 0.32));
+  float shaft = roundCone(f, vec3(-0.18, 0.05, 0.0), vec3(-0.24, 0.42, 0.0), 0.25, 0.23);
+  float upper = max(smin(foot, shaft, 0.14), -(f.y + 0.13));
+  r = add(r, upper, f.x > 0.32 ? STEEL : BROWN);
+  float sole = max(ellipsoid(f - vec3(0.08, -0.12, 0.0), vec3(0.55, 0.24, 0.35)), abs(f.y + 0.16) - 0.055);
+  return add(r, sole, INK);
+}
+float gear(vec3 p) {
+  vec3 q = p - vec3(0.0, 1.5, 0.0);
+  float a = atan(q.y, q.x), k = 6.28318 / 10.0, d = length(q.xy);
+  float s = mod(a + k * 0.5, k) - k * 0.5;
+  vec2 tooth = d * vec2(cos(s), sin(s));
+  float shape = min(d - 1.02, roundRect(tooth - vec2(1.08, 0.0), vec2(0.24, 0.17 - (tooth.x - 1.08) * 0.22), 0.05));
+  shape = max(shape, 0.36 - d);
+  float hub = max(d - 0.58, 0.36 - d);
+  vec2 w = vec2(shape + 0.06, abs(q.z) - 0.12), h = vec2(hub + 0.06, abs(q.z) - 0.24);
+  return min(min(max(w.x, w.y), 0.0) + length(max(w, 0.0)), min(max(h.x, h.y), 0.0) + length(max(h, 0.0))) - 0.06;
+}
+
 vec2 scene(vec3 p) {
   vec2 r = vec2(1e3, 0.0);
   vec3 b = bodySpace(p);
   if (part == BODY || part == STANDING) r = add(r, bodyShape(b), INK);
   // O corpo entra para esconder o que fica atrás dele, mas não é desenhado de novo.
-  if (part == CLOTHES || part == GLASSES) r = add(r, bodyShape(b), BODY_HOLE);
+  if (part == CLOTHES || part == GLASSES || part == OVERALLS || part == HELMET || part == MUSTACHE) r = add(r, bodyShape(b), BODY_HOLE);
   if (part == CLOTHES) r = clothes(p, r);
+  if (part == OVERALLS) r = overalls(p, r);
+  if (part == HELMET) r = helmet(p, r);
+  if (part == MUSTACHE) r = add(r, mustache(p), WHITE);
+  if (part == BOOTS) r = boot(p, 1.0, boot(p, -1.0, r));
+  if (part == GEAR) r = add(r, gear(p) * 0.9, tinted());
+  if (part == WRENCH) {
+    vec3 q = p - vec3(1.12, 1.30, 0.95);
+    float handle = roundRect(q.xy - vec2(0.0, 0.22), vec2(0.075, 0.62), 0.07);
+    float jaw = max(length(q.xy - vec2(0.0, 0.98)) - 0.27, -roundRect(q.xy - vec2(0.0, 1.20), vec2(0.115, 0.26), 0.04));
+    float eye = max(length(q.xy - vec2(0.0, -0.46)) - 0.17, 0.085 - length(q.xy - vec2(0.0, -0.46)));
+    vec2 w = vec2(min(smin(handle, jaw, 0.08), eye) + 0.035, abs(q.z) - 0.035);
+    r = add(r, min(max(w.x, w.y), 0.0) + length(max(w, 0.0)) - 0.035, STEEL);
+  }
+  if (part == HAMMER) {
+    vec3 q = p - vec3(1.12, 1.30, 0.95);
+    r = add(r, capsule(q, vec3(0.0, -0.42, 0.0), vec3(0.0, 0.92, 0.0), 0.06), WOOD);
+    r = add(r, max(length(q.yz - vec2(0.95, 0.0)) - 0.135, abs(q.x) - 0.30) - 0.03, STEEL);
+  }
+  if (part == MUG) {
+    vec3 q = p - vec3(1.27, 1.47, 0.95);
+    float side = length(q.xz);
+    r = add(r, max(abs(side - 0.21) - 0.025, abs(q.y) - 0.24) - 0.015, YELLOW);
+    r = add(r, max(side - 0.20, abs(q.y - 0.15) - 0.03), BROWN);
+    r = add(r, length(vec2(length(q.xy - vec2(0.24, 0.0)) - 0.13, q.z)) - 0.035, YELLOW);
+  }
   if (part == GLASSES) {
     for (int i = -1; i <= 1; i += 2) {
       float s = float(i);
@@ -217,6 +298,8 @@ vec3 baseColor(float m) {
   if (m == WHITE) return vec3(0.86, 0.90, 0.97);
   if (m == DARK_YELLOW_CLOTH) return vec3(0.85, 0.40, 0.02);
   if (m == GLASS) return vec3(1.0, 0.70, 0.16);
+  if (m == BROWN) return vec3(0.30, 0.115, 0.035);
+  if (m == STEEL) return vec3(0.40, 0.46, 0.55);
   if (m == BLUE) return vec3(0.012, 0.125, 0.74);
   return vec3(0.010, 0.013, 0.022);
 }
@@ -260,7 +343,7 @@ void main() {
   }
   // Chão invisível: só a sombra aparece, na imagem dos pés.
   outColor = vec4(0.0);
-  if (part != FEET) return;
+  if (part != FEET && part != BOOTS) return;
   part = STANDING;
   float tg = -ro.y / rd.y;
   if (tg > 0.0) {
