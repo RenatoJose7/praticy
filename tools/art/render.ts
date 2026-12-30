@@ -1,4 +1,4 @@
-// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people]
+// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people|icon]
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { FLOOR_W, NEAR, PERSON, PROPS, STAGE } from "../../apps/stories/src/map/layout.ts";
@@ -211,5 +211,17 @@ if (!only || only === "landscape")
           await (await page()).evaluate(drawLandscape, options),
         ))(),
     );
+if (!only || only === "icon")
+  jobs.push(
+    (async () => {
+      const folder = new URL("../../apps/academy/public/", import.meta.url);
+      // O iPhone arredonda sozinho: o ícone dele vai com os cantos cheios.
+      const svg = readFileSync(new URL("favicon.svg", folder), "utf8").replace(' rx="15"', "");
+      const p = await page();
+      await p.setViewportSize({ width: 180, height: 180 });
+      await p.setContent(`<style>body{margin:0}svg{display:block}</style>${svg}`);
+      writeFileSync(new URL("apple-touch-icon.png", folder), await p.screenshot());
+    })(),
+  );
 await Promise.all(jobs);
 await browser.close();
