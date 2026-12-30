@@ -82,6 +82,52 @@ test("episódio: traduzir, andar, errar, continuar, acabar e voltar a uma conver
   expect(errors).toEqual([]);
 });
 
+test("a história rola na própria caixa, sem esticar a página", async ({ page, site }, info) => {
+  await enter(page, site, `rolagem-${info.project.name}@example.test`);
+  await page.goto(`${site.origin}/stories/`);
+  await page.getByRole("button", { name: "Começar" }).click();
+  const story = page.getByRole("region", { name: "História" });
+  const options = page.locator("[data-option]");
+  const said = story.getByText(/^You: /);
+  const size = page.viewportSize() as { width: number; height: number };
+
+  await expect(story).toBeVisible();
+  for (let i = 0; i < 8 && !(await said.isVisible()); i++) {
+    const before = await story.innerText();
+    if (await page.getByRole("textbox").isVisible()) {
+      await page.getByRole("textbox").fill("Good night.");
+      await page.getByRole("button", { name: "Escrever" }).click();
+    } else await options.first().click();
+    await expect.poll(() => story.innerText()).not.toBe(before);
+  }
+  // A resposta nova aparece sem a pessoa precisar rolar, e a caixa continua do mesmo tamanho.
+  await expect(said).toBeInViewport();
+  const box = await story.evaluate((e) => ({ inner: e.scrollHeight, outer: e.clientHeight }));
+  expect(box.inner).toBeGreaterThan(box.outer);
+  expect(box.outer).toBeLessThan(size.height / 2);
+  // No computador, o texto não conta para a altura da página: sem ele, ela fica igual.
+  if (size.width >= 1024) {
+    const [full, empty] = await story.evaluate((e) => {
+      const height = () => document.documentElement.scrollHeight;
+      const before = height();
+      const text = e.firstElementChild as HTMLElement;
+      text.style.display = "none";
+      const after = height();
+      text.style.display = "";
+      return [before, after];
+    });
+    expect(full).toBe(empty);
+  }
+
+  // Pelo teclado também dá para reler o começo e voltar.
+  await story.focus();
+  await page.keyboard.press("Home");
+  await expect.poll(() => story.evaluate((e) => e.scrollTop)).toBe(0);
+  await page.keyboard.press("End");
+  await expect.poll(() => story.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
+  await expectAccessible(page);
+});
+
 test("da história à aula: receber a sugestão e estudar", async ({ page, site }, info) => {
   const errors = watchErrors(page);
   await enter(page, site, `aula-${info.project.name}@example.test`);
