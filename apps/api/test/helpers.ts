@@ -1,4 +1,5 @@
 import { loadContent } from "@praticy/content";
+import { TERMS_VERSION } from "@praticy/contracts/terms";
 import { createLocalStore, openLocalDatabase } from "@praticy/database/local";
 import { createApp } from "../src/app.ts";
 import { createLocalAuth } from "../src/auth/local.ts";
@@ -60,7 +61,7 @@ export async function startTestApp(extra: Partial<AppDeps> = {}) {
     password: PASSWORD,
     displayName: "Ana",
     adultDeclared: true,
-    termsVersion: "2026-12-29",
+    termsVersion: TERMS_VERSION,
   });
   async function newAccount(email: string) {
     const b = browser();
