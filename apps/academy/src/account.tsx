@@ -3,14 +3,18 @@ import {
   api,
   Button,
   Card,
+  Character,
   Choice,
   Notice,
+  OUTFITS,
+  readOutfit,
   readTheme,
   SelectField,
   TextField,
   type Theme,
   useSession,
   useSubmit,
+  writeOutfit,
   writeTheme,
 } from "@praticy/ui";
 import { type ReactNode, useState } from "react";
@@ -42,6 +46,7 @@ export function Account({ me }: { me: Me }) {
           {me.displayName}, {me.email}
         </p>
       </div>
+      <Wardrobe />
       <PreferencesForm saved={me.preferences} />
       <Section title="IA">
         <p>{AI_TEXT[me.ai]}</p>
@@ -49,6 +54,46 @@ export function Account({ me }: { me: Me }) {
       <Sessions />
       <PersonalData />
     </div>
+  );
+}
+
+/** Vale na hora, sem botão de salvar, e só neste aparelho. */
+function Wardrobe() {
+  const [outfit, setOutfit] = useState(readOutfit);
+  return (
+    <Section title="Guarda-roupa">
+      <fieldset>
+        <legend className="mb-4 text-secondary">
+          Escolha a roupa do mascote. Ela vale só neste aparelho.
+        </legend>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {OUTFITS.map(([name, label]) => (
+            <label
+              key={name}
+              className="grid cursor-pointer justify-items-center gap-1 rounded-control border-2 border-line p-2 text-center font-bold has-checked:border-primary has-checked:bg-tint has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
+            >
+              <input
+                type="radio"
+                name="outfit"
+                className="sr-only"
+                checked={outfit === name}
+                onChange={() => {
+                  setOutfit(name);
+                  writeOutfit(name);
+                }}
+              />
+              <Character
+                pose="mug"
+                outfit={name}
+                mood={outfit === name ? "happy" : "idle"}
+                className="w-full max-w-28"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </Section>
   );
 }
 

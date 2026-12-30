@@ -1,15 +1,25 @@
 import type { StoryPose } from "@praticy/contracts";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import body from "./art/body.webp";
+import boots from "./art/boots.webp";
 import bubble from "./art/bubble.webp";
 import clothes from "./art/clothes.webp";
 import feet from "./art/feet.webp";
 import glasses from "./art/glasses.webp";
+import hammer from "./art/hammer.webp";
 import hand from "./art/hand.webp";
+import helmetBlue from "./art/helmet-blue.webp";
+import helmetWhite from "./art/helmet-white.webp";
+import helmetYellow from "./art/helmet-yellow.webp";
 import lantern from "./art/lantern.webp";
+import mug from "./art/mug.webp";
+import mustache from "./art/mustache.webp";
+import overalls from "./art/overalls.webp";
 import pencil from "./art/pencil.webp";
 import pointer from "./art/pointer.webp";
 import tuft from "./art/tuft.webp";
+import wrench from "./art/wrench.webp";
+import { COSTUMES, type Outfit, readOutfit } from "./outfits.ts";
 
 export type Mood = "idle" | "happy" | "sad";
 type Watching = "cover" | "peek" | null;
@@ -35,8 +45,20 @@ function caretOf(field: Element | null): { x: number; y: number } | null {
 }
 
 /** `teacher` veste paletó, gravata e óculos; as outras só trocam o objeto. */
-export type Pose = StoryPose | "teacher";
-const PROPS: Record<Pose, string> = { bubble, pencil, lantern, teacher: pointer };
+export type Pose = StoryPose | "teacher" | "wrench" | "hammer" | "mug";
+const PROPS: Record<Pose, string> = {
+  bubble,
+  pencil,
+  lantern,
+  teacher: pointer,
+  wrench,
+  hammer,
+  mug,
+};
+/** Roupa de obra: macacão e botas, com capacete na cor escolhida. Combina com qualquer pose. */
+export type Builder = { helmet: keyof typeof HELMETS; mustache?: boolean };
+const HELMETS = { yellow: helmetYellow, white: helmetWhite, blue: helmetBlue };
+const FOREMAN: Builder = { helmet: "yellow", mustache: true };
 const AWAKE_MS = 4500;
 
 /**
@@ -46,12 +68,22 @@ const AWAKE_MS = 4500;
 export function Character({
   pose = "bubble",
   mood = "idle",
+  builder,
+  outfit,
   className = "",
 }: {
   pose?: Pose;
   mood?: Mood;
+  builder?: Builder;
+  /** Sem isto, usa a roupa que a pessoa escolheu na Conta. */
+  outfit?: Outfit;
   className?: string;
 }) {
+  const [chosen] = useState(readOutfit);
+  const worn = builder ? "builder" : (outfit ?? chosen);
+  const work = worn === "builder" ? (builder ?? FOREMAN) : null;
+  const costume = worn === "builder" || worn === "none" ? null : COSTUMES[worn];
+  const teacher = pose === "teacher" && worn === "none";
   const rig = useRef<HTMLDivElement>(null);
   const [watching, setWatching] = useState<Watching>(null);
   const [burst, setBurst] = useState<Mood | null>(null);
@@ -111,13 +143,16 @@ export function Character({
       data-mood={now}
       data-awake={awake ? "" : undefined}
     >
-      <img src={feet} alt="" className="rig-layer" />
+      <img src={work ? boots : feet} alt="" className="rig-layer" />
       <div className="rig-layer rig-upper">
         <div className="rig-layer rig-breath">
           <div className="rig-layer rig-body">
-            <img src={tuft} alt="" className="rig-layer rig-tuft" />
+            {/* Os chapéus das fantasias cobrem o topete. */}
+            {!costume && <img src={tuft} alt="" className="rig-layer rig-tuft" />}
             <img src={body} alt="" className="rig-layer" />
-            {pose === "teacher" && <img src={clothes} alt="" className="rig-layer" />}
+            {teacher && <img src={clothes} alt="" className="rig-layer" />}
+            {work && <img src={overalls} alt="" className="rig-layer" />}
+            {costume && <img src={costume.wear} alt="" className="rig-layer" />}
             <svg viewBox="0 0 100 100" aria-hidden="true" className="rig-layer">
               <g className="rig-gaze">
                 <g className="rig-open" fill="#fbfcfe">
@@ -134,7 +169,10 @@ export function Character({
                 />
               </g>
             </svg>
-            {pose === "teacher" && <img src={glasses} alt="" className="rig-layer" />}
+            {teacher && <img src={glasses} alt="" className="rig-layer" />}
+            {work?.mustache && <img src={mustache} alt="" className="rig-layer" />}
+            {work && <img src={HELMETS[work.helmet]} alt="" className="rig-layer" />}
+            {costume && <img src={costume.hat} alt="" className="rig-layer" />}
           </div>
           <img src={PROPS[pose]} alt="" className="rig-layer rig-prop" />
           <div className="rig-hand rig-left">
