@@ -10,15 +10,22 @@ export function GlossedSentence({ before, expression, after, gloss, note }: Prop
     <div>
       <p lang="en" className="text-xl leading-snug font-extrabold sm:text-2xl lg:text-4xl">
         {before}
-        <button
-          type="button"
+        {/* biome-ignore lint/a11y/useSemanticElements: <button> não quebra de linha como texto e deixa a pontuação solta */}
+        <span
+          role="button"
+          tabIndex={0}
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen(!open)}
-          className="cursor-pointer rounded-lg text-primary underline decoration-dotted decoration-3 underline-offset-8 hover:bg-tint aria-expanded:bg-tint"
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            setOpen(!open);
+          }}
+          className="cursor-pointer rounded-lg box-decoration-clone text-primary underline decoration-dotted decoration-3 underline-offset-8 hover:bg-tint aria-expanded:bg-tint"
         >
           {expression}
-        </button>
+        </span>
         {after}
       </p>
       <div id={id} aria-live="polite" className="mt-2 lg:mt-4 lg:min-h-20">

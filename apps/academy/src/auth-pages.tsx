@@ -12,8 +12,8 @@ import {
   TextField,
   useSubmit,
 } from "@praticy/ui";
-import { type ReactNode, useEffect, useState } from "react";
-import { Link } from "wouter";
+import { type ComponentProps, type ReactNode, useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
 import backdrop from "./art/backdrop.webp";
 import landscape from "./art/landscape.webp";
 
@@ -34,6 +34,47 @@ const linkToken = () => fromLink("token");
 
 const cover = (url: string) => ({ backgroundImage: `url(${url})`, filter: "var(--art)" });
 
+type Line = ComponentProps<typeof GlossedSentence>;
+
+const LOGIN_LINE: Line = {
+  before: "I've ",
+  expression: "been meaning to",
+  after: " come back to this.",
+  gloss: "estar querendo fazer algo há um tempo",
+  note: "Você tem a intenção, mas foi adiando. Combina com voltar a estudar inglês.",
+};
+/** A fala do mascote acompanha a tela. Sem fala própria, vale a da entrada. */
+const LINES: Record<string, Line> = {
+  "/criar-conta": {
+    before: "",
+    expression: "Once upon a time",
+    after: ", you decided to learn English.",
+    gloss: "era uma vez",
+    note: "É como começam os contos em inglês. A sua história começa aqui.",
+  },
+  "/confirmar": {
+    before: "You're ",
+    expression: "almost there",
+    after: ". One more click!",
+    gloss: "quase lá",
+    note: "Serve para um lugar e também para um objetivo que está perto.",
+  },
+  "/recuperar": {
+    before: "Let me guess: it ",
+    expression: "slipped your mind",
+    after: ". Again.",
+    gloss: "você esqueceu sem querer",
+    note: "Ao pé da letra, escorregou da sua mente. Acontece até com quem não tem senha.",
+  },
+  "/nova-senha": {
+    before: "Let's hope this one ",
+    expression: "sticks",
+    after: ".",
+    gloss: "fica na memória",
+    note: "Ao pé da letra, gruda. Vale para senhas e para palavras novas.",
+  },
+};
+
 function AuthLayout({
   title,
   lead,
@@ -47,6 +88,8 @@ function AuthLayout({
   mood?: Mood;
   children: ReactNode;
 }) {
+  const [path] = useLocation();
+  const line = LINES[path] ?? LOGIN_LINE;
   return (
     <div className="relative isolate grid min-h-dvh place-items-center p-3 sm:p-6 lg:p-10">
       <div
@@ -62,13 +105,7 @@ function AuthLayout({
             className="absolute inset-0 -z-10 bg-cover bg-bottom"
           />
           <Bubble className="min-w-0 flex-1 lg:flex-none">
-            <GlossedSentence
-              before="I've "
-              expression="been meaning to"
-              after=" come back to this."
-              gloss="estar querendo fazer algo há um tempo"
-              note="Você tem a intenção, mas foi adiando. Combina com voltar a estudar inglês."
-            />
+            <GlossedSentence {...line} />
           </Bubble>
           <Character
             pose={pose}
