@@ -12,6 +12,8 @@ type Env = {
   SUPABASE_SECRET_KEY: string;
   RATE_LIMIT_SECRET: string;
   APP_ORIGIN: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
   /** Opcional: sem ela, o site funciona sem IA. */
   OPENAI_API_KEY?: string;
   OPENAI_MODEL?: string;
@@ -56,6 +58,9 @@ export default {
   fetch(request: Request, env: Env, ctx: Background) {
     return createApp({
       ...connect(env, ctx),
+      ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+        ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } }
+        : {}),
       content: loadContent({ drafts: false }),
       ...(env.OPENAI_API_KEY
         ? { ai: createOpenAiProvider({ apiKey: env.OPENAI_API_KEY, model: env.OPENAI_MODEL }) }

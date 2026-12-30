@@ -20,7 +20,13 @@ Supabase Auth, com a API como intermediária da sessão. O navegador não guarda
 
 As mensagens não revelam se um e-mail existe. Senha de no mínimo 10 caracteres, sem regras de composição. A checagem de senhas vazadas do Supabase [não está no plano grátis](https://supabase.com/pricing); avaliar alternativa por faixa de hash.
 
-Login social fica para depois: reduz senha fraca, mas envolve terceiros.
+**Google opcional.** A entrada usa a conta existente. Para uma conta nova, a pessoa escolhe o nome e declara ter 18 anos ou mais em Criar conta. A API confere a abertura do cadastro antes e depois da autorização. O gatilho de criação no banco continua exigindo cadastro aberto e declaração de idade. A API recebe o código em `/api/v1/auth/google/callback`, com estado, PKCE e nonce vinculados ao navegador por dez minutos. No cadastro, consulta o e-mail verificado no Google e solicita a criação com os metadados da declaração. O Supabase valida o ID token e faz a associação da identidade. Só um perfil ativo recebe cookies de sessão.
+
+Para ativar, criar um cliente OAuth Web com retorno exato em `https://praticy.mirevadesign.com.br/api/v1/auth/google/callback`. Configurar o mesmo cliente no provedor Google do Supabase, mantendo a verificação do nonce, e definir `GOOGLE_CLIENT_ID` e o segredo `GOOGLE_CLIENT_SECRET` no Worker. Sem o par, os botões ficam ocultos. Conferir uma conta existente com cadastro fechado e, em ambiente de teste com cadastro aberto, um novo perfil e o consentimento. Para exportar ou excluir uma conta criada só com Google, primeiro definir senha em “Esqueci a senha”.
+
+Referências consultadas em 30/12/2026 — [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect) e [Google no Supabase](https://supabase.com/docs/guides/auth/social-login/auth-google).
+
+[Entrada no computador](google-entrar.jpg) e [cadastro no celular](google-criar-conta.jpg), com a opção habilitada em simulação local.
 
 **Como está:** a API confere a sessão no provedor a cada requisição, para que "sair de todos" e o bloqueio valham na hora. Custa uma ida a mais ao Supabase; medir contra NFR-02 na publicação. O link de ativação pede um clique, pois leitores de e-mail abrem links sozinhos, e o token fica depois do `#`, que não chega ao servidor.
 

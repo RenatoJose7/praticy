@@ -8,6 +8,7 @@ export type AppDeps = {
   store: Store;
   content: Content;
   auth: AuthProvider;
+  google?: { clientId: string; clientSecret: string; fetcher?: typeof fetch };
   /** Sem provedor, tudo funciona sem IA. */
   ai?: Provider;
   /** Endereço público exato, usado na verificação de `Origin`. */

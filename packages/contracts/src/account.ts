@@ -78,7 +78,10 @@ export const Me = z.object({
 });
 export type Me = z.infer<typeof Me>;
 
-export const PublicConfig = z.object({ signupOpen: z.boolean() });
+export const PublicConfig = z.object({
+  signupOpen: z.boolean(),
+  googleEnabled: z.boolean().optional(),
+});
 export type PublicConfig = z.infer<typeof PublicConfig>;
 
 export const FlagKey = z.enum(["signup_open", "ai_enabled"]);

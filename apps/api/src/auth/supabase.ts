@@ -82,6 +82,28 @@ export function createSupabaseAuth(
   }
 
   return {
+    async googleLogin(idToken, nonce, accessToken) {
+      return toSession(
+        await call("POST", "/token?grant_type=id_token", {
+          body: { provider: "google", id_token: idToken, nonce, access_token: accessToken },
+        }),
+      );
+    },
+    async createGoogleUser(email, displayName, termsVersion) {
+      // Só após conferir o e-mail no Google. Nunca atualiza uma conta já existente.
+      await call("POST", "/admin/users", {
+        admin: true,
+        body: {
+          email,
+          email_confirm: true,
+          user_metadata: {
+            display_name: displayName,
+            adult_declared: true,
+            terms_version: termsVersion,
+          },
+        },
+      });
+    },
     async signup({ email, password, displayName, termsVersion, captchaToken }) {
       const data = {
         display_name: displayName,
