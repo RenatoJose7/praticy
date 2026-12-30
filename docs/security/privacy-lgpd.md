@@ -14,6 +14,7 @@
 | Textos escritos | Correção | Contrato | Até a exclusão |
 | Conversas com tutor e NPC | Continuidade | Contrato | 90 dias |
 | IP e registros técnicos | Segurança | Legítimo interesse | 30 dias |
+| Aviso de erro: texto, print, tela e navegador | Corrigir defeitos | Legítimo interesse | 90 dias |
 | Voz | — | **Não coletada**; a transcrição enviada vira resposta | — |
 | Amostras para melhoria | Qualidade | Consentimento separado | Prazo no pedido |
 

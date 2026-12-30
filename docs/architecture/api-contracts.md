@@ -43,6 +43,8 @@
 | `POST /playthroughs/:id/speech` | Texto livre |
 | `POST /lexicon/contextual` | Glosa por IA, sob pedido |
 | `GET /ai/status` | Cotas e funções ativas |
+| `POST /reports` | Aviso de erro com print opcional; 1 a cada 3 minutos e 20 por dia, por conta |
+| `GET /admin/reports`, `GET /admin/reports/:id/screenshot`, `PUT /admin/reports/:id` | Ler e resolver avisos |
 | `/admin/*` | Conteúdo, relatos, limites, auditoria |
 
 ## 3. Contratos centrais

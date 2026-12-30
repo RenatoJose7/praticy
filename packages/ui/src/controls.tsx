@@ -87,6 +87,29 @@ export function TextField({
   );
 }
 
+export function TextArea({ label, hint, ...props }: FieldProps & ComponentProps<"textarea">) {
+  const id = useId();
+  return (
+    <div className="grid gap-1">
+      <label htmlFor={id} className="font-bold">
+        {label}
+      </label>
+      {hint && (
+        <p id={`${id}-hint`} className="text-secondary">
+          {hint}
+        </p>
+      )}
+      <textarea
+        id={id}
+        rows={5}
+        aria-describedby={hint ? `${id}-hint` : undefined}
+        className={FIELD}
+        {...props}
+      />
+    </div>
+  );
+}
+
 export function SelectField({
   label,
   options,

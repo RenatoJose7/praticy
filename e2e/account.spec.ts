@@ -104,6 +104,44 @@ test("depois de entrar, volta só para endereços nossos", async ({ page, site }
   }
 });
 
+test("avisa um erro com print, e ele chega ao painel", async ({ page, site }, info) => {
+  const email = `aviso-${info.project.name}@example.test`;
+  await enter(page, site, email);
+  await page.goto(`${site.origin}/academy/conta`);
+  const print = await page.screenshot();
+  await page.getByRole("link", { name: "Achou um erro?" }).click();
+  await expect(page.getByRole("heading", { name: "Achou um erro?" })).toBeVisible();
+  await expectAccessible(page);
+
+  const what = page.getByLabel("O que aconteceu?");
+  await what.fill("Cliquei em salvar e nada aconteceu.");
+  await page
+    .getByLabel("Print da tela")
+    .setInputFiles({ name: "print.png", mimeType: "image/png", buffer: print });
+  await expect(page.getByAltText("Print que será enviado")).toBeVisible();
+  await page.getByRole("button", { name: "Enviar aviso" }).click();
+  await expect(page.getByRole("heading", { name: "Recebemos seu aviso" })).toBeVisible();
+  await expectAccessible(page);
+
+  // O segundo aviso espera 3 minutos, sem perder o que foi escrito.
+  await page.getByRole("button", { name: "Avisar outro erro" }).click();
+  await what.fill("Outro erro logo depois.");
+  await page.getByRole("button", { name: "Enviar aviso" }).click();
+  await expect(page.getByRole("alert")).toContainText("a cada 3 minutos");
+  await expect(what).toHaveValue("Outro erro logo depois.");
+
+  await site.db.query(
+    "insert into public.user_role select id, 'admin' from auth.users where email = $1 on conflict do nothing",
+    [email],
+  );
+  await page.goto(`${site.origin}/admin/`);
+  await expect(page.getByText("Tela: /academy/conta").first()).toBeVisible();
+  await expect(page.getByAltText("Print enviado por Ana").first()).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Marcar como resolvido" }).first().click();
+  await expect(page.getByRole("button", { name: "Reabrir" }).first()).toBeVisible();
+});
+
 test("a roupa escolhida na Conta veste o mascote nas outras telas", async ({
   page,
   site,

@@ -15,6 +15,7 @@ import {
   Button,
   Notice,
   playSound,
+  ReportLink,
   setSound,
   useResource,
   useSubmit,
@@ -155,9 +156,12 @@ export function Player({
   return (
     <div className="theme-night flex min-h-dvh flex-col">
       <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
-        <Link href="/" className="flex min-h-11 items-center">
-          Sair da história
-        </Link>
+        <div className="flex flex-wrap gap-x-5">
+          <Link href="/" className="flex min-h-11 items-center">
+            Sair da história
+          </Link>
+          <ReportLink>Avisar erro</ReportLink>
+        </div>
         <div className="flex flex-wrap gap-2">
           <Button tone="plain" onClick={() => setAudible(!audible)} className="min-h-11 text-sm">
             {audible ? "Desligar som" : "Ligar som"}

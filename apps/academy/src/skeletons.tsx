@@ -89,3 +89,18 @@ export function AccountSkeleton() {
     </div>
   );
 }
+
+export function ReportSkeleton() {
+  return (
+    <div className="mx-auto grid max-w-2xl gap-6">
+      <div>
+        <h1 className="text-3xl">Achou um erro?</h1>
+        <p className="mt-1 text-lg text-secondary">Conte o que aconteceu que a gente conserta.</p>
+      </div>
+      <Loading label="Carregando" className="grid gap-6">
+        <Skeleton className="aspect-video h-auto! rounded-panel! sm:aspect-5/2" />
+        <Skeleton className="h-96 rounded-panel!" />
+      </Loading>
+    </div>
+  );
+}

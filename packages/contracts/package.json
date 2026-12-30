@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./limits": "./src/limits.ts",
     "./terms": "./src/terms.ts"
   },
   "dependencies": {

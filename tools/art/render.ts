@@ -208,6 +208,8 @@ if (!only || only === "character" || only === "builder")
     [15, "wrench", 0],
     [16, "hammer", 0],
     [17, "mug", 0],
+    [18, "gear-yellow", 0],
+    [18, "gear-blue", 2],
   );
 const one = process.argv[3];
 const OUTFITS = "chef detective astronaut pajama pirate wizard king caipira".split(" ");
@@ -236,7 +238,11 @@ for (const [part, name, tint] of extras)
         h: w,
         n: quick ? 1 : 3,
       };
-      save(characterFolder, `${name}.webp`, await (await page()).evaluate(renderShader, args));
+      save(
+        part === 18 ? landscapeFolder : characterFolder,
+        `${name}.webp`,
+        await (await page()).evaluate(renderShader, args),
+      );
     })(),
   );
 if (!only || only === "stage" || only === "people") jobs.push(...stageJobs(only === "people"));

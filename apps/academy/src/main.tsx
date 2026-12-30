@@ -6,7 +6,8 @@ import { Route, Switch } from "wouter";
 import { Account } from "./account.tsx";
 import { ConfirmEmail, Login, NewPassword, Recover, Signup } from "./auth-pages.tsx";
 import { LessonPage } from "./lesson.tsx";
-import { AccountSkeleton, LessonSkeleton, TodaySkeleton } from "./skeletons.tsx";
+import { Report } from "./report.tsx";
+import { AccountSkeleton, LessonSkeleton, ReportSkeleton, TodaySkeleton } from "./skeletons.tsx";
 import { Today } from "./today.tsx";
 
 const inside = (page: (me: Me) => ReactNode, skeleton: ReactNode) => (
@@ -33,6 +34,14 @@ mountApp(
           <Account me={me} />
         ),
         <AccountSkeleton />,
+      )}
+    </Route>
+    <Route path="/avisar">
+      {inside(
+        () => (
+          <Report />
+        ),
+        <ReportSkeleton />,
       )}
     </Route>
     <Route path="/aula/:id">

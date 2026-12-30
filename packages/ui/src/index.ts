@@ -8,8 +8,8 @@ export {
   type Mood,
   type Pose,
 } from "./character.tsx";
-export { Button, Card, Choice, Notice, SelectField, TextField } from "./controls.tsx";
-export { AppFrame } from "./frame.tsx";
+export { Button, Card, Choice, Notice, SelectField, TextArea, TextField } from "./controls.tsx";
+export { AppFrame, ReportLink } from "./frame.tsx";
 export { GlossedSentence } from "./glossed-sentence.tsx";
 export { mountApp } from "./mount.tsx";
 export { OUTFITS, type Outfit, readOutfit, writeOutfit } from "./outfits.ts";

@@ -13,6 +13,7 @@ import {
   useSubmit,
 } from "@praticy/ui";
 import { useCallback, useEffect, useState } from "react";
+import { Reports } from "./reports.tsx";
 
 const FLAGS: {
   key: FlagKey;
@@ -90,6 +91,7 @@ function Panel() {
         FLAGS.map((flag) => (
           <FlagRow key={flag.key} flag={flag} value={flags[flag.key]} onChange={load} />
         ))}
+      <Reports />
     </div>
   );
 }

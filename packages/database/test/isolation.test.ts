@@ -169,7 +169,7 @@ describe("partidas e respostas", () => {
     const before = await store.openPlaythrough(a, story);
     expect(await store.openPlaythrough(a, { ...story, restart: true })).not.toBe(before);
     const data = await store.exportAccount(a);
-    expect(data).toMatchObject({ schemaVersion: 2, attempts: [{ exercise_id: "ex.x" }] });
+    expect(data).toMatchObject({ schemaVersion: 3, attempts: [{ exercise_id: "ex.x" }] });
     expect(JSON.stringify(data)).not.toContain("scene");
   });
 });
