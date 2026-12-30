@@ -17,6 +17,8 @@ import { Link, useLocation } from "wouter";
 import backdrop from "./art/backdrop.webp";
 import landscape from "./art/landscape.webp";
 
+import { LegalLinks, LegalPage } from "./legal.tsx";
+
 const HOME = "/academy/";
 
 /** Só volta para uma das nossas aplicações, nunca para um endereço recebido. */
@@ -286,6 +288,13 @@ export function Login() {
 }
 
 export function Signup() {
+  const documentName = new URLSearchParams(location.search).get("documento");
+  if (documentName === "termos" || documentName === "privacidade")
+    return <LegalPage name={documentName} />;
+  return <SignupForm />;
+}
+
+function SignupForm() {
   const [form, setForm] = useState({ displayName: "", email: "", password: "" });
   const [adult, setAdult] = useState(false);
   const [sent, setSent] = useState(false);
@@ -333,6 +342,7 @@ export function Signup() {
       mood={moodOf(busy, error)}
       pose="pencil"
     >
+      <LegalLinks />
       {open ? (
         <form onSubmit={submit} className="grid gap-4">
           <TextField
@@ -343,7 +353,7 @@ export function Signup() {
             {...field("displayName")}
           />
           <Choice
-            label="Tenho 18 anos ou mais."
+            label="Tenho 18 anos ou mais. Aceito os Termos de Uso."
             required
             checked={adult}
             onChange={(e) => setAdult(e.target.checked)}
