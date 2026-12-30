@@ -7,7 +7,7 @@ import {
   type PublicLesson,
   type StudyPlan,
 } from "@praticy/contracts";
-import { grade, recommend } from "@praticy/learning-engine";
+import { experience, grade, recommend } from "@praticy/learning-engine";
 import type { Hono, MiddlewareHandler } from "hono";
 import type { AppDeps } from "./deps.ts";
 import { ApiError } from "./errors.ts";
@@ -66,10 +66,14 @@ export function studyRoutes(
 
   api.get("/study/today", account, async (c) => {
     const userId = c.get("account").id;
-    const [events, onboarding] = await Promise.all([
+    const [events, onboarding, plays] = await Promise.all([
       store.readOwnEvents({ userId, accessToken: c.get("accessToken") }),
       store.readOnboarding(userId),
+      store.listPlaythroughs(userId),
     ]);
+    const finished = content.campaigns.filter((s) =>
+      plays.some((p) => p.campaignId === s.id && p.status === "finished"),
+    ).length;
     // Com o teste fora do ar, um resultado antigo não muda a ordem das aulas.
     const start = content.placement.length ? onboarding.placement?.start : undefined;
     const skipped = onboarding.steps.includes("placement_skipped");
@@ -84,6 +88,8 @@ export function studyRoutes(
           : skipped
             ? "skipped"
             : "pending",
+      experience: experience(infos, events, finished),
+      stories: { finished, total: content.campaigns.length },
       tutorialSeen: onboarding.steps.includes("tutorial_seen"),
     } satisfies StudyPlan);
   });

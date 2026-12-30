@@ -63,6 +63,11 @@ describe("Stories", () => {
         if (!secret.scenes.includes(scene)) expect(body.includes(secret.text), scene).toBe(false);
     }
     expect(JSON.parse(catalog)[0].progress).toBe("finished");
+    const earned = { experience: { stage: 1, current: 50 }, stories: { finished: 1, total: 1 } };
+    expect(await today(ana)).toMatchObject(earned);
+    // Recomeçar não tira o que já foi ganho.
+    await open(ana, true);
+    expect(await today(ana)).toMatchObject(earned);
   });
 
   it("a visão não traz destino, condição nem fato", () => {

@@ -53,6 +53,10 @@ export type StudyPlan = {
   start: PlacementResult["start"] | null;
   /** `unavailable`: o teste ainda não foi publicado. */
   placement: "unavailable" | "pending" | "skipped" | "done";
+  /** Etapa de XP, sem relação com o nível de inglês. `current` de `needed` até a próxima. */
+  experience: { stage: number; current: number; needed: number };
+  /** Histórias terminadas ao menos uma vez, entre as publicadas. */
+  stories: { finished: number; total: number };
   /** Já viu ou pulou o tutorial. */
   tutorialSeen: boolean;
 };

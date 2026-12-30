@@ -42,7 +42,7 @@ O motivo aparece só quando há um, em uma linha, com link para a evidência.
 
 **Como está no código (30/12/2026, `apps/academy/src/today.tsx` e `trail.tsx`):** três colunas a partir de 1024 px. Abaixo disso, uma só, na ordem abaixo.
 
-1. **Esquerda, quem estuda:** mascote com a roupa escolhida, nome, ponto de partida do teste de nível, total de palavras consultadas e semana de segunda a domingo, com os dias em que houve estudo ou consulta. Dia vazio não é cobrado.
+1. **Esquerda, quem estuda:** mascote com a roupa escolhida dentro da roda de XP, nome, etapa, ponto de partida do teste de nível e semana de segunda a domingo, com os dias em que houve estudo ou consulta. Dia vazio não é cobrado. Abaixo, aulas concluídas, histórias terminadas, palavras consultadas e "Amigos", com cadeado e "Ainda não disponível".
 2. **Centro, o que fazer:** convite ao teste de nível, enquanto não for feito nem pulado, e a próxima aula em destaque, com objetivo e motivo.
 3. "Se sobrar tempo": as outras aulas sugeridas.
 4. "Seu caminho": trilha das unidades de A1 ou B1 sobre a paisagem (`trail.webp`, que se repete na vertical). Concluída: verde com sinal de feito. Atual: azul. Prevista: tracejada e não abre. Os nomes estão em `course.ts` e vêm do currículo.

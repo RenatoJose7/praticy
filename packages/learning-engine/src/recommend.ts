@@ -35,7 +35,7 @@ export function recommend(
   now: Date,
   /** Nível sugerido pelo teste: só ordena as aulas novas. */
   start?: string,
-): Omit<StudyPlan, "words" | "wordCount" | "start" | "placement" | "tutorialSeen"> {
+): Pick<StudyPlan, "blocks" | "completed" | "lessons" | "recent"> {
   const solid = events
     .filter((e) => e.evidence.confidence >= RULES.minConfidence)
     .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt));

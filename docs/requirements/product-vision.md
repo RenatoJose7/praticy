@@ -50,7 +50,7 @@ A medida externa é indispensável: métricas internas podem subir só porque o 
 - Conversa contínua por voz com IA, na primeira versão (P-16).
 - Curso completo antes de estar completo.
 - SaaS antes de eficácia pessoal demonstrada.
-- Rede social, ranking público ou anúncio.
+- Rede social, ranking público ou anúncio. "Amigos" aparece com cadeado na tela Hoje (C-43); o que ele fará ainda não foi definido.
 
 ## Principais apostas
 

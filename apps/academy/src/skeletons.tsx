@@ -16,10 +16,11 @@ export function TodaySkeleton() {
         <div className={COLUMNS}>
           <div className="grid content-start gap-5">
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 lg:grid-cols-1 lg:gap-2">
-              <Skeleton className="size-24 rounded-full! sm:size-32 lg:size-48" />
+              <Skeleton className="size-28 rounded-full! sm:size-36 lg:size-48" />
               <Skeleton className="h-20" />
             </div>
             <Skeleton className="h-15" />
+            <Skeleton className="h-28 lg:h-48" />
           </div>
           <div className="grid min-w-0 content-start gap-8">
             <div className="rounded-panel bg-tint p-4 pb-14 sm:p-6 sm:pb-20">
