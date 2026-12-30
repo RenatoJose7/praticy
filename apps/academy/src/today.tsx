@@ -218,15 +218,73 @@ function Story() {
   );
 }
 
-/** Quem estuda: o mascote com a roupa escolhida, o ponto de partida, a semana e as palavras. */
+/** O mascote dentro da roda, que enche até a próxima etapa. O número está no texto ao lado. */
+function Ring({ current, needed }: { current: number; needed: number }) {
+  return (
+    <div className="relative aspect-square w-28 sm:w-36 lg:w-full lg:max-w-48">
+      <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full -rotate-90">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" strokeWidth="7" />
+        {current > 0 && (
+          <circle
+            cx="50"
+            cy="50"
+            r="46"
+            fill="none"
+            stroke="var(--primary)"
+            strokeWidth="7"
+            strokeLinecap="round"
+            pathLength={needed}
+            strokeDasharray={`${current} ${needed}`}
+          />
+        )}
+      </svg>
+      <div className="absolute inset-0 grid place-items-center">
+        <Character pose="teacher" className="w-[68%]" />
+      </div>
+    </div>
+  );
+}
+
+function Lock() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="5" y="11" width="14" height="9" rx="2.5" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
+/** Quem estuda: o mascote na roda de XP, o ponto de partida, a semana e o que já foi feito. */
 function Profile({ me, plan }: { me: Me; plan: StudyPlan }) {
-  const { start, placement, wordCount } = plan;
+  const { start, placement, wordCount, experience, stories, completed, lessons } = plan;
+  const done = [
+    { name: "Aulas", value: `${completed} de ${lessons.length}`, shown: lessons.length > 0 },
+    {
+      name: "Histórias",
+      value: `${stories.finished} de ${stories.total}`,
+      shown: stories.total > 0,
+    },
+    { name: "Palavras consultadas", value: wordCount, shown: true },
+  ].filter((item) => item.shown);
   return (
     <section aria-label="Seu perfil" className="grid min-w-0 grid-cols-1 content-start gap-5">
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 lg:grid-cols-1 lg:gap-2">
-        <Character pose="teacher" className="w-24 sm:w-32 lg:w-full lg:max-w-52" />
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 lg:grid-cols-1 lg:gap-3">
+        <Ring current={experience.current} needed={experience.needed} />
         <div>
           <h2 className="text-2xl wrap-anywhere">{me.displayName}</h2>
+          <p className="font-bold">
+            <span className="text-primary">Etapa {experience.stage}</span> · {experience.current} de{" "}
+            {experience.needed} XP
+          </p>
           <p className="text-secondary">
             {start ? `Aulas a partir do ${start}` : "Nível: ainda não sabemos"}
           </p>
@@ -239,12 +297,26 @@ function Profile({ me, plan }: { me: Me; plan: StudyPlan }) {
         </div>
       </div>
       <Week recent={plan.recent} />
-      {wordCount > 0 && (
-        <p>
-          <strong className="text-2xl font-extrabold">{wordCount}</strong>{" "}
-          {wordCount === 1 ? "palavra consultada" : "palavras consultadas"} nas histórias
-        </p>
-      )}
+      {/* Duas colunas no celular: a próxima aula não pode ficar longe. */}
+      <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-1">
+        <dl className="contents">
+          {done.map(({ name, value }) => (
+            <div
+              key={name}
+              className="flex items-center justify-between gap-3 border-t-2 border-line py-2"
+            >
+              <dt>{name}</dt>
+              <dd className="shrink-0 font-extrabold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex items-center justify-between gap-3 border-t-2 border-line py-2 text-secondary">
+          <p>
+            Amigos <span className="block text-sm">Ainda não disponível</span>
+          </p>
+          <Lock />
+        </div>
+      </div>
     </section>
   );
 }

@@ -11,6 +11,8 @@ test("Hoje: três colunas no computador, uma no celular, sem nada por cima de na
   const news = page.getByRole("region", { name: "Novidades" });
   await expect(profile.getByRole("heading", { name: "Ana" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "The Late Desk" })).toBeVisible();
+  await expect(profile.getByText("Etapa 1 · 0 de 100 XP")).toBeVisible();
+  await expect(profile.getByText("Ainda não disponível")).toBeVisible();
 
   const boxOf = async (part: typeof profile) =>
     (await part.boundingBox()) as { x: number; y: number; width: number; height: number };
@@ -28,7 +30,7 @@ test("Hoje: três colunas no computador, uma no celular, sem nada por cima de na
     // Nada do perfil passa da coluna dele: a semana já ficou atrás da aula uma vez.
     const outside = await profile.evaluate((part) => {
       const edge = part.getBoundingClientRect().right + 0.5;
-      return [...part.querySelectorAll("li, p, a, h2")]
+      return [...part.querySelectorAll("li, p, a, h2, dt, dd, svg")]
         .filter((e) => e.getBoundingClientRect().right > edge)
         .map((e) => e.outerHTML.slice(0, 120));
     });

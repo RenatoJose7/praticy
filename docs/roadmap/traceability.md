@@ -70,7 +70,7 @@
 | FR-407 | AC-24, AC-25 | 7, antes de 12 meses |
 | FR-601 a 606 | AC-26, AC-30, AC-31, AC-35 | 2 a 5 |
 
-Sem critério próprio, por serem desejáveis ou futuros: FR-114, 115, 307, 312, 313. Recebem critério quando entrarem em uma fase.
+Sem critério próprio, por serem desejáveis ou futuros: FR-114, 115, 307, 312, 313. Recebem critério quando entrarem em uma fase. De FR-114, só o XP foi antecipado (C-43), coberto por `experience.test.ts`.
 
 ## 3. Inconsistências corrigidas nesta revisão
 

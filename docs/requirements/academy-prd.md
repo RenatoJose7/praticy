@@ -110,8 +110,8 @@ Estados por objetivo e critérios em [learning-engine-spec.md](learning-engine-s
 
 | Elemento | Regra |
 |---|---|
-| XP | Por esforço concluído, não por acerto nem por tempo parado |
-| Nível de experiência | Nome diferente do nível CEFR e em outra área |
+| XP | Por esforço concluído, não por acerto nem por tempo parado. Aula 50, história 50, "em outra situação" 20, só na primeira vez (T-55) |
+| Nível de experiência | Chama-se **Etapa**, para não confundir com o nível CEFR. Uma a cada 100 XP |
 | Sequência | **Semanal**: dias de meta cumpridos; pausa não zera |
 | Metas | Escolhidas pelo aluno |
 | Histórico | Minutos ativos e objetivos retidos |
