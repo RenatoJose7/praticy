@@ -1,4 +1,6 @@
 import {
+  AccountBlock,
+  AccountLookup,
   type AiState,
   ConfirmRequest,
   FlagKey,
@@ -27,6 +29,7 @@ import { reportRoutes } from "./reports.ts";
 import { reviewRoutes } from "./reviews.ts";
 import {
   clearSession,
+  rejectSession,
   requireAccount,
   requireRole,
   type SessionEnv,
@@ -99,8 +102,15 @@ export function createApp(deps: AppDeps) {
   });
 
   // Entrada e saída ------------------------------------------------------
-  const signIn = (c: Context, session: AuthSession | null, failure: string) => {
+  const signIn = async (c: Context, session: AuthSession | null, failure: string) => {
     if (!session) throw new ApiError("UNAUTHENTICATED", failure);
+    const profile = await deps.store.readOwnAccount({
+      userId: session.user.id,
+      accessToken: session.tokens.accessToken,
+    });
+    if (profile?.status !== "active" || profile.id !== session.user.id) {
+      return rejectSession(c, "Esta conta não está disponível.");
+    }
     writeSession(c, session.tokens);
     return c.body(null, 204);
   };
@@ -212,6 +222,19 @@ export function createApp(deps: AppDeps) {
   // Administração --------------------------------------------------------
   const admin = requireRole("admin");
   reportRoutes(api, deps, account, admin);
+  api.post("/admin/accounts/lookup", account, admin, async (c) => {
+    const { email } = await readBody(c, AccountLookup);
+    const result = await deps.store.findManagedAccount(c.get("account").id, email);
+    if (!result)
+      throw new ApiError("NOT_FOUND", "Nenhuma conta disponível para alteração com esse e-mail.");
+    return c.json(result);
+  });
+  api.put("/admin/accounts/block", account, admin, async (c) => {
+    const { id, blocked } = await readBody(c, AccountBlock);
+    if (!(await deps.store.setAccountBlocked(c.get("account").id, id, blocked)))
+      throw new ApiError("NOT_FOUND");
+    return c.body(null, 204);
+  });
   api.get("/admin/flags", account, admin, async (c) => c.json(await deps.store.readFlags()));
   api.put("/admin/flags/:key", account, admin, async (c) => {
     const key = FlagKey.safeParse(c.req.param("key"));

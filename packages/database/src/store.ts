@@ -3,6 +3,7 @@ import type {
   FlagKey,
   Flags,
   LearningEvent,
+  ManagedAccount,
   PlacementAnswers,
   PlacementResult,
   Preferences,
@@ -56,6 +57,8 @@ export interface Store {
   readOwnAccount(session: { userId: string; accessToken: string }): Promise<OwnAccount | null>;
   readFlags(): Promise<Flags>;
   updatePreferences(userId: string, patch: PreferencesPatch): Promise<void>;
+  findManagedAccount(actorId: string, email: string): Promise<ManagedAccount | null>;
+  setAccountBlocked(actorId: string, userId: string, blocked: boolean): Promise<boolean>;
   setFlag(actorId: string, key: FlagKey, value: boolean): Promise<void>;
   beginAccountDeletion(userId: string): Promise<void>;
   reapplyDeletions(ledger: string[]): Promise<string[]>;
