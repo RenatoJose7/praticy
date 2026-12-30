@@ -62,6 +62,17 @@ export function Player({
     }
     firstScene.current = false;
   }, [sceneId]);
+  // A história rola dentro da própria caixa: cena nova começa do alto, resposta nova vem à vista.
+  const story = useRef<HTMLElement>(null);
+  const latest = useRef<HTMLDivElement>(null);
+  const answered = view?.reply ? view.revision : null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `sceneId` e `answered` pedem a rolagem
+  useEffect(() => {
+    const box = story.current;
+    if (!box) return;
+    const from = latest.current?.getBoundingClientRect().top;
+    box.scrollTop = from === undefined ? 0 : box.scrollTop + from - box.getBoundingClientRect().top;
+  }, [sceneId, answered]);
 
   async function send(interactionId: string, text?: string) {
     if (!view || busy) return;
@@ -94,6 +105,7 @@ export function Player({
       if (conflict) {
         pending.current = null;
         setMoved(null);
+        setReview(null);
         await reload();
       }
       setError(
@@ -120,9 +132,16 @@ export function Player({
   const lookup = (gloss: string) =>
     void api("POST", `/playthroughs/${id}/lookups`, { gloss }).catch(() => {});
 
+  const feedback = (
+    <>
+      {moved && moved.notes.length > 0 && <Notes notes={moved.notes} mode={mode} />}
+      {review && <AiReview key={JSON.stringify(review)} request={review} />}
+    </>
+  );
+
   return (
-    <div className="theme-night min-h-dvh">
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
+    <div className="theme-night flex min-h-dvh flex-col">
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
         <Link href="/" className="flex min-h-11 items-center">
           Sair da história
         </Link>
@@ -142,7 +161,7 @@ export function Player({
           )}
         </div>
       </header>
-      <main className="mx-auto grid max-w-6xl items-start gap-6 px-4 pb-16 lg:grid-cols-[3fr_2fr] lg:gap-x-8">
+      <main className="mx-auto grid w-full max-w-6xl grow content-start items-start gap-6 px-4 pb-6 lg:grid-cols-[3fr_2fr] lg:grid-rows-[auto_1fr] lg:content-stretch lg:gap-x-8">
         <div className="relative overflow-hidden rounded-panel lg:col-span-2">
           {view.map && !view.ended ? (
             <StoryMap
@@ -168,34 +187,47 @@ export function Player({
             </p>
           )}
         </div>
-        <div className="grid min-w-0 gap-6">
+        {/* No computador a altura vem do espaço que sobra, nunca do tamanho do texto. */}
+        <div className="flex min-w-0 flex-col gap-3 lg:h-full lg:min-h-60 lg:[contain:size]">
           <h1 ref={top} tabIndex={-1} lang="en" className="text-xl text-secondary outline-none">
             {view.title}
           </h1>
-          {moved && moved.notes.length > 0 && <Notes notes={moved.notes} mode={mode} />}
-          {review && <AiReview key={JSON.stringify(review)} request={review} />}
-          <div aria-live="polite" className="grid gap-6">
-            <Lines
-              key={view.sceneId}
-              lines={view.lines}
-              glosses={view.glosses}
-              simple={simple}
-              onLookup={lookup}
-            />
-            {view.reply && (
-              <div key={view.reply.label} className="grid gap-4 border-t-2 border-line pt-6">
-                <p lang="en" className="text-secondary">
-                  {view.reply.kind === "choice" ? `You: “${view.reply.label}”` : view.reply.label}
-                </p>
-                <Lines
-                  lines={view.reply.lines}
-                  glosses={view.glosses}
-                  simple={simple}
-                  onLookup={lookup}
-                />
-              </div>
-            )}
-          </div>
+          <section
+            ref={story}
+            aria-label="História"
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: sem foco, o teclado não rola a caixa
+            tabIndex={0}
+            className="relative max-h-[36dvh] min-h-40 overflow-y-auto rounded-control border-2 border-line p-4 [scrollbar-color:var(--border)_transparent] lg:max-h-none lg:min-h-0 lg:grow"
+          >
+            <div aria-live="polite" className="grid gap-6">
+              {!view.reply && feedback}
+              <Lines
+                key={view.sceneId}
+                lines={view.lines}
+                glosses={view.glosses}
+                simple={simple}
+                onLookup={lookup}
+              />
+              {view.reply && (
+                <div
+                  ref={latest}
+                  key={view.reply.label}
+                  className="grid gap-4 border-t-2 border-line pt-6"
+                >
+                  {feedback}
+                  <p lang="en" className="text-secondary">
+                    {view.reply.kind === "choice" ? `You: “${view.reply.label}”` : view.reply.label}
+                  </p>
+                  <Lines
+                    lines={view.reply.lines}
+                    glosses={view.glosses}
+                    simple={simple}
+                    onLookup={lookup}
+                  />
+                </div>
+              )}
+            </div>
+          </section>
         </div>
         <div className="grid min-w-0 gap-4">
           {error && <Notice tone="error">{error}</Notice>}
