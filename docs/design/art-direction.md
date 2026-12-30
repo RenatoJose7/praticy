@@ -16,7 +16,7 @@ Misturar pixel art com ilustração pode parecer dois jogos. Unificar por: **mes
 |---|---|
 | Resolução interna do cenário | 960 × 216, escala inteira |
 | Profundidade | Parede, móveis, piso e primeiro plano andam em ritmos diferentes |
-| Personagem | 48 × 64 px; parado, de lado, de costas e de frente |
+| Personagem | 64 × 72 px; parado, de lado, de costas e de frente, com 8 quadros cada. Cor chapada em três tons e contorno escuro |
 | Ilustração | 1920 × 1080, com recorte seguro para retrato |
 | Retratos | 4 a 6 expressões por personagem central |
 | Formatos | PNG para pixel art; WebP ou AVIF para ilustração |

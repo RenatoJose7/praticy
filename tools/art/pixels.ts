@@ -3,7 +3,7 @@ type Pixels = {
   w: number;
   h: number;
   colors: number;
-  /** Altura da linha de cima que ganha contorno claro (o jogador). Zero: nenhuma. */
+  /** Largura de cada quadro com contorno escuro. Zero: sem contorno. */
   outline: number;
 };
 
@@ -57,18 +57,25 @@ export async function toPixelArt({ parts, w, h, colors, outline }: Pixels): Prom
   const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   for (const i of solid) {
     const p = i / 4;
+    // Pessoas têm cor chapada: pontilhado só no cenário.
     const push =
-      (((bayer[(Math.floor(p / w) % 4) * 4 + ((p % w) % 4)] as number) + 0.5) / 16 - 0.5) * 7;
+      (outline ? 0 : 1) *
+      (((bayer[(Math.floor(p / w) % 4) * 4 + ((p % w) % 4)] as number) + 0.5) / 16 - 0.5) *
+      7;
     const c = palette[nearest(at(i) + push, at(i + 1) + push, at(i + 2) + push)] as number[];
     for (let k = 0; k < 3; k++) d[i + k] = Math.round(c[k] as number);
   }
   if (outline) {
     const filled = new Set(solid);
-    for (let y = 1; y < outline - 1; y++)
-      for (let x = 1; x < w - 1; x++) {
+    for (let y = 1; y < h - 1; y++)
+      for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4;
-        if (!filled.has(i) && [i - 4, i + 4, i - 4 * w, i + 4 * w].some((j) => filled.has(j)))
-          d.set([110, 150, 216, 255], i);
+        if (filled.has(i)) continue;
+        // Sem olhar o quadro vizinho: o contorno de um não pode vazar para o outro.
+        const sides = [i - 4 * w, i + 4 * w];
+        if (x % outline > 0) sides.push(i - 4);
+        if (x % outline < outline - 1) sides.push(i + 4);
+        if (sides.some((j) => filled.has(j))) d.set([12, 14, 30, 255], i);
       }
   }
   g.putImageData(image, 0, 0);
