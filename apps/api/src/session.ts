@@ -32,9 +32,17 @@ export function clearSession(c: Context): void {
   deleteCookie(c, REFRESH, { path: "/", secure: true });
 }
 
+/** A resposta precisa levar os Set-Cookie que apagam a sessão, inclusive no erro. */
+export async function rejectSession(c: Context, message?: string) {
+  clearSession(c);
+  const response = new ApiError("UNAUTHENTICATED", message).toResponse();
+  return c.body(await response.text(), 401, { "content-type": "application/json" });
+}
+
 export function requireAccount(deps: AppDeps): MiddlewareHandler<SessionEnv> {
   return async (c, next) => {
     let accessToken = getCookie(c, ACCESS);
+    let refreshed: Tokens | undefined;
     let user: AuthUser | null = null;
     let account: OwnAccount | null | undefined;
     if (accessToken && deps.store.readAccountByToken) {
@@ -56,10 +64,9 @@ export function requireAccount(deps: AppDeps): MiddlewareHandler<SessionEnv> {
       const refreshToken = getCookie(c, REFRESH);
       const renewed = refreshToken ? await deps.auth.refresh(refreshToken) : null;
       if (!renewed) {
-        clearSession(c);
-        throw new ApiError("UNAUTHENTICATED");
+        return rejectSession(c);
       }
-      writeSession(c, renewed.tokens);
+      refreshed = renewed.tokens;
       user = renewed.user;
       accessToken = renewed.tokens.accessToken;
     }
@@ -67,9 +74,9 @@ export function requireAccount(deps: AppDeps): MiddlewareHandler<SessionEnv> {
       account = await deps.store.readOwnAccount({ userId: user.id, accessToken });
     }
     if (account?.status !== "active" || account.id !== user.id) {
-      clearSession(c);
-      throw new ApiError("UNAUTHENTICATED");
+      return rejectSession(c);
     }
+    if (refreshed) writeSession(c, refreshed);
     c.set("account", account);
     c.set("email", user.email);
     c.set("accessToken", accessToken);

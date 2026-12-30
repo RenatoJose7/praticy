@@ -46,6 +46,7 @@
 | `POST /lexicon/contextual` | Glosa por IA, sob pedido |
 | `GET /ai/status` | Cotas e funções ativas |
 | `POST /reports` | Aviso de erro com print opcional; 1 a cada 3 minutos e 20 por dia, por conta |
+| `POST /admin/accounts/lookup`, `PUT /admin/accounts/block` | Buscar por e-mail exato e alterar o bloqueio por ID. Só administradores ativos. Exclui administradores e contas em exclusão. Cada mudança registra ator, alvo e transição na auditoria. |
 | `GET /admin/reports`, `GET /admin/reports/:id/screenshot`, `PUT /admin/reports/:id` | Ler e resolver avisos |
 | `/admin/*` | Conteúdo, relatos, limites, auditoria |
 

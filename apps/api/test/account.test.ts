@@ -318,3 +318,46 @@ it("respostas levam CSP e não ficam em cache", async () => {
   expect(res.headers.get("content-security-policy")).toContain("default-src 'self'");
   expect(res.headers.get("cache-control")).toBe("no-store");
 });
+
+describe("controle de acesso pelo Painel", () => {
+  it("interrompe sessões, recusa nova entrada e audita uma vez por transição", async () => {
+    const admin = await t.newAccount("access-admin@example.test");
+    const learner = await t.newAccount("access-student@example.test");
+    await t.db.query("insert into public.user_role values ($1,'admin')", [admin.id]);
+    const lookup = "/admin/accounts/lookup";
+    const path = "/admin/accounts/block";
+    const query = { email: learner.email.toUpperCase() };
+    const target = { id: learner.id, blocked: true };
+    expect((await t.browser().send("PUT", path, target)).status).toBe(401);
+    expect((await learner.send("POST", lookup, query)).status).toBe(403);
+    expect((await learner.send("PUT", path, target)).status).toBe(403);
+    await expect(t.deps.store.setAccountBlocked(learner.id, learner.id, true)).rejects.toThrow();
+    expect((await admin.send("PUT", path, { ...target, id: admin.id })).status).toBe(404);
+    expect((await admin.send("PUT", path, { ...target, blocked: "false" })).status).toBe(400);
+    expect(await (await admin.send("POST", lookup, query)).json()).toEqual({
+      id: learner.id,
+      displayName: "Ana",
+      blocked: false,
+    });
+    for (let i = 0; i < 2; i++) expect((await admin.send("PUT", path, target)).status).toBe(204);
+    expect((await learner.send("GET", "/me")).status).toBe(401);
+    const login = () =>
+      learner.send("POST", "/auth/login", { email: learner.email, password: PASSWORD });
+    expect((await login()).status).toBe(401);
+    expect(learner.jar.has("__Host-access")).toBe(false);
+    expect((await admin.send("PUT", path, { ...target, blocked: false })).status).toBe(204);
+    expect((await login()).status).toBe(204);
+    expect((await learner.send("GET", "/me")).status).toBe(200);
+    const log = await t.db.query(
+      "select action,metadata from public.audit_log where actor_id=$1 and target=$2 order by id",
+      [admin.id, learner.id],
+    );
+    expect(log.rows).toEqual([
+      { action: "account_blocked", metadata: { from: "active", to: "blocked" } },
+      { action: "account_unblocked", metadata: { from: "blocked", to: "active" } },
+    ]);
+    await t.db.query("update public.profile set status='deleting' where id=$1", [learner.id]);
+    expect((await admin.send("PUT", path, { ...target, blocked: false })).status).toBe(404);
+    expect((await admin.send("POST", lookup, query)).status).toBe(404);
+  });
+});
