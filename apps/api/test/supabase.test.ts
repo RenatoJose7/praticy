@@ -37,7 +37,10 @@ it("troca de senha: confere o link, grava e encerra as outras sessões", async (
     Response.json({ id: "u" }),
     new Response(null, { status: 204 }),
   ]);
-  const result = await createSupabaseAuth(config, { fetcher }).resetPassword("hash", "nova");
+  const result = await createSupabaseAuth(config, { fetcher }).resetPassword(
+    { token: "hash" },
+    "nova",
+  );
   expect(result?.tokens).toEqual({ accessToken: "at", refreshToken: "rt" });
   expect(calls.map((c) => [c.method, c.path, c.bearer])).toEqual([
     ["POST", "/auth/v1/verify", null],
@@ -86,7 +89,7 @@ it("lê com o token da pessoa e escreve com a chave do servidor", async () => {
 
 it("com entrega própria, pede o link ao Supabase e não revela e-mail já usado", async () => {
   const { calls, fetcher } = fake([
-    Response.json({ hashed_token: "h" }),
+    Response.json({ hashed_token: "h", email_otp: "123456" }),
     new Response("{}", { status: 422 }),
   ]);
   const sent: Mail[] = [];
@@ -94,10 +97,21 @@ it("com entrega própria, pede o link ao Supabase e não revela e-mail já usado
   const person = { email: "e", password: "p", displayName: "Ana", termsVersion: "t" };
   await auth.signup(person);
   await auth.signup(person);
-  expect(sent).toEqual([{ to: "e", kind: "signup", token: "h", name: "Ana" }]);
+  expect(sent).toEqual([{ to: "e", kind: "signup", token: "h", code: "123456", name: "Ana" }]);
   expect(calls[0]).toMatchObject({
     path: "/auth/v1/admin/generate_link",
     key: "sec",
     body: { type: "signup", email: "e", data: { adult_declared: true, terms_version: "t" } },
   });
+});
+
+it("confere o código junto do e-mail, e o link sozinho", async () => {
+  const { calls, fetcher } = fake([session(), session()]);
+  const auth = createSupabaseAuth(config, { fetcher });
+  await auth.confirmEmail({ email: "e", code: "123456" });
+  await auth.confirmEmail({ token: "h" });
+  expect(calls.map((c) => c.body)).toEqual([
+    { type: "email", email: "e", token: "123456" },
+    { type: "email", token_hash: "h" },
+  ]);
 });

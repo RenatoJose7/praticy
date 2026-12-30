@@ -10,10 +10,10 @@ Supabase Auth, com a API como intermediária da sessão. O navegador não guarda
 
 | Fluxo | Comportamento |
 |---|---|
-| Cadastro | E-mail e senha + Turnstile → resposta neutra → verificação por e-mail |
+| Cadastro | E-mail e senha + Turnstile → resposta neutra → código de 6 números por e-mail, com botão como alternativa |
 | Login | Senha ou link mágico; limite por IP e por conta |
 | Verificação | Obrigatória antes de qualquer função com IA |
-| Recuperação | Link de uso único; encerra as demais sessões |
+| Recuperação | Código ou botão de uso único; encerra as demais sessões |
 | Sessões | Renovação rotativa; "sair de todos os dispositivos" |
 | Exclusão | Login recente → confirmação → bloqueio imediato → apagamento em até 7 dias; backups expiram depois |
 | Exportação | Na Fase 1: JSON baixado na hora, após conferir a senha. CSV entra com o vocabulário |
@@ -24,9 +24,11 @@ Login social fica para depois: reduz senha fraca, mas envolve terceiros.
 
 **Como está:** a API confere a sessão no provedor a cada requisição, para que "sair de todos" e o bloqueio valham na hora. Custa uma ida a mais ao Supabase; medir contra NFR-02 na publicação. O link de ativação pede um clique, pois leitores de e-mail abrem links sozinhos, e o token fica depois do `#`, que não chega ao servidor.
 
-**Projeto Supabase de teste:** em São Paulo (`sa-east-1`) desde 29/12/2026; o primeiro, `praticy-dev`, ficou em Oregon e foi substituído. Rodando no computador (`pnpm dev:supabase`), a API pede o link ao Supabase (`/admin/generate_link`) e o mostra no terminal; nenhum e-mail sai. Papel de administrador e acesso à IA são dados por SQL, uma vez.
+**Código por e-mail (C-41, T-54):** código e link vêm do mesmo pedido ao Supabase; usar um gasta o outro, e pedir de novo invalida os dois. O código só vale junto do e-mail. São 6 tentativas por e-mail a cada 15 minutos, de qualquer endereço. Quem for barrado por tentativas de outra pessoa ainda entra pelo botão. No cadastro, o "nome" só aparece no e-mail se for curto e sem endereço ou marcação, porque qualquer um pode cadastrar o e-mail de outra pessoa.
 
-**E-mail na publicação (consulta em 29/12/2026):** no plano grátis, projeto criado a partir de 03/06/2026 [não edita os modelos de e-mail](https://supabase.com/docs/guides/auth/auth-email-templates) com o envio embutido, que só atende membros da equipe e [2 mensagens por hora](https://supabase.com/docs/guides/auth/auth-smtp). Portanto, publicar o cadastro exige um serviço de e-mail próprio. Com ele: modelos em `/academy/confirmar#token={{ .TokenHash }}&nome={{ .Data.display_name }}` e `/academy/nova-senha#token={{ .TokenHash }}`. Em qualquer caso: senha mínima de 10 e confirmação de e-mail ligada.
+**Projeto Supabase de teste:** em São Paulo (`sa-east-1`) desde 29/12/2026; o primeiro, `praticy-dev`, ficou em Oregon e foi substituído. Rodando no computador (`pnpm dev:supabase`), a API pede código e link ao Supabase (`/admin/generate_link`) e envia pelo Resend se houver `RESEND_API_KEY`; sem a chave, ou se o envio falhar, eles aparecem no terminal. Papel de administrador e acesso à IA são dados por SQL, uma vez.
+
+**E-mail na publicação (consulta em 29/12/2026):** sai pelo [Resend](https://resend.com/docs/api-reference/emails/send-email), com `RESEND_API_KEY` e `MAIL_FROM`. Enquanto o subdomínio não for verificado, o endereço de teste só entrega ao e-mail do dono da conta. O envio acontece depois da resposta, para que nem erro nem demora revelem quem tem conta. O envio do próprio Supabase não serve: no plano grátis, projeto criado a partir de 03/06/2026 [não edita os modelos de e-mail](https://supabase.com/docs/guides/auth/auth-email-templates) com o envio embutido, que só atende membros da equipe e [2 mensagens por hora](https://supabase.com/docs/guides/auth/auth-smtp). No Supabase: senha mínima de 10 e confirmação de e-mail ligada.
 
 ## 3. Papéis
 

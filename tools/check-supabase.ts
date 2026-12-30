@@ -79,8 +79,8 @@ async function newPerson(name: string) {
   const email = `teste-${name}-${randomBytes(5).toString("hex")}@praticy.test`;
   const secret = password();
   await auth.signup({ email, password: secret, displayName: name, termsVersion: "teste" });
-  const token = mails.findLast((m) => m.to === email)?.token;
-  const session = token ? await auth.confirmEmail(token) : null;
+  const code = mails.findLast((m) => m.to === email)?.code;
+  const session = code ? await auth.confirmEmail({ email, code }) : null;
   if (!session) throw new Error("O Supabase não criou a pessoa fictícia.");
   const person = { email, password: secret, session };
   people.push(person);
@@ -253,10 +253,15 @@ try {
   });
   check("cadastro repetido não gera link nem troca a senha", mails.length === mailsBefore);
   await auth.requestRecovery({ email: a.email });
-  const recovery = mails.at(-1)?.token ?? "";
+  const recovery = { token: mails.at(-1)?.token ?? "" };
+  const recoveryCode = { email: a.email, code: mails.at(-1)?.code ?? "" };
   const next = password();
   const reset = await auth.resetPassword(recovery, next);
   check("troca a senha pelo link", reset?.user.id === idA);
+  check(
+    "usar o link gasta o código do mesmo e-mail",
+    (await auth.resetPassword(recoveryCode, password())) === null,
+  );
   check(
     "o link de troca só vale uma vez",
     (await auth.resetPassword(recovery, password())) === null,

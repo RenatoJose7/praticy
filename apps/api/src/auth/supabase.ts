@@ -1,5 +1,12 @@
 import type { SupabaseConfig } from "@praticy/database";
-import { type AuthProvider, type AuthSession, AuthUnavailable, type Mail } from "./provider.ts";
+import {
+  type AuthProvider,
+  type AuthSession,
+  AuthUnavailable,
+  type Mail,
+  type Proof,
+  type SendMail,
+} from "./provider.ts";
 
 type TokenResponse = {
   access_token?: string;
@@ -16,12 +23,12 @@ function toSession(body: TokenResponse | null): AuthSession | null {
 }
 
 /**
- * Supabase Auth por HTTP. Com `sendMail`, o link é pedido ao Supabase e entregue por nós.
+ * Supabase Auth por HTTP. Com `sendMail`, o link e o código são pedidos ao Supabase e entregues por nós.
  * Sem ele, quem envia é o Supabase, e os modelos de e-mail precisam usar `{{ .TokenHash }}`.
  */
 export function createSupabaseAuth(
   config: SupabaseConfig,
-  { fetcher = fetch, sendMail }: { fetcher?: typeof fetch; sendMail?: (mail: Mail) => void } = {},
+  { fetcher = fetch, sendMail }: { fetcher?: typeof fetch; sendMail?: SendMail } = {},
 ): AuthProvider {
   async function call<T>(
     method: string,
@@ -52,12 +59,26 @@ export function createSupabaseAuth(
   const captcha = (token?: string) =>
     token ? { gotrue_meta_security: { captcha_token: token } } : {};
 
-  async function deliver(mail: Omit<Mail, "token">, extra: object = {}): Promise<void> {
-    const link = await call<{ hashed_token: string }>("POST", "/admin/generate_link", {
-      admin: true,
-      body: { type: mail.kind, email: mail.to, ...extra },
-    });
-    if (link) sendMail?.({ ...mail, token: link.hashed_token });
+  const verify = async (type: "email" | "recovery", proof: Proof) =>
+    toSession(
+      await call("POST", "/verify", {
+        body:
+          "token" in proof
+            ? { type, token_hash: proof.token }
+            : { type, email: proof.email, token: proof.code },
+      }),
+    );
+
+  async function deliver(mail: Omit<Mail, "token" | "code">, extra: object = {}): Promise<void> {
+    const link = await call<{ hashed_token: string; email_otp: string }>(
+      "POST",
+      "/admin/generate_link",
+      {
+        admin: true,
+        body: { type: mail.kind, email: mail.to, ...extra },
+      },
+    );
+    if (link) await sendMail?.({ ...mail, token: link.hashed_token, code: link.email_otp });
   }
 
   return {
@@ -79,19 +100,13 @@ export function createSupabaseAuth(
         }),
       );
     },
-    async confirmEmail(token) {
-      return toSession(
-        await call("POST", "/verify", { body: { type: "email", token_hash: token } }),
-      );
-    },
+    confirmEmail: (proof) => verify("email", proof),
     async requestRecovery({ email, captchaToken }) {
       if (sendMail) return deliver({ to: email, kind: "recovery" });
       await call("POST", "/recover", { body: { email, ...captcha(captchaToken) } });
     },
-    async resetPassword(token, password) {
-      const session = toSession(
-        await call("POST", "/verify", { body: { type: "recovery", token_hash: token } }),
-      );
+    async resetPassword(proof, password) {
+      const session = await verify("recovery", proof);
       if (!session) return null;
       const bearer = session.tokens.accessToken;
       if (!(await call("PUT", "/user", { bearer, body: { password } }))) return null;

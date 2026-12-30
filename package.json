@@ -22,6 +22,7 @@
     "test:e2e": "pnpm build && pnpm size:check && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "test:e2e:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium-headless-shell",
     "art": "PLAYWRIGHT_BROWSERS_PATH=0 node tools/art/render.ts",
+    "art:mail": "PLAYWRIGHT_BROWSERS_PATH=0 node tools/art/mail.ts",
     "content:check": "node tools/validate-content.ts",
     "content:build": "node tools/validate-content.ts --escrever",
     "secrets:check": "node tools/scan-secrets.ts",

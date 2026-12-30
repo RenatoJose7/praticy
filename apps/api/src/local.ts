@@ -13,6 +13,7 @@ import type { Mail } from "./auth/provider.ts";
 import { createSupabaseAuth } from "./auth/supabase.ts";
 import type { AppDeps } from "./deps.ts";
 import { useSupabaseIPv4 } from "./local-dns.ts";
+import { linkOf } from "./mail.ts";
 import { runDailyMaintenance } from "./maintenance.ts";
 
 const TYPES: Record<string, string> = {
@@ -24,6 +25,7 @@ const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
 };
 const repo = new URL("../../..", import.meta.url).pathname;
 
@@ -50,15 +52,12 @@ type ServerOptions = {
   origin: string;
   serveBuilt?: boolean;
   ai?: Provider;
-  onMail: (mail: Mail, link: string) => void;
+  onMail: (mail: Mail, link: string) => unknown;
 };
 
 function mailer({ origin, onMail }: ServerOptions) {
   return (mail: Mail) => {
-    const page = mail.kind === "signup" ? "confirmar" : "nova-senha";
-    const hash = new URLSearchParams({ token: mail.token });
-    if (mail.name) hash.set("nome", mail.name);
-    onMail(mail, `${origin}/academy/${page}#${hash}`);
+    return onMail(mail, linkOf(mail, origin));
   };
 }
 
@@ -102,8 +101,8 @@ export async function startLocalServer(options: ServerOptions & { dataDir?: stri
   const provider = createLocalAuth(db, mailer(options));
   const auth: typeof provider = {
     ...provider,
-    async confirmEmail(token) {
-      const session = await provider.confirmEmail(token);
+    async confirmEmail(proof) {
+      const session = await provider.confirmEmail(proof);
       // Só no ambiente local: a primeira conta confirmada administra e tem IA.
       if (session) {
         await db.query(

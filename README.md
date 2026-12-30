@@ -44,7 +44,7 @@ pnpm install
 pnpm dev
 ```
 
-Abra <http://localhost:4200>. O banco fica em `.data/`, só no seu computador. Nenhum e-mail é enviado: o link de ativação aparece no terminal. **A primeira conta ativada vira administradora.**
+Abra <http://localhost:4200>. O banco fica em `.data/`, só no seu computador. Nenhum e-mail é enviado: o código de ativação aparece no terminal. **A primeira conta ativada vira administradora.**
 
 ## Conferir
 
@@ -54,6 +54,7 @@ Abra <http://localhost:4200>. O banco fica em `.data/`, só no seu computador. N
 | `pnpm test:e2e:install` | Baixa o navegador de teste (uma vez) |
 | `pnpm test:e2e` | Jornadas em celular, tablet e computador, com acessibilidade |
 | `pnpm art` | Gera de novo o personagem e a paisagem |
+| `pnpm art:mail` | Gera de novo a capa dos e-mails |
 | `pnpm dev:supabase` | Roda com o projeto Supabase do `.env` |
 | `pnpm supabase:check` | Testa o isolamento entre contas no Supabase real |
 

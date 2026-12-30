@@ -17,6 +17,7 @@ const REVIEW: WritingReview = {
 type Site = {
   origin: string;
   links: string[];
+  codes: string[];
   db: Awaited<ReturnType<typeof startLocalServer>>["db"];
 };
 
@@ -28,6 +29,7 @@ export const test = base.extend<object, { site: Site }>({
       const port = 4300 + info.parallelIndex;
       const origin = `http://localhost:${port}`;
       const links: string[] = [];
+      const codes: string[] = [];
       const server = await startLocalServer({
         port,
         origin,
@@ -37,9 +39,12 @@ export const test = base.extend<object, { site: Site }>({
           noTraining: true,
           generate: async () => ({ output: REVIEW, inputTokens: 1, outputTokens: 1 }),
         },
-        onMail: (_, link) => links.push(link),
+        onMail: (mail, link) => {
+          links.push(link);
+          codes.push(mail.code);
+        },
       });
-      await use({ origin, links, db: server.db });
+      await use({ origin, links, codes, db: server.db });
       await server.close();
     },
     { scope: "worker", timeout: 60_000 },

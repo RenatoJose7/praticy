@@ -10,6 +10,9 @@ export type SignupInput = {
   captchaToken?: string | undefined;
 };
 
+/** O que a pessoa recebeu por e-mail: o link inteiro ou o código curto. */
+export type Proof = { token: string } | { email: string; code: string };
+
 /** Provedor fora do ar. Diferente de credencial inválida, que devolve `null`. */
 export class AuthUnavailable extends Error {}
 
@@ -21,11 +24,11 @@ export interface AuthProvider {
     password: string;
     captchaToken?: string | undefined;
   }): Promise<AuthSession | null>;
-  confirmEmail(token: string): Promise<AuthSession | null>;
+  confirmEmail(proof: Proof): Promise<AuthSession | null>;
   /** Não revela se o e-mail existe. */
   requestRecovery(input: { email: string; captchaToken?: string | undefined }): Promise<void>;
   /** Troca a senha e encerra as outras sessões. */
-  resetPassword(token: string, password: string): Promise<AuthSession | null>;
+  resetPassword(proof: Proof, password: string): Promise<AuthSession | null>;
   /** Confere no provedor, para que sessão encerrada valha na hora. */
   getUser(accessToken: string): Promise<AuthUser | null>;
   refresh(refreshToken: string): Promise<AuthSession | null>;
@@ -33,5 +36,12 @@ export interface AuthProvider {
   deleteUser(userId: string): Promise<void>;
 }
 
-/** Link de uso único a entregar à pessoa. */
-export type Mail = { to: string; kind: "signup" | "recovery"; token: string; name?: string };
+/** Link e código do mesmo pedido: usar um gasta o outro. */
+export type Mail = {
+  to: string;
+  kind: "signup" | "recovery";
+  token: string;
+  code: string;
+  name?: string;
+};
+export type SendMail = (mail: Mail) => unknown;
