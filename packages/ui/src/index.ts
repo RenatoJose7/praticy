@@ -15,6 +15,7 @@ export { mountApp } from "./mount.tsx";
 export { OUTFITS, type Outfit, readOutfit, writeOutfit } from "./outfits.ts";
 export { SessionGate, useSession } from "./session.tsx";
 export { Loading, Skeleton } from "./skeleton.tsx";
+export { audio, drawSound, noise, playSound, SOUNDS, type Sound, setSound } from "./sound.ts";
 export { readTheme, type Theme, writeTheme } from "./theme.ts";
 export { useResource } from "./use-resource.ts";
 export { useSubmit } from "./use-submit.ts";

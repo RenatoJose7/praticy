@@ -1,6 +1,7 @@
 import type { ReviewReply, ReviewRequest, WritingReview } from "@praticy/contracts";
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api.ts";
+import { playSound } from "./sound.ts";
 
 const VERDICT: Record<WritingReview["verdict"], string> = {
   correct: "Está certo.",
@@ -18,7 +19,10 @@ export function AiReview({ request }: { request: ReviewRequest }) {
     if (asked.current) return;
     asked.current = true;
     api<ReviewReply>("POST", "/writing/feedback", request)
-      .then(setReply)
+      .then((next) => {
+        setReply(next);
+        if (next.review) playSound("corrected");
+      })
       .catch(() => setReply({ review: null }));
   }, [request]);
 

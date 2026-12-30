@@ -14,7 +14,9 @@ import {
   api,
   Button,
   Notice,
+  playSound,
   ReportLink,
+  setSound,
   useResource,
   useSubmit,
 } from "@praticy/ui";
@@ -51,7 +53,8 @@ export function Player({
   // A ação que falhou volta com a mesma chave: se já tinha chegado, não se repete.
   const pending = useRef<Pending | null>(null);
   const view = moved && (!data || moved.view.revision >= data.revision) ? moved.view : data;
-  useMusic(view?.music, audible);
+  useMusic(view ? (view.music ?? "calm") : undefined, audible);
+  useEffect(() => setSound(audible), [audible]);
   const top = useRef<HTMLHeadingElement>(null);
   const [went, setWent] = useState<{ scene: string; at: MapPlace } | null>(null);
   const targets = view?.map?.targets ?? {};
@@ -98,10 +101,12 @@ export function Player({
         };
     pending.current = next;
     setSending(interactionId);
+    playSound("choose");
     setError(null);
     const { key, ...body } = next;
     try {
       setMoved(await api<ActionResult>("POST", `/playthroughs/${id}/actions`, body, key));
+      playSound("line");
       pending.current = null;
       // Na imersão, a correção espera a aula: a história não para.
       setReview(

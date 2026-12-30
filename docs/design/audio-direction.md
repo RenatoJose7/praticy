@@ -24,6 +24,9 @@ Voz sintética é modelo **aceitável, não ideal**: entonação expressiva é l
 ## 3. Música e efeitos
 
 - No episódio-teste, a música é nossa, gerada por código (T-46), e muda de volume e abafamento conforme a cena.
+- Efeitos e ambiente também são gerados por código (`packages/ui/src/sound.ts`). Tudo segue "Tocar áudio" da conta.
+- Aula: acerto, erro, resposta incerta e chegada da correção da IA têm som próprio, sempre junto do texto. O de erro é grave e macio, nunca uma buzina.
+- História: chuva e zumbido do prédio em todas as cenas, e uma trilha calma nas que não têm música. São **iguais em todas**, para não denunciar nada.
 - Origem do restante: CC0 ou CC BY, com crédito, ou encomenda. Nada com restrição não comercial.
 - Música baixa sob diálogo (redução automática de ~12 dB).
 - Volumes separados: voz, música, efeitos, ambiente.

@@ -45,7 +45,12 @@ mountApp(
       )}
     </Route>
     <Route path="/aula/:id">
-      {({ id }) => inside((me) => <LessonPage id={id} ai={me.ai === "on"} />, <LessonSkeleton />)}
+      {({ id }) =>
+        inside(
+          (me) => <LessonPage id={id} ai={me.ai === "on"} sound={me.preferences.audioEnabled} />,
+          <LessonSkeleton />,
+        )
+      }
     </Route>
     <Route>
       {inside(

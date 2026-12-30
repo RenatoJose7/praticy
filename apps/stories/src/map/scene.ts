@@ -1,4 +1,5 @@
 import type { MapPlace, SceneMap } from "@praticy/contracts";
+import { playSound } from "@praticy/ui";
 import * as Phaser from "phaser";
 import cityUrl from "../art/city.png";
 import floorUrl from "../art/floor.png";
@@ -383,7 +384,9 @@ class Lobby extends Phaser.Scene {
       }
       this.fade(a, 1);
     }
-    this.liftInUse = map.party || map.people.some((p) => p.at === "lift");
+    const lift = map.party || map.people.some((p) => p.at === "lift");
+    if (lift && !this.liftInUse) playSound("lift");
+    this.liftInUse = lift;
     if (this.options.still) this.openness = this.liftInUse ? 1 : 0;
     this.fade(this.box, map.box ? 1 : 0);
     for (const marker of this.markers.values()) marker.destroy();
@@ -465,6 +468,7 @@ class Lobby extends Phaser.Scene {
     if (near === this.near) return;
     this.near = near;
     this.mark();
+    if (near) playSound("near");
     // Pelo teclado, as opções acompanham quem anda.
     if (near && this.held.size) this.options.onPlace(near);
   }
@@ -509,7 +513,13 @@ class Lobby extends Phaser.Scene {
         p.z += (az / time) * delta;
       }
     }
-    if (this.walking) p.phase += delta * 0.018;
+    if (this.walking) {
+      const before = Math.floor(p.phase / 4);
+      p.phase += delta * 0.018;
+      // Um pé toca o chão a cada meia volta da passada.
+      const foot = Math.floor(p.phase / 4);
+      if (foot !== before) playSound(foot % 2 ? "stepLeft" : "stepRight");
+    }
     this.reach();
   }
 
