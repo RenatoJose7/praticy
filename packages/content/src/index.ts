@@ -1,0 +1,33 @@
+import type { Campaign, Stage } from "@praticy/narrative-engine";
+import stage from "../sealed/demo-episode.stage.json" with { type: "json" };
+import pack from "../sealed/pack.json" with { type: "json" };
+import type { Exercise, Lesson } from "./schema.ts";
+
+export type { Exercise, Lesson } from "./schema.ts";
+export type Content = { lessons: Lesson[]; campaigns: Campaign[] };
+
+const stages: Record<string, unknown> = { "demo-episode": stage };
+
+const published = (status: string) => status === "pilot" || status === "human_validated";
+export const isDraftLesson = (lesson: Lesson) =>
+  ![...lesson.exercises, ...lesson.transfer].every((e: Exercise) => published(e.status));
+
+/**
+ * Conteúdo compilado por `pnpm content:build`. Só o servidor importa este pacote.
+ * Rascunho, sem a segunda revisão, só aparece em ambiente de teste.
+ */
+export function loadContent({ drafts }: { drafts: boolean }): Content {
+  const { lessons, campaigns, lexicon } = pack as unknown as Content & {
+    lexicon: Record<string, string>;
+  };
+  return {
+    lessons: lessons.filter((l) => drafts || !isDraftLesson(l)),
+    campaigns: campaigns
+      .filter((c) => c.status === "pilot" || (drafts && c.status === "draft"))
+      .map((c) => ({
+        ...c,
+        lexicon,
+        ...(stages[c.id] ? { stage: stages[c.id] as Stage } : {}),
+      })),
+  };
+}

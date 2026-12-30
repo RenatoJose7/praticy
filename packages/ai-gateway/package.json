@@ -1,0 +1,11 @@
+{
+  "name": "@praticy/ai-gateway",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@praticy/contracts": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

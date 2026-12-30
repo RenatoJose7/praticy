@@ -1,0 +1,48 @@
+{
+  "name": "praticy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env tools/dev.ts",
+    "dev:supabase": "node --env-file=.env tools/dev.ts --supabase",
+    "ai:check": "node --env-file-if-exists=.env tools/check-ai.ts",
+    "supabase:check": "node --env-file=.env tools/check-supabase.ts",
+    "build": "pnpm -r --filter './apps/*' run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "size:check": "node tools/check-size.ts",
+    "test:e2e": "pnpm build && pnpm size:check && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
+    "test:e2e:install": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium-headless-shell",
+    "art": "PLAYWRIGHT_BROWSERS_PATH=0 node tools/art/render.ts",
+    "content:check": "node tools/validate-content.ts",
+    "content:build": "node tools/validate-content.ts --escrever",
+    "secrets:check": "node tools/scan-secrets.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm content:check && pnpm secrets:check && pnpm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@praticy/contracts": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

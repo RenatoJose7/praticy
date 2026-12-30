@@ -1,0 +1,86 @@
+# Experiência da Academy
+
+**Responsabilidade:** telas, navegação e estados. Regras de produto no [PRD](../requirements/academy-prd.md).
+
+## 1. Princípio
+
+Ao abrir, uma pergunta é respondida: **o que faço agora, e por quê?** O restante é secundário.
+
+## 2. Mapa
+
+```mermaid
+flowchart LR
+  H[Hoje] --> S[Sessão] --> F[Fechamento]
+  H --> C[Curso] --> A[Aula]
+  H --> P[Progresso] --> E[Evidências]
+  H --> V[Vocabulário]
+  A & S --> T[Tutor lateral]
+  H --> ST[Stories]
+```
+
+Quatro destinos fixos: Hoje, Curso, Vocabulário, Progresso. No celular, barra inferior; no computador, lateral. O tutor abre como painel **com o contexto da tela**, não como seção.
+
+## 3. Hoje
+
+```
+┌───────────────────────────────────────────────┐
+│ Sua sessão de 30 min               [15 30 45] │
+│                                               │
+│ 1  Revisar 12 palavras               6 min    │
+│ 2  "since" e "for"                   8 min    │
+│    Apareceu em três conversas suas            │
+│ 3  Aula: há quanto tempo?           12 min    │
+│ 4  Escrever a um colega              4 min    │
+│                                               │
+│ [ Começar sessão ]                            │
+├───────────────────────────────────────────────┤
+│ Continuar a história →                        │
+└───────────────────────────────────────────────┘
+```
+
+O motivo aparece só quando há um, em uma linha, com link para a evidência.
+
+**Como está no código (29/12/2026, `apps/academy/src/today.tsx` e `trail.tsx`):**
+
+1. Semana de segunda a domingo, com os dias em que houve estudo ou consulta. Dia vazio não é cobrado.
+2. Próxima aula em destaque, com objetivo e motivo, e o personagem sobre a paisagem.
+3. "Se sobrar tempo": as outras aulas sugeridas.
+4. "Seu caminho": trilha das unidades de A1 ou B1 sobre a paisagem (`trail.webp`, que se repete na vertical). Concluída: verde com sinal de feito. Atual: azul. Prevista: tracejada e não abre. Os nomes estão em `course.ts` e vêm do currículo.
+5. "Você lembra?": até 6 palavras consultadas nas histórias, com a tradução escondida. Não gera evidência.
+6. História em andamento.
+
+Falta: sessão com vários blocos seguidos, duração ajustável na tela, retomar a aula no exercício exato e link do motivo para a evidência.
+
+## 4. Sessão
+
+- Tela única, sem menu. Progresso por blocos, não por porcentagem.
+- Sair preserva o ponto exato.
+- Correção no mesmo lugar da resposta: o que você escreveu, sugestão, motivo em uma frase.
+- Cor nunca é o único sinal: ícone e texto distinguem **erro**, **pouco natural** e **alternativa**.
+- "Minha resposta está certa" fica visível em todo item corrigido.
+- Veredito incerto: "Não tenho certeza desta. Ela não afeta seu progresso."
+
+## 5. Progresso
+
+- Quatro competências, mais gramática e vocabulário como diagnóstico, cada uma com **faixa e confiança**: "Leitura: entre B1 e B2, confiança média".
+- Cada objetivo abre a lista de evidências, com data e origem.
+- Sem nota única de "fluência".
+- Pouca evidência mostra "ainda não sabemos" e o que fazer para descobrir.
+
+## 6. Estados obrigatórios
+
+| Estado | Mensagem |
+|---|---|
+| Primeiro acesso | Objetivo, tempo e convite ao diagnóstico, que pode ser adiado |
+| Sem revisões | "Nada vencido hoje." e próximo bloco |
+| IA: cota do dia acabou | "O tutor volta às 5h. Aulas e revisões funcionam normalmente." |
+| IA: conta sem acesso | "Nesta fase, o tutor com IA não está disponível na sua conta." Sem prometer data |
+| IA: queda ou desligada | "O tutor está fora do ar. Sua pergunta ficou guardada." |
+| IA: resposta incerta | "Não tenho certeza" e o que fazer: lista de verificação ou contestar |
+| Sem rede | "Resposta guardada. A correção aparece quando a conexão voltar." |
+| Voltou após pausa | Fila limitada, sem culpa: "Escolhemos 20 das 140 revisões" |
+| Avaliação | Tutor e dicionário ausentes, com explicação antes de começar |
+
+## 7. Linguagem
+
+Interface em português no A1 e A2; opção de inglês a partir do B1. Botões dizem a ação ("Enviar texto", "Ver correção"). O personagem aparece, mas não fala nem cobra. Sem exagero ou cobrança por ausência.

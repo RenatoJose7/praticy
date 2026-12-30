@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito/index.css";
+@import "./character.css";
+@source "./";
+
+/* Fonte dos valores: docs/design/design-system.md */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #e8f1ff;
+  --text: #22303c;
+  --text-secondary: #566573;
+  --primary: #1a63e0;
+  --primary-edge: #1148a8;
+  --on-primary: #ffffff;
+  --success: #1c7a3e;
+  --warning: #8a5200;
+  --error: #c42b2b;
+  --border: #7f8d9a;
+  --line: #dde5ec;
+  --art: none;
+}
+:root[data-theme="dark"],
+.theme-night {
+  color-scheme: dark;
+  --bg: #131c26;
+  --surface: #1a2632;
+  --tint: #203650;
+  --text: #edf3f8;
+  --text-secondary: #adbccb;
+  --primary: #7db2ff;
+  --primary-edge: #4379c9;
+  --on-primary: #0f1b2b;
+  --success: #7fd59b;
+  --warning: #f0bc66;
+  --error: #ff9c94;
+  --border: #7b8c9d;
+  --line: #34465a;
+  --art: brightness(0.6) saturate(0.85);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --bg: #131c26;
+    --surface: #1a2632;
+    --tint: #203650;
+    --text: #edf3f8;
+    --text-secondary: #adbccb;
+    --primary: #7db2ff;
+    --primary-edge: #4379c9;
+    --on-primary: #0f1b2b;
+    --success: #7fd59b;
+    --warning: #f0bc66;
+    --error: #ff9c94;
+    --border: #7b8c9d;
+    --line: #34465a;
+    --art: brightness(0.6) saturate(0.85);
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-secondary: var(--text-secondary);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-border: var(--border);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-primary-edge: var(--primary-edge);
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+  --radius-control: 14px;
+  --radius-panel: 24px;
+}
+
+/* Dentro de um episódio é sempre noite, seja qual for o tema. */
+.theme-night {
+  --art: none;
+  background: var(--bg);
+  color: var(--text);
+}
+@utility appear {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: appear 0.5s ease-out backwards;
+  }
+}
+@utility skeleton {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skeleton 0.9s ease-in-out infinite alternate;
+  }
+}
+@keyframes skeleton {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  h1,
+  h2 {
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+}

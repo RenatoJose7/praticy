@@ -1,0 +1,153 @@
+{
+ "s10": {
+  "people": [
+   {
+    "speaker": "dana",
+    "look": 1,
+    "at": "desk"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "desk",
+   "a2": "box",
+   "a3": "desk",
+   "a4": "desk"
+  }
+ },
+ "s20": {
+  "people": [],
+  "box": true,
+  "actions": {
+   "a1": "desk"
+  }
+ },
+ "s30": {
+  "people": [
+   {
+    "speaker": "samuel",
+    "look": 2,
+    "at": "hall"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "hall",
+   "a2": "hall",
+   "a3": "board",
+   "a4": "hall"
+  }
+ },
+ "s40": {
+  "people": [
+   {
+    "speaker": "man",
+    "look": 3,
+    "at": "lift"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "lift",
+   "a2": "lift",
+   "a3": "lift",
+   "a4": "lift"
+  }
+ },
+ "s50": {
+  "people": [
+   {
+    "speaker": "samuel",
+    "look": 2,
+    "at": "hall"
+   }
+  ],
+  "box": false,
+  "actions": {
+   "a1": "hall",
+   "a2": "hall"
+  }
+ },
+ "s55": {
+  "people": [],
+  "box": false,
+  "actions": {
+   "a1": "desk"
+  }
+ },
+ "s56": {
+  "people": [],
+  "box": true,
+  "actions": {
+   "a1": "desk"
+  }
+ },
+ "s60": {
+  "people": [
+   {
+    "speaker": "theo",
+    "look": 3,
+    "at": "lift"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "lift",
+   "a2": "lift"
+  }
+ },
+ "s70": {
+  "people": [
+   {
+    "speaker": "man",
+    "look": 3,
+    "at": "lift"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "lift",
+   "a2": "lift"
+  }
+ },
+ "s75": {
+  "people": [],
+  "box": true,
+  "actions": {
+   "a1": "desk"
+  }
+ },
+ "s80": {
+  "people": [
+   {
+    "speaker": "samuel",
+    "look": 2,
+    "at": "hall"
+   }
+  ],
+  "box": false,
+  "actions": {
+   "a1": "hall",
+   "a2": "hall"
+  }
+ },
+ "s85": {
+  "people": [
+   {
+    "speaker": "samuel",
+    "look": 2,
+    "at": "desk"
+   },
+   {
+    "speaker": "theo",
+    "look": 3,
+    "at": "board"
+   }
+  ],
+  "box": false,
+  "party": true,
+  "actions": {
+   "a1": "desk"
+  }
+ }
+}

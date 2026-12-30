@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "praticy", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 4200 },
+    {
+      "name": "praticy-supabase",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev:supabase"],
+      "port": 4200
+    }
+  ]
+}

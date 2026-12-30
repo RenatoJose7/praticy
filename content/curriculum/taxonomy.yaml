@@ -1,0 +1,33 @@
+# IDs são permanentes: renomear é criar outro com `replaces`.
+# Só as duas unidades da fatia vertical. As demais entram com seus lotes
+# (docs/requirements/curriculum-a1-b1.md).
+components:
+  - { id: grammar.be-present, level: A1 }
+  - { id: grammar.subject-pronouns, level: A1 }
+  - { id: lexis.personal-details, level: A1 }
+  - { id: sound.no-extra-final-vowel, level: A1 }
+  - { id: grammar.present-perfect-duration, level: B1 }
+  - { id: grammar.for-since, level: B1 }
+  - { id: sound.weak-been, level: B1 }
+
+objectives:
+  - id: obj.a1.introduce
+    unit: A1-01
+    skills: [speaking]
+    components: [grammar.be-present, grammar.subject-pronouns, sound.no-extra-final-vowel]
+  - id: obj.a1.spell-name
+    unit: A1-01
+    skills: [listening, speaking]
+    components: [lexis.personal-details]
+  - id: obj.a1.basic-form
+    unit: A1-01
+    skills: [reading, writing]
+    components: [lexis.personal-details]
+  - id: obj.b1.duration-to-present
+    unit: B1-02
+    skills: [speaking, writing]
+    components: [grammar.present-perfect-duration, grammar.for-since, sound.weak-been]
+  - id: obj.b1.duration-listen
+    unit: B1-02
+    skills: [listening]
+    components: [grammar.for-since]

@@ -1,0 +1,174 @@
+id: lesson.a1.u01.l01
+unit: A1-01
+title: "Nice to meet you"
+goal_pt: "Dizer seu nome, de onde você é e o que você faz."
+minutes: 10
+components: [grammar.be-present, lexis.personal-details]
+intro:
+  - title_pt: "Quem é você"
+    body_pt: "Para dizer o nome, use I'm ou My name is. As duas formas servem."
+    examples:
+      - { en: "Hi, I'm Ana.", pt: "Oi, eu sou a Ana." }
+      - { en: "My name is Ana.", pt: "Meu nome é Ana." }
+  - title_pt: "De onde você é"
+    body_pt: "Use I'm from. Em inglês o verbo aparece sempre, mesmo na fala rápida."
+    examples:
+      - { en: "I'm from Brazil.", pt: "Eu sou do Brasil." }
+      - { en: "She's from Canada.", pt: "Ela é do Canadá." }
+  - title_pt: "O que você faz"
+    body_pt: "Antes da profissão, use a. Se a palavra começa com som de vogal, use an."
+    examples:
+      - { en: "I'm a teacher.", pt: "Eu sou professor(a)." }
+      - { en: "I'm an engineer.", pt: "Eu sou engenheiro(a)." }
+exercises:
+  - id: ex.a1.u01.l01.e01
+    type: choice
+    objective: obj.a1.introduce
+    components: [grammar.be-present]
+    strength: recognition
+    prompt_en: "Where are you from?"
+    support_pt: "Escolha a resposta."
+    options:
+      [
+        { id: a, text: "I'm Ana." },
+        { id: b, text: "I'm from Brazil." },
+        { id: c, text: "I'm a nurse." },
+      ]
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Where pergunta o lugar."
+    explain_pt: "Where… from? pergunta de onde você é: I'm from Brazil."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a A1",
+        human: null,
+      }
+  - id: ex.a1.u01.l01.e02
+    type: choice
+    objective: obj.a1.spell-name
+    components: [lexis.personal-details]
+    strength: recognition
+    prompt_en: "How do you spell your name?"
+    support_pt: "O que a pessoa quer saber?"
+    options:
+      [
+        { id: a, text: "As letras do seu nome" },
+        { id: b, text: "O que seu nome significa" },
+        { id: c, text: "O seu sobrenome" },
+      ]
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Você pode responder: A, N, A."
+    explain_pt: "To spell é soletrar: dizer letra por letra."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a A1",
+        human: null,
+      }
+  - id: ex.a1.u01.l01.e03
+    type: free_text
+    objective: obj.a1.introduce
+    components: [grammar.be-present]
+    strength: guided
+    prompt_en: "My name ___ Ana."
+    support_pt: "Escreva só a palavra que falta."
+    grading: { mode: accepted_list, accept: ["is", "'s", "My name is Ana"] }
+    hint_pt: "É o verbo be, para uma coisa só: o nome."
+    explain_pt: "My name is Ana. Na fala, fica My name's Ana."
+    status: draft
+    review: { grammar: null, naturalness: null, level: null, human: null }
+  - id: ex.a1.u01.l01.e04
+    type: choice
+    objective: obj.a1.introduce
+    components: [grammar.be-present]
+    strength: recognition
+    prompt_en: "What do you do?"
+    support_pt: "Escolha a resposta certa."
+    options:
+      [
+        { id: a, text: "I'm nurse." },
+        { id: b, text: "I'm a nurse." },
+        { id: c, text: "I a nurse." },
+      ]
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Precisa do verbo e de uma palavrinha antes da profissão."
+    explain_pt: "Profissão leva a ou an: I'm a nurse."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a A1",
+        human: null,
+      }
+  - id: ex.a1.u01.l01.e05
+    type: free_text
+    objective: obj.a1.introduce
+    components: [grammar.be-present]
+    strength: guided
+    prompt_en: "I from Recife."
+    support_pt: "Falta uma coisa. Escreva a frase inteira."
+    grading: { mode: accepted_list, accept: ["I'm from Recife."] }
+    hint_pt: "Cadê o verbo?"
+    explain_pt: "I'm from Recife. Sem o verbo be, a frase fica incompleta."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a A1",
+        human: null,
+      }
+  - id: ex.a1.u01.l01.e06
+    type: free_text
+    objective: obj.a1.introduce
+    components: [grammar.be-present, lexis.personal-details]
+    strength: free
+    prompt_en: "Hello! I'm Samuel. Nice to meet you."
+    support_pt: "Apresente-se: seu nome, de onde você é e o que você faz."
+    grading:
+      mode: rubric
+      rule: introduction
+      accept: ["Hi! I'm Ana. I'm from Brazil and I'm a teacher."]
+    hint_pt: "São três partes: I'm… I'm from… I'm a…"
+    explain_pt: "Nome, lugar e profissão podem ser apresentados com I'm."
+    status: draft
+    review: { grammar: null, naturalness: null, level: null, human: null }
+transfer:
+  - id: ex.a1.u01.l01.t01
+    type: free_text
+    objective: obj.a1.introduce
+    components: [grammar.be-present, grammar.subject-pronouns]
+    strength: transfer
+    prompt_en: "LUCY PARK · Canada · doctor"
+    support_pt: "Este é o crachá de uma colega. Apresente a Lucy: de onde ela é e o que ela faz."
+    grading:
+      mode: rubric
+      accept:
+        - "She's from Canada. She's a doctor."
+        - "She's from Canada and she's a doctor."
+        - "This is Lucy. She's from Canada. She's a doctor."
+        - "This is Lucy. She's from Canada and she's a doctor."
+        - "This is Lucy Park. She's from Canada. She's a doctor."
+        - "This is Lucy Park. She's from Canada and she's a doctor."
+        - "Lucy is from Canada. She's a doctor."
+        - "Lucy is from Canada and she's a doctor."
+        - "Lucy Park is from Canada. She's a doctor."
+        - "Lucy Park is from Canada and she's a doctor."
+        - "Lucy is a doctor. She's from Canada."
+        - "Lucy is a doctor from Canada."
+        - "Lucy Park is a doctor from Canada."
+        - "She's a doctor. She's from Canada."
+        - "She's a doctor from Canada."
+        - "This is Lucy. She's a doctor from Canada."
+        - "This is Lucy Park. She's a doctor from Canada."
+        - "Her name is Lucy. She's from Canada. She's a doctor."
+        - "Her name is Lucy Park. She's from Canada. She's a doctor."
+    hint_pt: "Agora é sobre outra pessoa: troque I'm por She's."
+    explain_pt: "Para falar de outra pessoa, use she is ou he is."
+    status: draft
+    review: { grammar: null, naturalness: null, level: null, human: null }

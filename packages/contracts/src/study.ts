@@ -1,0 +1,70 @@
+import { z } from "zod";
+import type { LanguageNote } from "./stories.ts";
+
+export type PublicExercise = {
+  id: string;
+  type: "choice" | "free_text";
+  promptEn: string;
+  supportPt?: string;
+  options?: { id: string; text: string }[];
+};
+export type PublicLesson = {
+  id: string;
+  title: string;
+  level: string;
+  goalPt: string;
+  draft: boolean;
+  intro: { titlePt: string; bodyPt: string; examples: { en: string; pt: string }[] }[];
+  exercises: PublicExercise[];
+};
+
+export type StudyBlock = {
+  kind: "difficulty" | "suggestion" | "transfer" | "lesson";
+  lessonId: string;
+  title: string;
+  level: string;
+  minutes: number;
+  goalPt: string;
+  reasonPt?: string;
+};
+export type CourseLesson = {
+  id: string;
+  /** Unidade do currículo, como `B1-02`. */
+  unit: string;
+  title: string;
+  /** Exercícios já respondidos, certos ou não. */
+  answered: number;
+  total: number;
+};
+export type LookedUpWord = { term: string; pt: string };
+export type StudyPlan = {
+  /** O que fazer, do mais importante para o menos. */
+  blocks: StudyBlock[];
+  completed: number;
+  lessons: CourseLesson[];
+  /** Momentos de estudo dos últimos dias. O dia depende do fuso, que só o aparelho sabe. */
+  recent: string[];
+  /** Consultadas nas histórias, da mais nova para a mais antiga. */
+  words: LookedUpWord[];
+};
+
+export const AttemptRequest = z.strictObject({
+  exerciseId: z.string().max(128),
+  response: z.discriminatedUnion("kind", [
+    z.strictObject({ kind: z.literal("choice"), optionId: z.string().max(16) }),
+    z.strictObject({ kind: z.literal("text"), text: z.string().trim().min(1).max(1000) }),
+  ]),
+  /** Segunda tentativa, depois da pista (T-32). */
+  retry: z.boolean(),
+});
+export type AttemptRequest = z.infer<typeof AttemptRequest>;
+export type AttemptResult = {
+  verdict: "correct" | "incorrect" | "uncertain";
+  notes: LanguageNote[];
+  hintPt?: string;
+  /** Só depois da segunda tentativa ou do acerto. */
+  model?: string;
+  explanationPt?: string;
+  /** Vale pedir a correção da IA para este texto. */
+  reviewable?: boolean;
+};

@@ -1,0 +1,109 @@
+import { TERMS_VERSION } from "../packages/contracts/src/terms.ts";
+import { expect, expectAccessible, PASSWORD, test } from "./site.ts";
+
+test("a pessoa cria a conta e usa as duas aplicações sem entrar de novo", async ({
+  page,
+  site,
+}, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error" && !m.text().includes("401")) errors.push(m.text());
+  });
+  const email = `${info.project.name}@example.test`;
+
+  await page.goto(`${site.origin}/stories/`);
+  await expect(page.getByRole("heading", { name: "Entrar" })).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "been meaning to" }).click();
+  await expect(page.getByText("estar querendo fazer algo")).toBeVisible();
+
+  await page.getByRole("link", { name: "Criar conta" }).click();
+  await expectAccessible(page);
+  await page.getByLabel("Como quer ser chamado").fill("Ana");
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Senha").fill(PASSWORD);
+  await expect(page.locator(".rig")).toHaveAttribute("data-mood", "cover");
+  await page.getByRole("button", { name: "Mostrar o que digitei" }).click();
+  await expect(page.locator(".rig")).toHaveAttribute("data-mood", "peek");
+  await page.getByLabel("Tenho 18 anos ou mais.").check();
+  await page.getByRole("button", { name: "Criar conta" }).click();
+  await expect(page.getByRole("heading", { name: "Confirme seu e-mail" })).toBeVisible();
+
+  await page.goto(site.links.at(-1) as string);
+  await expect(page.getByRole("heading", { name: "Boas-vindas, Ana!" })).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Ativar e entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
+  await expectAccessible(page);
+
+  // AC-01
+  await page.getByRole("link", { name: "Stories" }).click();
+  await expect(page.getByRole("heading", { name: "Histórias" })).toBeVisible();
+  await expectAccessible(page);
+
+  // Preferência sobrevive à recarga.
+  await page.getByRole("link", { name: "Conta" }).click();
+  await page.getByLabel("Minutos por dia").fill("45");
+  await page.getByRole("button", { name: "Salvar preferências" }).click();
+  await expect(page.getByText("Preferências salvas.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Minutos por dia")).toHaveValue("45");
+  await expectAccessible(page);
+  await page.getByLabel("Aparência (só neste aparelho)").selectOption("dark");
+  await expectAccessible(page);
+
+  // Baixar e excluir.
+  await page.getByLabel("Confirme sua senha").fill(PASSWORD);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Baixar meus dados" }).click();
+  expect((await download).suggestedFilename()).toBe("meus-dados.json");
+  await page.getByRole("button", { name: "Excluir conta" }).click();
+  await page.getByRole("button", { name: "Excluir para sempre" }).click();
+  await expect(page.getByRole("heading", { name: "Entrar" })).toBeVisible();
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Senha").fill(PASSWORD);
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("incorretos");
+  expect(errors).toEqual([]);
+});
+
+test("depois de entrar, volta só para endereços nossos", async ({ page, site }, info) => {
+  const email = `volta-${info.project.name}@example.test`;
+  const post = (path: string, data: object) =>
+    page.request.post(`${site.origin}/api/v1${path}`, { data, headers: { origin: site.origin } });
+  await post("/auth/signup", {
+    email,
+    password: PASSWORD,
+    displayName: "Ana",
+    adultDeclared: true,
+    termsVersion: TERMS_VERSION,
+  });
+  const token = new URL(site.links.at(-1) as string).hash.match(/token=([^&]+)/)?.[1];
+  expect((await post("/auth/confirm", { token })).status()).toBe(204);
+
+  for (const [wanted, landed] of [
+    ["https://evil.test/", "/academy/"],
+    ["//evil.test/", "/academy/"],
+    ["/stories/", "/stories/"],
+  ]) {
+    await page.context().clearCookies();
+    await page.goto(`${site.origin}/academy/entrar?volta=${encodeURIComponent(wanted as string)}`);
+    await page.getByLabel("E-mail").fill(email);
+    await page.getByLabel("Senha").fill(PASSWORD);
+    await page.getByRole("button", { name: "Entrar", exact: true }).click();
+    await expect(page.getByRole("navigation", { name: "Aplicações" })).toBeVisible();
+    expect(page.url()).toBe(site.origin + landed);
+  }
+});
+
+test("o servidor só entrega arquivos das aplicações", async ({ request, site }) => {
+  for (const path of [
+    "/academy/%2e%2e%2f%2e%2e%2fpackage.json",
+    "/academy/..%2f..%2f..%2fpackage.json",
+    "/api/package.json",
+  ]) {
+    const res = await request.get(site.origin + path);
+    expect(await res.text(), path).not.toContain("packageManager");
+  }
+});

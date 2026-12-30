@@ -1,0 +1,171 @@
+id: lesson.b1.u02.l01
+unit: B1-02
+title: "How long?"
+goal_pt: "Dizer há quanto tempo você faz alguma coisa que ainda continua."
+minutes: 12
+components: [grammar.for-since, grammar.present-perfect-duration]
+intro:
+  - title_pt: "Começou antes e continua agora"
+    body_pt: "Em português você diz “trabalho aqui há três anos”, no presente. Para dizer há quanto tempo uma situação continua até agora, use have ou has + particípio."
+    examples:
+      - { en: "I've worked here for three years.", pt: "Trabalho aqui há três anos." }
+      - { en: "She's lived in Recife since 2019.", pt: "Ela mora em Recife desde 2019." }
+  - title_pt: "For mede, since aponta o começo"
+    body_pt: "Depois de for vem uma quantidade de tempo. Depois de since vem o momento em que começou."
+    examples:
+      - {
+          en: "for two hours, for ten years, for a long time",
+          pt: "por duas horas, por dez anos, há muito tempo",
+        }
+      - {
+          en: "since Monday, since 2020, since I was a child",
+          pt: "desde segunda, desde 2020, desde criança",
+        }
+  - title_pt: "A pergunta"
+    body_pt: "Para perguntar, comece com How long e inverta have e a pessoa."
+    examples:
+      - { en: "How long have you known Dana?", pt: "Há quanto tempo você conhece a Dana?" }
+exercises:
+  - id: ex.b1.u02.l01.e01
+    type: choice
+    objective: obj.b1.duration-to-present
+    components: [grammar.present-perfect-duration]
+    strength: recognition
+    prompt_en: "I've lived in this street for two years."
+    support_pt: "O que a frase conta?"
+    options:
+      - { id: a, text: "A pessoa ainda mora na rua." }
+      - { id: b, text: "A pessoa morou lá e já se mudou." }
+      - { id: c, text: "A pessoa vai morar lá por dois anos." }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Have + particípio liga o passado ao agora."
+    explain_pt: "Com have lived, a situação continua. Se já tivesse acabado, seria “I lived”."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a B1",
+        human: null,
+      }
+  - id: ex.b1.u02.l01.e02
+    type: choice
+    objective: obj.b1.duration-to-present
+    components: [grammar.for-since]
+    strength: recognition
+    prompt_en: "The lift has been broken ___ Monday."
+    support_pt: "Escolha a palavra que falta."
+    options: [{ id: a, text: for }, { id: b, text: since }, { id: c, text: from }]
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Monday é uma quantidade de tempo ou o começo?"
+    explain_pt: "Segunda-feira é quando começou: since Monday."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a B1",
+        human: null,
+      }
+  - id: ex.b1.u02.l01.e03
+    type: free_text
+    objective: obj.b1.duration-to-present
+    components: [grammar.for-since]
+    strength: guided
+    prompt_en: "I've known her ___ ten years."
+    support_pt: "Escreva só a palavra que falta."
+    grading: { mode: accepted_list, accept: ["for", "I've known her for ten years"] }
+    hint_pt: "Ten years é uma quantidade."
+    explain_pt: "Quantidade de tempo pede for: for ten years."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a B1",
+        human: null,
+      }
+  - id: ex.b1.u02.l01.e04
+    type: free_text
+    objective: obj.b1.duration-to-present
+    components: [grammar.for-since, grammar.present-perfect-duration]
+    strength: guided
+    prompt_en: "I work here since two years."
+    support_pt: "Esta frase soa como português traduzido. Reescreva em inglês natural."
+    grading:
+      mode: rubric
+      rule: duration
+      accept: ["I've worked here for two years.", "I've been working here for two years."]
+    hint_pt: "São duas mudanças: o verbo e a palavra antes de two years."
+    explain_pt: "A ação continua, então I've worked. Two years é quantidade, então for."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a B1",
+        human: null,
+      }
+  - id: ex.b1.u02.l01.e05
+    type: free_text
+    objective: obj.b1.duration-to-present
+    components: [grammar.present-perfect-duration]
+    strength: guided
+    prompt_en: "A colleague says: I play the piano."
+    support_pt: "Pergunte há quanto tempo essa pessoa toca."
+    grading:
+      mode: rubric
+      accept:
+        - "How long have you played?"
+        - "How long have you played the piano?"
+        - "How long have you been playing?"
+        - "How long have you been playing the piano?"
+        - "How long have you played it?"
+        - "How long have you been playing it?"
+    hint_pt: "Comece com How long have you…"
+    explain_pt: "How long + have you + particípio. Com been playing, você destaca a atividade; as duas formas servem."
+    status: draft
+    review: { grammar: null, naturalness: null, level: null, human: null }
+  - id: ex.b1.u02.l01.e06
+    type: free_text
+    objective: obj.b1.duration-to-present
+    components: [grammar.for-since, grammar.present-perfect-duration]
+    strength: free
+    prompt_en: "So, what do you do? Have you done it for long?"
+    support_pt: "Alguém puxa conversa com você. Responda contando há quanto tempo faz o que faz."
+    grading:
+      mode: rubric
+      rule: duration
+      accept: ["I'm a designer. I've worked in this area for six years."]
+    hint_pt: "Diga o que faz e, depois, I've … for ou since …"
+    explain_pt: "Qualquer resposta serve, desde que a duração chegue até hoje."
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a B1",
+        human: null,
+      }
+transfer:
+  - id: ex.b1.u02.l01.t01
+    type: free_text
+    objective: obj.b1.duration-to-present
+    components: [grammar.for-since, grammar.present-perfect-duration]
+    strength: transfer
+    prompt_en: "Good morning. The receptionist says your back hurts. Tell me more."
+    support_pt: "Você está no consultório. Explique o problema ao médico e diga quando começou ou há quanto tempo dói."
+    grading:
+      mode: rubric
+      rule: duration
+      accept: ["My back has hurt for three days.", "It has hurt since Monday."]
+    hint_pt: "A dor começou antes e continua agora."
+    explain_pt: "A mesma ideia da aula, em outro assunto: has hurt for…, ou I've had this pain since…"
+    status: ai_reviewed
+    review:
+      {
+        grammar: "GPT-6, 2026-12-29: aprovada",
+        naturalness: "GPT-6, 2026-12-29: aprovada",
+        level: "GPT-6, 2026-12-29: adequado a B1",
+        human: null,
+      }

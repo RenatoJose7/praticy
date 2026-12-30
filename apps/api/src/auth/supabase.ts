@@ -1,0 +1,121 @@
+import type { SupabaseConfig } from "@praticy/database";
+import { type AuthProvider, type AuthSession, AuthUnavailable, type Mail } from "./provider.ts";
+
+type TokenResponse = {
+  access_token?: string;
+  refresh_token?: string;
+  user?: { id: string; email?: string };
+};
+
+function toSession(body: TokenResponse | null): AuthSession | null {
+  if (!body?.access_token || !body.refresh_token || !body.user) return null;
+  return {
+    user: { id: body.user.id, email: body.user.email ?? "" },
+    tokens: { accessToken: body.access_token, refreshToken: body.refresh_token },
+  };
+}
+
+/**
+ * Supabase Auth por HTTP. Com `sendMail`, o link é pedido ao Supabase e entregue por nós.
+ * Sem ele, quem envia é o Supabase, e os modelos de e-mail precisam usar `{{ .TokenHash }}`.
+ */
+export function createSupabaseAuth(
+  config: SupabaseConfig,
+  { fetcher = fetch, sendMail }: { fetcher?: typeof fetch; sendMail?: (mail: Mail) => void } = {},
+): AuthProvider {
+  async function call<T>(
+    method: string,
+    path: string,
+    options: { body?: unknown; bearer?: string; admin?: boolean } = {},
+  ): Promise<T | null> {
+    const key = options.admin ? config.secretKey : config.publishableKey;
+    let res: Response;
+    try {
+      res = await fetcher(`${config.url}/auth/v1${path}`, {
+        method,
+        headers: {
+          apikey: key,
+          ...(options.bearer ? { authorization: `Bearer ${options.bearer}` } : {}),
+          "content-type": "application/json",
+        },
+        ...(options.body === undefined ? {} : { body: JSON.stringify(options.body) }),
+        signal: AbortSignal.timeout(8000),
+      });
+    } catch {
+      throw new AuthUnavailable("auth unreachable");
+    }
+    if (res.status === 429 || res.status >= 500) throw new AuthUnavailable(`auth ${res.status}`);
+    if (!res.ok) return null;
+    const text = await res.text();
+    return (text ? JSON.parse(text) : {}) as T;
+  }
+  const captcha = (token?: string) =>
+    token ? { gotrue_meta_security: { captcha_token: token } } : {};
+
+  async function deliver(mail: Omit<Mail, "token">, extra: object = {}): Promise<void> {
+    const link = await call<{ hashed_token: string }>("POST", "/admin/generate_link", {
+      admin: true,
+      body: { type: mail.kind, email: mail.to, ...extra },
+    });
+    if (link) sendMail?.({ ...mail, token: link.hashed_token });
+  }
+
+  return {
+    async signup({ email, password, displayName, termsVersion, captchaToken }) {
+      const data = {
+        display_name: displayName,
+        adult_declared: true,
+        terms_version: termsVersion,
+      };
+      if (sendMail) {
+        return deliver({ to: email, kind: "signup", name: displayName }, { password, data });
+      }
+      await call("POST", "/signup", { body: { email, password, data, ...captcha(captchaToken) } });
+    },
+    async login({ email, password, captchaToken }) {
+      return toSession(
+        await call("POST", "/token?grant_type=password", {
+          body: { email, password, ...captcha(captchaToken) },
+        }),
+      );
+    },
+    async confirmEmail(token) {
+      return toSession(
+        await call("POST", "/verify", { body: { type: "email", token_hash: token } }),
+      );
+    },
+    async requestRecovery({ email, captchaToken }) {
+      if (sendMail) return deliver({ to: email, kind: "recovery" });
+      await call("POST", "/recover", { body: { email, ...captcha(captchaToken) } });
+    },
+    async resetPassword(token, password) {
+      const session = toSession(
+        await call("POST", "/verify", { body: { type: "recovery", token_hash: token } }),
+      );
+      if (!session) return null;
+      const bearer = session.tokens.accessToken;
+      if (!(await call("PUT", "/user", { bearer, body: { password } }))) return null;
+      await call("POST", "/logout?scope=others", { bearer });
+      return session;
+    },
+    async getUser(accessToken) {
+      const user = await call<{ id: string; email?: string }>("GET", "/user", {
+        bearer: accessToken,
+      });
+      return user ? { id: user.id, email: user.email ?? "" } : null;
+    },
+    async refresh(refreshToken) {
+      return toSession(
+        await call("POST", "/token?grant_type=refresh_token", {
+          body: { refresh_token: refreshToken },
+        }),
+      );
+    },
+    async logout(accessToken, scope) {
+      await call("POST", `/logout?scope=${scope}`, { bearer: accessToken });
+    },
+    async deleteUser(userId) {
+      await call("DELETE", `/admin/users/${userId}`, { admin: true });
+    },
+  };
+}

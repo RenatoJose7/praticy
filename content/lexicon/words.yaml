@@ -1,0 +1,403 @@
+# Tradução de cada palavra solta das histórias. Expressões inteiras ficam no glossário
+# de cada história e têm prioridade. `content:check` recusa história com palavra fora daqui.
+names: [priya]
+words:
+  a: um, uma
+  about: sobre; cerca de
+  accountants: contadores
+  afraid: com medo
+  after: depois (de)
+  again: de novo
+  ago: atrás (no tempo)
+  all: todo, tudo
+  along: ao longo de; junto
+  already: já
+  an: um, uma
+  and: e
+  angry: bravo, com raiva
+  any: algum, qualquer; nenhum (na negação)
+  anybody: alguém; ninguém (na negação)
+  anyone: alguém; ninguém (na negação)
+  anything: algo; nada (na negação)
+  are: são, estão (verbo be)
+  arm: braço
+  arms: braços
+  arrive: chegar
+  as: como, tão
+  at: em, a (lugar ou hora)
+  away: embora; longe
+  back: de volta; costas
+  badge: crachá
+  be: ser, estar
+  been: sido, estado (particípio de be)
+  before: antes (de)
+  behind: atrás (de)
+  belongs: pertence
+  big: grande
+  book: livro
+  both: ambos, os dois
+  box: caixa
+  break: quebrar
+  brown: marrom
+  building: prédio
+  but: mas
+  button: botão
+  by: por, perto de
+  cake: bolo
+  can: poder, conseguir
+  can't: não pode, não consegue
+  card: cartão
+  cart: carrinho
+  ceiling: teto
+  check: verificar
+  clean: limpo; limpar
+  cleaning: limpeza; limpando
+  cleans: limpa (verbo)
+  clock: relógio (de parede)
+  close: fechar; perto
+  closed: fechado; fechou
+  closes: fecha
+  coat: casaco
+  coffee: café
+  come: vir
+  comes: vem
+  companies: empresas
+  company: empresa
+  could: podia, poderia
+  couldn't: não conseguia, não podia
+  course: "“of course” = claro; sozinho, curso"
+  days: dias
+  desk: balcão, mesa de trabalho
+  desks: mesas de trabalho
+  did: fez; marca pergunta no passado
+  didn't: não (no passado)
+  disappears: desaparece
+  do: fazer; marca pergunta no presente
+  does: faz; marca pergunta com he, she, it
+  doesn't: não (presente, com he, she, it)
+  doing: fazendo
+  don't: não (presente)
+  doors: portas
+  down: para baixo
+  dozen: dúzia
+  drawn: desenhado (particípio de draw)
+  easy: fácil
+  eight: oito
+  empty: vazio
+  even: até, mesmo
+  evening: noite (até a hora de dormir)
+  everyone: todos, todo mundo
+  everything: tudo
+  excuse: desculpa, pretexto
+  expect: esperar, imaginar que vá acontecer
+  explain: explicar
+  face: rosto
+  favour: favor
+  feels: sente; parece
+  few: poucos; “a few” = alguns
+  figure: número, figura
+  finds: encontra
+  finish: terminar
+  finishes: termina
+  first: primeiro
+  five: cinco
+  floor: andar; chão
+  for: por, para; durante
+  friday: sexta-feira
+  from: de (origem), a partir de
+  funny: engraçado; curioso
+  get: conseguir, ficar, chegar
+  gets: consegue, fica, chega
+  getting: ficando
+  give: dar
+  given: dado (particípio de give)
+  glasses: óculos
+  go: ir
+  goes: vai
+  gone: ido (particípio de go); foi embora
+  good: bom, boa
+  goodness: bondade; “thank goodness” = ainda bem
+  got: conseguiu, pegou (passado de get)
+  grabs: pega depressa
+  hand: mão
+  happened: aconteceu
+  happens: acontece
+  has: tem; auxiliar com he, she, it
+  have: ter; auxiliar de tempo composto
+  haven't: não (com particípio)
+  he: ele
+  hear: ouvir
+  help: ajudar
+  helped: ajudou
+  her: dela; ela
+  here: aqui
+  hi: oi
+  him: ele, a ele
+  his: dele
+  hm: hum
+  holds: segura
+  home: casa, lar
+  how: como; quão
+  hurries: se apressa
+  i: eu
+  i'll: eu vou (I will)
+  i'm: eu sou, eu estou (I am)
+  i've: eu tenho + particípio (I have)
+  idea: ideia
+  if: se
+  in: em, dentro de
+  inside: dentro
+  into: para dentro de
+  is: é, está
+  isn't: não é, não está
+  it: ele, ela, isso (coisa)
+  it's: é, está (it is)
+  itself: ele mesmo, si mesmo (coisa)
+  jacket: jaqueta
+  january: janeiro
+  job: trabalho, emprego
+  just: só, apenas; acabou de
+  keep: manter, guardar
+  keeping: mantendo, guardando
+  key: chave
+  knew: sabia, conhecia (passado de know)
+  know: saber, conhecer
+  label: etiqueta
+  lamp: luminária
+  last: último; durar
+  late: tarde; atrasado
+  later: mais tarde, depois
+  laugh: rir
+  laughter: risadas
+  leave: sair, deixar
+  leaves: sai, deixa
+  left: saiu, deixou (passado de leave); esquerda
+  lifesaver: salva-vidas
+  lift: elevador (inglês britânico)
+  light: luz; leve
+  lighter: mais leve
+  lights: luzes
+  like: como; gostar
+  line: linha
+  little: pequeno; pouco
+  lobby: saguão
+  log: registro
+  long: longo; muito tempo
+  longer: mais longo; mais tempo
+  look: olhar; parecer
+  looked: olhou; pareceu
+  looking: olhando; “looking for” = procurando
+  looks: olha; parece
+  lovely: adorável
+  man: homem
+  march: março
+  maybe: talvez
+  me: me, mim
+  met: conheceu, encontrou (particípio de meet)
+  midnight: meia-noite
+  mine: meu, minha (sozinho)
+  minute: minuto
+  minutes: minutos
+  miss: perder; sentir falta
+  moment: momento
+  mondays: segundas-feiras
+  months: meses
+  more: mais
+  morning: manhã
+  most: a maioria; o mais
+  mouth: boca
+  moved: mudou-se; moveu
+  much: muito
+  music: música
+  must: dever (certeza ou obrigação)
+  my: meu, minha
+  name: nome
+  name's: nome é (name is)
+  near: perto (de)
+  need: precisar
+  never: nunca
+  new: novo
+  next: próximo; “next to” = ao lado de
+  night: noite
+  nights: noites
+  "no": não; nenhum
+  nobody: ninguém
+  normal: normal
+  not: não
+  note: bilhete
+  nothing: nada
+  notice: aviso; notar
+  now: agora
+  number: número
+  odd: estranho
+  of: de
+  "off": fora, desligado
+  offices: escritórios
+  oh: ah
+  old: velho, antigo
+  older: mais velho
+  "on": em, sobre; ligado
+  once: uma vez; assim que
+  one: um; aquele
+  open: abrir; aberto
+  opens: abre
+  other: outro
+  out: fora, para fora
+  own: próprio
+  page: página
+  pair: par
+  parking: estacionando; estacionamento
+  party: festa
+  people: pessoas
+  person: pessoa
+  personal: pessoal
+  photos: fotos
+  plain: simples, liso
+  planned: planejado; planejou
+  planning: planejando
+  plants: plantas
+  please: por favor
+  present: presente
+  presses: aperta
+  private: particular
+  problem: problema
+  pushing: empurrando
+  puts: põe, coloca
+  quiet: silencioso
+  quietly: em silêncio
+  quite: bastante, bem
+  rain: chuva
+  read: ler; lido (particípio, pronúncia “red”)
+  reading: leitura; lendo
+  reads: lê
+  really: mesmo, de verdade
+  rented: alugado; alugou
+  right: certo; direita
+  roll: rolo
+  running: correndo
+  said: disse; dito
+  samuel's: do Samuel; o Samuel é
+  saw: viu (passado de see)
+  say: dizer
+  says: diz
+  scissors: tesoura
+  second: segundo
+  secret: segredo
+  secrets: segredos
+  see: ver
+  seems: parece
+  seen: visto (particípio de see)
+  sees: vê
+  sent: mandou, enviou
+  she: ela
+  she's: ela é, ela está (she is)
+  shift: turno
+  should: deveria
+  shout: gritar
+  shouting: gritando
+  side: lado
+  silence: silêncio
+  since: desde
+  six: seis
+  size: tamanho
+  slice: fatia
+  small: pequeno
+  smiling: sorrindo; sorridente
+  so: então; tão
+  some: algum, alguns; um pouco de
+  someone: alguém
+  something: alguma coisa
+  sorry: desculpe
+  sounds: soa, parece (pelo som)
+  spilled: derramou
+  stairs: escada
+  starts: começa
+  stay: ficar
+  stays: fica
+  steps: passos; dá passos
+  still: ainda
+  stops: para (verbo parar)
+  strange: estranho
+  sunrise: nascer do sol
+  surprise: surpresa
+  take: pegar, levar
+  takes: pega, leva
+  tape: fita adesiva
+  taped: colado com fita
+  tell: contar, dizer a alguém
+  terrible: terrível, péssimo
+  than: do que
+  thank: agradecer
+  that: esse, aquele; que
+  that's: isso é (that is)
+  the: o, a, os, as
+  them: eles, elas (depois do verbo)
+  themselves: eles mesmos, si mesmos
+  then: então, depois
+  there: lá, ali; “there is” = há
+  there's: há, tem (there is)
+  they: eles, elas
+  they've: eles têm + particípio (they have)
+  thing: coisa
+  think: pensar, achar
+  third: terceiro
+  thirty: trinta
+  this: este, isto
+  though: porém, embora
+  thought: pensou, achou (passado de think)
+  three: três
+  threes: grupos de três
+  time: hora, tempo; vez
+  to: para, a; marca o infinitivo
+  toaster: torradeira
+  told: contou, disse (passado de tell)
+  too: também; demais
+  took: pegou, levou (passado de take)
+  top: topo, parte de cima
+  turns: vira
+  twelve: doze
+  twenty: vinte
+  twice: duas vezes
+  two: dois, duas
+  twos: grupos de dois, pares
+  um: hum, é… (hesitação)
+  under: debaixo de
+  up: para cima
+  upstairs: no andar de cima
+  us: nós, nos
+  use: usar
+  used: usou; “used to” = costumava
+  voices: vozes
+  wait: esperar
+  wall: parede
+  was: era, estava
+  waves: acena
+  way: caminho; jeito
+  we: nós
+  wearing: usando, vestindo
+  week: semana
+  well: bem
+  what: o que, qual
+  what's: o que é, o que há (what is)
+  wheels: rodas
+  when: quando
+  while: enquanto; um tempo
+  who: quem; que
+  why: por que
+  will: marca o futuro
+  with: com
+  without: sem
+  word: palavra
+  words: palavras
+  work: trabalho; trabalhar
+  worked: trabalhou; trabalhado
+  works: trabalha
+  worried: preocupado
+  would: marca o condicional (-ria)
+  write: escrever
+  written: escrito (particípio de write)
+  years: anos
+  yet: ainda (na negação)
+  you: você, vocês
+  you're: você é, você está (you are)
+  your: seu, sua

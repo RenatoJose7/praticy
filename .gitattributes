@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Segredos narrativos: o GitHub recolhe as diferenças (T-15).
+content/campaigns/*/sealed/** linguist-generated=true -diff
+packages/content/sealed/** linguist-generated=true -diff
+pnpm-lock.yaml linguist-generated=true

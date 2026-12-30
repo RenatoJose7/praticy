@@ -1,0 +1,49 @@
+import type { Me } from "@praticy/contracts";
+import type { ReactNode } from "react";
+
+type AppName = "academy" | "stories" | "admin";
+const NAMES: Record<AppName, string> = { academy: "Academy", stories: "Stories", admin: "Painel" };
+
+type FrameProps = { app: AppName; me?: Me; children: ReactNode };
+
+/** Sem `me`, a conta ainda está carregando: o menu aparece e o Painel espera. */
+export function AppFrame({ app, me, children }: FrameProps) {
+  const apps: AppName[] = (me ? me.roles.includes("admin") : app === "admin")
+    ? ["academy", "stories", "admin"]
+    : ["academy", "stories"];
+  return (
+    <>
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:absolute focus:bg-surface focus:p-3"
+      >
+        Ir para o conteúdo
+      </a>
+      <header className="border-b-2 border-line bg-surface">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-2 px-4 py-2">
+          <nav aria-label="Aplicações" className="flex gap-1">
+            {apps.map((name) => (
+              <a
+                key={name}
+                href={`/${name}/`}
+                aria-current={name === app ? "page" : undefined}
+                className="flex min-h-11 items-center rounded-control px-3 font-extrabold text-secondary no-underline hover:text-text aria-[current=page]:bg-tint aria-[current=page]:text-primary sm:px-4"
+              >
+                {NAMES[name]}
+              </a>
+            ))}
+          </nav>
+          <a
+            href="/academy/conta"
+            className="ml-auto flex min-h-11 items-center px-2 font-extrabold no-underline hover:underline"
+          >
+            Conta
+          </a>
+        </div>
+      </header>
+      <main id="conteudo" className="mx-auto max-w-4xl overflow-x-clip px-4 py-10">
+        {children}
+      </main>
+    </>
+  );
+}
