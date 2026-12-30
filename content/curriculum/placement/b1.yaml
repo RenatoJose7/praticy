@@ -1,0 +1,123 @@
+# Bloco do teste de nível. A revisão vale para o bloco inteiro.
+id: placement.b1
+level: B1
+passage:
+  title_pt: "Trabalhar de casa"
+  text_en: "When our office moved to working from home, I expected to get more done. For the first month, I did. There were no noisy colleagues and no bus to catch. Little by little, though, I noticed that my working day no longer had an end: I was answering messages at dinner and thinking about them in bed. Now I go for a short walk at six every evening, as if I were travelling home. It sounds silly, but by the time I get back, work is over."
+items:
+  - id: ex.placement.b1.v1
+    skill: vocabulary
+    prompt_en: "They had to ___ the match because of the storm."
+    options:
+      - { id: a, text: "look after" }
+      - { id: b, text: "get over" }
+      - { id: c, text: "call off" }
+      - { id: d, text: "run into" }
+    answer: c
+  - id: ex.placement.b1.v2
+    skill: vocabulary
+    prompt_en: "I'm not used to speaking in public, so I felt really ___."
+    options:
+      - { id: a, text: "confident" }
+      - { id: b, text: "bored" }
+      - { id: c, text: "nervous" }
+      - { id: d, text: "proud" }
+    answer: c
+  - id: ex.placement.b1.v3
+    skill: vocabulary
+    prompt_en: "The flat is small, but the rent is quite ___, so we can afford it."
+    options:
+      - { id: a, text: "expensive" }
+      - { id: b, text: "reasonable" }
+      - { id: c, text: "crowded" }
+      - { id: d, text: "urgent" }
+    answer: b
+  - id: ex.placement.b1.v4
+    skill: vocabulary
+    prompt_en: "Could you ___ me to call the dentist tomorrow? I always forget."
+    options:
+      - { id: a, text: "remember" }
+      - { id: b, text: "remind" }
+      - { id: c, text: "memorise" }
+      - { id: d, text: "realise" }
+    answer: b
+  - id: ex.placement.b1.v5
+    skill: vocabulary
+    prompt_en: "The new timetable will ___ everyone who works here, not just the managers."
+    options:
+      - { id: a, text: "affect" }
+      - { id: b, text: "effect" }
+      - { id: c, text: "depend" }
+      - { id: d, text: "belong" }
+    answer: a
+  - id: ex.placement.b1.g1
+    skill: grammar
+    prompt_en: "She ___ here since 2019."
+    options:
+      - { id: a, text: "works" }
+      - { id: b, text: "has worked" }
+      - { id: c, text: "is working" }
+      - { id: d, text: "worked" }
+    answer: b
+  - id: ex.placement.b1.g2
+    skill: grammar
+    prompt_en: "If I ___ more time, I'd learn to cook."
+    options:
+      - { id: a, text: "have" }
+      - { id: b, text: "had" }
+      - { id: c, text: "will have" }
+      - { id: d, text: "would have" }
+    answer: b
+  - id: ex.placement.b1.g3
+    skill: grammar
+    prompt_en: "This bridge ___ in 1932."
+    options:
+      - { id: a, text: "was built" }
+      - { id: b, text: "built" }
+      - { id: c, text: "has built" }
+      - { id: d, text: "is building" }
+    answer: a
+  - id: ex.placement.b1.g4
+    skill: grammar
+    prompt_en: "He told me he ___ the email the day before."
+    options:
+      - { id: a, text: "had sent" }
+      - { id: b, text: "has sent" }
+      - { id: c, text: "sends" }
+      - { id: d, text: "will send" }
+    answer: a
+  - id: ex.placement.b1.g5
+    skill: grammar
+    prompt_en: "I'm looking forward to ___ you."
+    options:
+      - { id: a, text: "see" }
+      - { id: b, text: "saw" }
+      - { id: c, text: "be seeing" }
+      - { id: d, text: "seeing" }
+    answer: d
+  - id: ex.placement.b1.r1
+    skill: reading
+    prompt_en: "What problem did the writer have after a while?"
+    options:
+      - { id: a, text: "Work took over the evenings." }
+      - { id: b, text: "The colleagues were too noisy." }
+      - { id: c, text: "There wasn't enough work." }
+    answer: a
+  - id: ex.placement.b1.r2
+    skill: reading
+    prompt_en: "What is the evening walk for?"
+    options:
+      - { id: a, text: "To get to the office." }
+      - { id: b, text: "To mark the end of the working day." }
+      - { id: c, text: "To take a break before working more." }
+    answer: b
+  - id: ex.placement.b1.r3
+    skill: reading
+    prompt_en: "What does the writer think of the walk?"
+    options:
+      - { id: a, text: "It's a waste of time." }
+      - { id: b, text: "It works, even if it seems strange." }
+      - { id: c, text: "Everyone in the office should do it." }
+    answer: b
+status: draft
+review: { grammar: null, naturalness: null, level: null, human: null }

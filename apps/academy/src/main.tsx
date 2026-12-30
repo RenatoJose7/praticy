@@ -6,6 +6,7 @@ import { Route, Switch } from "wouter";
 import { Account } from "./account.tsx";
 import { ConfirmEmail, Login, NewPassword, Recover, Signup } from "./auth-pages.tsx";
 import { LessonPage } from "./lesson.tsx";
+import { PlacementPage } from "./placement.tsx";
 import { Report } from "./report.tsx";
 import { AccountSkeleton, LessonSkeleton, ReportSkeleton, TodaySkeleton } from "./skeletons.tsx";
 import { Today } from "./today.tsx";
@@ -34,6 +35,14 @@ mountApp(
           <Account me={me} />
         ),
         <AccountSkeleton />,
+      )}
+    </Route>
+    <Route path="/nivel">
+      {inside(
+        (me) => (
+          <PlacementPage userId={me.id} />
+        ),
+        <LessonSkeleton />,
       )}
     </Route>
     <Route path="/avisar">

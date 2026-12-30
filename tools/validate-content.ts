@@ -82,7 +82,8 @@ for (const name of (await readdir(`${root}campaigns`)).sort()) {
 
 if (!problems.length) {
   const lessons = files.filter((f) => f.path.includes("/lessons/")).map((f) => parse(f.text));
-  const pack = `${JSON.stringify({ lessons, campaigns, lexicon })}\n`;
+  const placement = files.filter((f) => f.path.includes("placement/")).map((f) => parse(f.text));
+  const pack = `${JSON.stringify({ lessons, campaigns, placement, lexicon })}\n`;
   if (process.argv.includes("--escrever")) await writeFile(target, pack);
   else if (pack !== (await readFile(target, "utf8").catch(() => "")))
     problems.push("Pacote desatualizado: rode `pnpm content:build`.");

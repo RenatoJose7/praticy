@@ -46,6 +46,8 @@ export type StudyPlan = {
   recent: string[];
   /** Consultadas nas histórias, da mais nova para a mais antiga. */
   words: LookedUpWord[];
+  /** `unavailable`: o teste ainda não foi publicado. */
+  placement: "unavailable" | "pending" | "skipped" | "done";
 };
 
 export const AttemptRequest = z.strictObject({

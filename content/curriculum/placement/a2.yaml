@@ -1,0 +1,123 @@
+# Bloco do teste de nível. A revisão vale para o bloco inteiro.
+id: placement.a2
+level: A2
+passage:
+  title_pt: "Um sábado de chuva"
+  text_en: "Last Saturday, Marina wanted to visit her grandmother by train. When she got to the station, she saw that there were no trains because of the heavy rain. A woman there was going to the same town by car and offered to take her. They talked all the way. Marina arrived two hours late, but she had a new friend, and there was still some lunch for her."
+items:
+  - id: ex.placement.a2.v1
+    skill: vocabulary
+    prompt_en: "The train was full, so we had to ___ for the next one."
+    options:
+      - { id: a, text: "catch" }
+      - { id: b, text: "miss" }
+      - { id: c, text: "arrive" }
+      - { id: d, text: "wait" }
+    answer: d
+  - id: ex.placement.a2.v2
+    skill: vocabulary
+    prompt_en: "I can't find my keys. I think I ___ them on the bus."
+    options:
+      - { id: a, text: "went" }
+      - { id: b, text: "fell" }
+      - { id: c, text: "stayed" }
+      - { id: d, text: "left" }
+    answer: d
+  - id: ex.placement.a2.v3
+    skill: vocabulary
+    prompt_en: "This jacket is too big. Do you have a smaller ___?"
+    options:
+      - { id: a, text: "price" }
+      - { id: b, text: "number" }
+      - { id: c, text: "size" }
+      - { id: d, text: "weight" }
+    answer: c
+  - id: ex.placement.a2.v4
+    skill: vocabulary
+    prompt_en: "He's very ___. He never says thank you."
+    options:
+      - { id: a, text: "polite" }
+      - { id: b, text: "friendly" }
+      - { id: c, text: "rude" }
+      - { id: d, text: "careful" }
+    answer: c
+  - id: ex.placement.a2.v5
+    skill: vocabulary
+    prompt_en: "Can you ___ me your pen for a minute?"
+    options:
+      - { id: a, text: "borrow" }
+      - { id: b, text: "lend" }
+      - { id: c, text: "owe" }
+      - { id: d, text: "spend" }
+    answer: b
+  - id: ex.placement.a2.g1
+    skill: grammar
+    prompt_en: "What ___ you do last weekend?"
+    options:
+      - { id: a, text: "do" }
+      - { id: b, text: "were" }
+      - { id: c, text: "did" }
+      - { id: d, text: "have" }
+    answer: c
+  - id: ex.placement.a2.g2
+    skill: grammar
+    prompt_en: "My car is ___ than yours."
+    options:
+      - { id: a, text: "more fast" }
+      - { id: b, text: "fastest" }
+      - { id: c, text: "faster" }
+      - { id: d, text: "as fast" }
+    answer: c
+  - id: ex.placement.a2.g3
+    skill: grammar
+    prompt_en: "I ___ TV when you called."
+    options:
+      - { id: a, text: "watch" }
+      - { id: b, text: "was watching" }
+      - { id: c, text: "am watching" }
+      - { id: d, text: "have watched" }
+    answer: b
+  - id: ex.placement.a2.g4
+    skill: grammar
+    prompt_en: "You ___ wear a uniform at my school. It's a rule."
+    options:
+      - { id: a, text: "has to" }
+      - { id: b, text: "have to" }
+      - { id: c, text: "having to" }
+      - { id: d, text: "had" }
+    answer: b
+  - id: ex.placement.a2.g5
+    skill: grammar
+    prompt_en: "There isn't ___ milk in the fridge."
+    options:
+      - { id: a, text: "much" }
+      - { id: b, text: "many" }
+      - { id: c, text: "several" }
+      - { id: d, text: "a few" }
+    answer: a
+  - id: ex.placement.a2.r1
+    skill: reading
+    prompt_en: "Why couldn't Marina take the train?"
+    options:
+      - { id: a, text: "Because of the weather." }
+      - { id: b, text: "Because she was late." }
+      - { id: c, text: "Because the tickets were expensive." }
+    answer: a
+  - id: ex.placement.a2.r2
+    skill: reading
+    prompt_en: "How did she get to the town?"
+    options:
+      - { id: a, text: "By bus." }
+      - { id: b, text: "In someone's car." }
+      - { id: c, text: "On a later train." }
+    answer: b
+  - id: ex.placement.a2.r3
+    skill: reading
+    prompt_en: "How did Marina probably feel at the end of the day?"
+    options:
+      - { id: a, text: "Angry with the woman." }
+      - { id: b, text: "Happy with how it went." }
+      - { id: c, text: "Sorry that she went." }
+    answer: b
+status: draft
+review: { grammar: null, naturalness: null, level: null, human: null }

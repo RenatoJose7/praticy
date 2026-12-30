@@ -43,7 +43,7 @@ function setup() {
   const app = createApp({
     store: createPostgrestStore(config, fetcher),
     auth: createSupabaseAuth(config, { fetcher }),
-    content: { lessons: [], campaigns: [] },
+    content: { lessons: [], campaigns: [], placement: [] },
     origin: config.url,
     rateLimitSecret: "test",
     clientIp: () => "local",

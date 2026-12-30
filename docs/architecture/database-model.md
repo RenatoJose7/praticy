@@ -1,6 +1,6 @@
 # Modelo de dados
 
-**Responsabilidade:** modelo conceitual e lógico. **Existe:** identidade e operação ([0001](../../packages/database/migrations/0001_identity.sql)); eventos, respostas e partidas ([0002](../../packages/database/migrations/0002_learning_and_stories.sql)); avisos de erro ([0003](../../packages/database/migrations/0003_problem_reports.sql)). Na 0002, o retrato da partida fica em `playthrough.state`, sem tabela `save_snapshot`, e o texto escrito no jogo fica em `narrative_action.payload`. O restante entra com a fase que o usa.
+**Responsabilidade:** modelo conceitual e lógico. **Existe:** identidade e operação ([0001](../../packages/database/migrations/0001_identity.sql)); eventos, respostas e partidas ([0002](../../packages/database/migrations/0002_learning_and_stories.sql)); avisos de erro ([0003](../../packages/database/migrations/0003_problem_reports.sql)); teste de nível e passos do primeiro acesso ([0004](../../packages/database/migrations/0004_placement.sql)). Na 0002, o retrato da partida fica em `playthrough.state`, sem tabela `save_snapshot`, e o texto escrito no jogo fica em `narrative_action.payload`. O restante entra com a fase que o usa.
 
 ## 1. Princípios
 
@@ -48,6 +48,8 @@ erDiagram
 | `study_session` | user_id, planned (jsonb), started_at, active_seconds |
 | `attempt` | user_id, exercise_id, content_version, response, verdict, confidence, help_used, feedback (jsonb), idempotency_key |
 | `assessment` | user_id, kind, blueprint_version, status, result |
+| `placement` | user_id, idempotency_key, content_version, answers, result. Um registro por teste de nível feito; vale o mais novo |
+| `onboarding` | user_id, step (`placement_skipped` ou `tutorial_seen`). O que não oferecer de novo |
 | `tutor_thread`, `tutor_message` | conversa, resumo, expires_at |
 
 Níveis, módulos, unidades, aulas, objetivos e exercícios são **arquivos** referenciados por ID e versão.
@@ -130,7 +132,7 @@ Esta tabela é a **referência única** de prazos.
 | Dado | Prazo | Motivo |
 |---|---|---|
 | Eventos detalhados | 12 meses; depois baldes e retrato | Recálculo recente, menos dado |
-| Respostas (`attempt`) e textos do aluno | Até o usuário apagar ou excluir a conta | Portfólio, contestação e correção de item com defeito |
+| Respostas (`attempt`), testes de nível (`placement`) e textos do aluno | Até o usuário apagar ou excluir a conta | Portfólio, contestação e correção de item com defeito |
 | Cartões e histórico de revisão | Enquanto o item existir | FSRS usa o histórico; ~0,5 MB por ano |
 | Partida: retrato e ações | Enquanto a partida existir | Retomar o jogo |
 | Diálogos do jogo | 90 dias após o último acesso à partida | Contexto; **retomar não depende deles**, só do retrato |

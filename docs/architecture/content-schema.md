@@ -13,6 +13,7 @@ O pacote é imutável. Publicar é apontar para uma versão; reverter é apontar
 ```
 content/curriculum/
   taxonomy.yaml
+  placement/a1.yaml        # teste de nível: um arquivo por bloco, com uma revisão para o bloco inteiro
   b1/m1-experience/u02-how-long/
     unit.yaml
     lessons/01-encounter.yaml

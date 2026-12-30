@@ -1,4 +1,4 @@
-import { Skill } from "@praticy/contracts";
+import { PLACEMENT_SKILLS, PlacementLevel, Skill } from "@praticy/contracts";
 import { z } from "zod";
 
 const Level = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
@@ -23,6 +23,17 @@ export const Taxonomy = z.strictObject({
   ),
 });
 
+const Status = z.enum(["draft", "ai_reviewed", "pilot", "human_validated", "retired"]);
+const Review = z.strictObject({
+  grammar: PlainText.nullable(),
+  naturalness: PlainText.nullable(),
+  level: PlainText.nullable(),
+  human: PlainText.nullable(),
+});
+const Options = z
+  .array(z.strictObject({ id: z.string().regex(/^[a-z]$/), text: PlainText }))
+  .min(2);
+
 const Exercise = z.strictObject({
   id: Id.regex(/^ex\./),
   type: z.enum(["choice", "free_text", "speech"]),
@@ -31,10 +42,7 @@ const Exercise = z.strictObject({
   strength: z.enum(["recognition", "guided", "free", "transfer"]),
   prompt_en: PlainText,
   support_pt: PlainText.optional(),
-  options: z
-    .array(z.strictObject({ id: z.string().regex(/^[a-z]$/), text: PlainText }))
-    .min(2)
-    .optional(),
+  options: Options.optional(),
   hint_pt: PlainText.optional(),
   explain_pt: PlainText.optional(),
   grading: z.strictObject({
@@ -44,13 +52,8 @@ const Exercise = z.strictObject({
     accept: z.array(PlainText).min(1),
     notes: PlainText.optional(),
   }),
-  status: z.enum(["draft", "ai_reviewed", "pilot", "human_validated", "retired"]),
-  review: z.strictObject({
-    grammar: PlainText.nullable(),
-    naturalness: PlainText.nullable(),
-    level: PlainText.nullable(),
-    human: PlainText.nullable(),
-  }),
+  status: Status,
+  review: Review,
 });
 export type Exercise = z.infer<typeof Exercise>;
 
@@ -72,3 +75,24 @@ export const Lesson = z.strictObject({
   transfer: z.array(Exercise),
 });
 export type Lesson = z.infer<typeof Lesson>;
+
+/** Um bloco do teste de nível. A revisão e a publicação valem para o bloco inteiro. */
+export const Placement = z.strictObject({
+  id: Id.regex(/^placement\./),
+  level: PlacementLevel,
+  passage: z.strictObject({ title_pt: PlainText, text_en: PlainText }),
+  items: z
+    .array(
+      z.strictObject({
+        id: Id.regex(/^ex\.placement\./),
+        skill: z.enum(PLACEMENT_SKILLS),
+        prompt_en: PlainText,
+        options: Options,
+        answer: z.string(),
+      }),
+    )
+    .min(1),
+  status: Status,
+  review: Review,
+});
+export type Placement = z.infer<typeof Placement>;
