@@ -18,6 +18,7 @@ import {
   writeTheme,
 } from "@praticy/ui";
 import { type ReactNode, useState } from "react";
+import { Link } from "wouter";
 
 const AI_TEXT: Record<Me["ai"], string> = {
   on: "A IA corrige o que você escreve nas aulas e nas histórias. O texto vai para a OpenAI, sem seu nome nem e-mail.",
@@ -46,6 +47,14 @@ export function Account({ me }: { me: Me }) {
           {me.displayName}, {me.email}
         </p>
       </div>
+      <Section title="Seu nível">
+        <p>O teste ajuda a escolher por onde começar. Dá para refazer quando quiser.</p>
+        <p>
+          <Link href="/nivel" className="inline-flex min-h-11 items-center">
+            Ver meu nível
+          </Link>
+        </p>
+      </Section>
       <Wardrobe />
       <PreferencesForm saved={me.preferences} />
       <Section title="IA">

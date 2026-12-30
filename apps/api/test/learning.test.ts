@@ -202,7 +202,7 @@ it("o mapa cobre todas as ações e não mostra segredo antes da hora", async ()
 
 it("rascunho não aparece fora do ambiente de teste", async () => {
   const { loadContent } = await import("@praticy/content");
-  expect(loadContent({ drafts: false })).toEqual({ lessons: [], campaigns: [] });
+  expect(loadContent({ drafts: false })).toEqual({ lessons: [], campaigns: [], placement: [] });
 });
 
 it("toda opção da história pode ser percorrida", () => {

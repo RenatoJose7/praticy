@@ -29,6 +29,7 @@
 | `GET /curriculum/:level`, `GET /lessons/:id` | Conteúdo publicado, **sem gabarito** |
 | `POST /attempts` | Envia resposta e recebe correção |
 | `POST /attempts/:id/dispute` | Contestação |
+| `GET /placement`, `POST /placement`, `POST /placement/skip` | Teste de nível: primeiro bloco e resultado; próximo bloco ou resultado final; dispensar o convite |
 | `POST /assessments`, `POST /assessments/:id/submit` | Avaliações |
 | `GET /reviews/due`, `POST /reviews` | Revisão espaçada |
 | `GET /vocabulary`, `POST /vocabulary`, `PATCH /vocabulary/:id` | Dicionário pessoal |

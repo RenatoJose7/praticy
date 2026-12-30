@@ -1,6 +1,7 @@
 import { parse } from "yaml";
 import type { z } from "zod";
-import { type Exercise, Lesson, Taxonomy } from "../../packages/content/src/schema.ts";
+import { type Exercise, Lesson, Placement, Taxonomy } from "../../packages/content/src/schema.ts";
+import { PLACEMENT_SKILLS } from "../../packages/contracts/src/index.ts";
 
 export type ContentFile = { path: string; text: string };
 
@@ -48,6 +49,14 @@ export function validateCurriculum(files: ContentFile[]): string[] {
     checkComponents(objective.components, `${taxonomyFile.path}: ${objective.id}`);
   }
 
+  const checkReview = (part: Pick<Exercise, "status" | "review">, where: string) => {
+    const { grammar, naturalness, level, human } = part.review;
+    if (!["draft", "retired"].includes(part.status) && !(grammar && naturalness && level))
+      problems.push(`${where}: ${part.status} exige as três revisões preenchidas`);
+    if (part.status === "human_validated" && !human)
+      problems.push(`${where}: human_validated exige quem conferiu`);
+  };
+
   for (const file of files.filter((f) => f.path.includes("/lessons/"))) {
     const lesson = read(file, Lesson);
     if (!lesson) continue;
@@ -65,15 +74,28 @@ export function validateCurriculum(files: ContentFile[]): string[] {
         problems.push(`${where}: a resposta não está entre as opções`);
       if ((exercise.grading.mode === "key") !== (exercise.type === "choice"))
         problems.push(`${where}: \`key\` é só para múltipla escolha`);
-      const { grammar, naturalness, level, human } = exercise.review;
-      const reviewed = grammar && naturalness && level;
-      if (!["draft", "retired"].includes(exercise.status) && !reviewed) {
-        problems.push(`${where}: ${exercise.status} exige as três revisões preenchidas`);
-      }
-      if (exercise.status === "human_validated" && !human) {
-        problems.push(`${where}: human_validated exige quem conferiu`);
-      }
+      checkReview(exercise, where);
     }
   }
+
+  const levels: string[] = [];
+  for (const file of files.filter((f) => f.path.includes("placement/"))) {
+    const block = read(file, Placement);
+    if (!block) continue;
+    claim(block.id, file.path);
+    levels.push(block.level);
+    checkReview(block, `${file.path}: ${block.id}`);
+    for (const item of block.items) {
+      claim(item.id, file.path);
+      const ids = item.options.map((o) => o.id);
+      if (!ids.includes(item.answer) || new Set(ids).size < ids.length)
+        problems.push(`${file.path}: ${item.id}: opções repetidas ou sem a resposta`);
+    }
+    for (const skill of PLACEMENT_SKILLS)
+      if (!block.items.some((i) => i.skill === skill))
+        problems.push(`${file.path}: falta item de ${skill}`);
+  }
+  if (levels.length && levels.sort().join() !== "A1,A2,B1")
+    problems.push("placement: precisa de um bloco de A1, um de A2 e um de B1");
   return problems;
 }

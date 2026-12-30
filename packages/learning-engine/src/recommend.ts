@@ -33,7 +33,9 @@ export function recommend(
   lessons: LessonInfo[],
   events: Evidence[],
   now: Date,
-): Omit<StudyPlan, "words"> {
+  /** Nível sugerido pelo teste: só ordena as aulas novas. */
+  start?: string,
+): Omit<StudyPlan, "words" | "placement"> {
   const solid = events
     .filter((e) => e.evidence.confidence >= RULES.minConfidence)
     .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt));
@@ -101,10 +103,12 @@ export function recommend(
           ...base,
           kind: "lesson",
           // Terminar o que começou vem antes de abrir aula nova.
-          order: answered ? 3 : 4,
+          order: answered ? 3 : start && lesson.level !== start ? 5 : 4,
           ...(answered
             ? { reasonPt: `Você já fez ${answered} de ${lesson.exercises.length} exercícios.` }
-            : {}),
+            : lesson.level === start
+              ? { reasonPt: "Seu teste de nível sugere começar por aqui." }
+              : {}),
         },
       ];
 

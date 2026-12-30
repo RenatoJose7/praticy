@@ -10,7 +10,7 @@
 |---|---|---|---|
 | E-mail, senha (hash) | Conta | Execução de contrato | Até a exclusão |
 | Nome de exibição | Interface | Contrato | Até a exclusão |
-| Respostas e eventos | Ensino | Contrato | Eventos: 12 meses, depois resumo por mês. Respostas: até a exclusão |
+| Respostas, teste de nível e eventos | Ensino | Contrato | Eventos: 12 meses, depois resumo por mês. Respostas: até a exclusão |
 | Textos escritos | Correção | Contrato | Até a exclusão |
 | Conversas com tutor e NPC | Continuidade | Contrato | 90 dias |
 | IP e registros técnicos | Segurança | Legítimo interesse | 30 dias |

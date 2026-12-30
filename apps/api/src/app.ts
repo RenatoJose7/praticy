@@ -22,6 +22,7 @@ import type { AppDeps } from "./deps.ts";
 import { ApiError } from "./errors.ts";
 import { limitAttempts, readBody, requireOrigin } from "./http.ts";
 import { finishDeletions } from "./maintenance.ts";
+import { placementRoutes } from "./placement.ts";
 import { reportRoutes } from "./reports.ts";
 import { reviewRoutes } from "./reviews.ts";
 import {
@@ -205,6 +206,7 @@ export function createApp(deps: AppDeps) {
 
   storyRoutes(api, deps, account);
   studyRoutes(api, deps, account);
+  placementRoutes(api, deps, account);
   reviewRoutes(api, deps, account);
 
   // Administração --------------------------------------------------------

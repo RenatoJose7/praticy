@@ -23,6 +23,8 @@ Testes curtos e só objetivos classificam mal. O desenho usa várias evidências
 | Escrita | 2 tarefas (curta e média) | 12 min | Nível da tarefa |
 | Fala | Leitura em voz alta e 2 respostas livres | 8 min | Nível da tarefa |
 
+**Na v1 (T-75):** só vocabulário, gramática e leitura, em cerca de 10 minutos. Sem autoavaliação, escuta, escrita nem fala, que aparecem como "ainda não sabemos". Refazer repete as mesmas perguntas.
+
 Regras:
 
 - Pode ser dividido em até 7 dias.

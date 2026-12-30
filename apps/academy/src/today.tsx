@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import panorama from "./art/panorama.webp";
 import { isCourseLevel } from "./course.ts";
+import { PlacementInvite } from "./placement.tsx";
 import { TodaySkeleton } from "./skeletons.tsx";
 import { Trail } from "./trail.tsx";
 
@@ -245,6 +246,7 @@ export function Today({ me }: { me: Me }) {
       )}
       {data && (
         <>
+          {data.placement === "pending" && <PlacementInvite onSkip={reload} />}
           <Next block={first} completed={data.completed} />
           <Others blocks={others} />
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">

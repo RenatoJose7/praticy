@@ -62,3 +62,35 @@ it("explica YAML quebrado e taxonomia ausente", () => {
   expect(validateCurriculum([{ ...taxonomy, text: "a: [" }]).join()).toContain("YAML inválido");
   expect(validateCurriculum([])).toEqual(["taxonomy.yaml não encontrado"]);
 });
+
+it("o teste de nível exige os três blocos, a resposta entre as opções e a revisão", () => {
+  const block = (level: string, over: Record<string, unknown> = {}) => ({
+    path: `c/placement/${level}.yaml`,
+    text: JSON.stringify({
+      id: `placement.${level.toLowerCase()}`,
+      level,
+      passage: { title_pt: "Um recado", text_en: "Hi!" },
+      items: ["vocabulary", "grammar", "reading"].map((skill) => ({
+        id: `ex.placement.${level.toLowerCase()}.${skill}`,
+        skill,
+        prompt_en: "Hi",
+        options: [
+          { id: "a", text: "Hi" },
+          { id: "b", text: "Bye" },
+        ],
+        answer: "a",
+        ...over,
+      })),
+      status: over.answer ? "draft" : "pilot",
+      review: over.answer ? { ...done, grammar: null } : done,
+    }),
+  });
+  const [a1, a2, b1] = [block("A1"), block("A2"), block("B1")];
+  expect(validateCurriculum([taxonomy, a1, a2, b1])).toEqual([]);
+  expect(validateCurriculum([taxonomy, a1, b1]).join()).toContain("um de A2");
+  expect(validateCurriculum([taxonomy, a1, a2, block("B1", { answer: "z" })]).join()).toContain(
+    "sem a resposta",
+  );
+  const unseen = { ...a1, text: a1.text.replace('"grammar":"ok"', '"grammar":null') };
+  expect(validateCurriculum([taxonomy, unseen, a2, b1]).join()).toContain("três revisões");
+});

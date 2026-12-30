@@ -1,7 +1,8 @@
-import type { AttemptResult, ProblemReport } from "@praticy/contracts";
+import type { AttemptResult, PlacementResult, ProblemReport } from "@praticy/contracts";
 import {
   type AccountRow,
   type NewEvent,
+  type Onboarding,
   type Playthrough,
   type Store,
   toAccount,
@@ -70,6 +71,16 @@ export function createStore(t: Transport): Store {
     async recordAttempt(p_user, p_key, p_attempt, p_events) {
       const args = { p_user, p_key, p_attempt, p_events: p_events };
       return (await t.rpc("record_attempt", args)) as AttemptResult;
+    },
+    async recordPlacement(p_user, p_key, p_placement, p_events) {
+      const args = { p_user, p_key, p_placement, p_events };
+      return (await t.rpc("record_placement", args)) as PlacementResult;
+    },
+    async readOnboarding(p_user) {
+      return (await t.rpc("read_onboarding", { p_user })) as Onboarding;
+    },
+    async markOnboarding(p_user, p_step) {
+      await t.rpc("mark_onboarding", { p_user, p_step });
     },
     async listPlaythroughs(p_user) {
       return (await t.rpc("list_playthroughs", { p_user })) as Playthrough[];

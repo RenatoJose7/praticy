@@ -86,3 +86,13 @@ it("a aula começada vem antes da nova", () => {
   expect(plan.blocks.map((b) => b.lessonId)).toEqual(["l1", "l0"]);
   expect(plan.blocks[0]?.reasonPt).toBe("Você já fez 1 de 2 exercícios.");
 });
+
+it("o teste de nível põe as aulas do nível na frente, mas não passa na frente do que já começou", () => {
+  const basic = { ...lesson, id: "l0", level: "A1", components: ["other"], exercises: ["x1"] };
+  const order = (events: Events, start?: string) =>
+    recommend([basic, lesson], events, now, start).blocks.map((b) => b.lessonId);
+  expect(order([])).toEqual(["l0", "l1"]);
+  expect(order([], "B1")).toEqual(["l1", "l0"]);
+  expect(order([answer(0, "x1"), answer(0, "e1")], "A1")).toEqual(["l1"]);
+  expect(recommend([basic, lesson], [], now, "B1").blocks[0]?.reasonPt).toContain("teste de nível");
+});

@@ -128,6 +128,7 @@ Só mudam com sua aprovação.
 | T-72 | Preparar módulo e imagens do mapa ao carregar um catálogo com histórias. Manter o botão escolhido pressionado durante o envio, aguardando o servidor | Em 29/12/2026, mediana de três aberturas isoladas no Chromium passou de 822 para 60 ms com preparo concluído | Custo de transferência ou lentidão no catálogo |
 | T-73 | Roupas do mascote em peças separadas (`tools/art/character.glsl`), vestidas por cima de qualquer pose: obra, chef, detetive, astronauta, pijama, pirata, mago, rei e caipira. A pessoa escolhe na Conta; a escolha fica só no aparelho, como a aparência | Pedido em 30/12/2026; roupa nova não exige redesenhar o mascote, e guardar no aparelho dispensa mudar o banco | Pedido para a roupa acompanhar a conta em outros aparelhos |
 | T-74 | Avisos de erro em `/academy/avisar`, lidos no Painel. O print é reduzido no aparelho para JPEG de até 500 kB e guardado no próprio banco, por 90 dias. 1 aviso a cada 3 minutos (pedido em 30/12/2026) e 20 por dia, por conta | Sem contratar armazenamento nem depender de e-mail; refazer a imagem apaga local e data da foto | Avisos passarem de 100 MB no banco, ou você querer aviso por e-mail |
+| T-75 | Teste de nível em dois blocos de 13 perguntas: começa pelo A2 e, com 60% de acerto, sobe para o B1; senão, desce para o A1. O resultado é uma faixa por competência, com confiança baixa ou média, e só define onde as aulas novas começam. Quem passa no A2 começa pelo B1; os demais, pelo A1, pois o A2 ainda não tem aulas. O servidor corrige e guarda só no fim; o andamento fica na aba | Cerca de 10 minutos, sem calibrar itens e sem declarar domínio. “Não sei” reduz o chute | Itens calibrados, aulas de A2 ou a ponte publicada |
 
 ## 3. HIPÓTESE A VALIDAR
 
@@ -159,6 +160,7 @@ Só mudam com sua aprovação.
 | H-24 | Vozes sintéticas servem para treinar percepção | Teste com voz humana nova |
 | H-26 | Limiares do motor: 0,55 para "Demonstrado" e 0,45 para voltar | Comparar com teste externo |
 | H-25 | Ponte de 10 minimódulos basta para entrar em B1-01 | Acerto na primeira unidade |
+| H-27 | Corte de 60% por bloco no teste de nível | Comparar com o acerto nas primeiras aulas |
 
 ## 4. LIMITAÇÃO IDENTIFICADA
 

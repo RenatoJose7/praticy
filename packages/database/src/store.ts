@@ -3,6 +3,8 @@ import type {
   FlagKey,
   Flags,
   LearningEvent,
+  PlacementAnswers,
+  PlacementResult,
   Preferences,
   PreferencesPatch,
   ProblemReport,
@@ -43,6 +45,10 @@ export const MAX_EVENTS = 1000;
 export type NewEvent = Omit<LearningEvent, "receivedAt">;
 
 /** Única porta da API para o banco. Leitura própria usa RLS; o resto são funções do servidor. */
+export type OnboardingStep = "placement_skipped" | "tutorial_seen";
+/** `placement` é o resultado mais novo. */
+export type Onboarding = { placement: PlacementResult | null; steps: OnboardingStep[] };
+
 export interface Store {
   /** Disponível quando a RLS identifica a conta só pelo token, sem precisar do ID. */
   readAccountByToken?(accessToken: string): Promise<OwnAccount | null>;
@@ -80,6 +86,15 @@ export interface Store {
     },
     events: NewEvent[],
   ): Promise<AttemptResult>;
+  /** Mesma chave devolve o resultado já guardado; chave nova é refazer. */
+  recordPlacement(
+    userId: string,
+    key: string,
+    placement: { contentVersion: string; answers: PlacementAnswers[]; result: PlacementResult },
+    events: NewEvent[],
+  ): Promise<PlacementResult>;
+  readOnboarding(userId: string): Promise<Onboarding>;
+  markOnboarding(userId: string, step: OnboardingStep): Promise<void>;
   listPlaythroughs(userId: string): Promise<Pick<Playthrough, "campaignId" | "status">[]>;
   readPlaythrough(userId: string, id: string, key: string): Promise<Playthrough | null>;
   openPlaythrough(

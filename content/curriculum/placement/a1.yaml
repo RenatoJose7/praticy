@@ -1,0 +1,123 @@
+# Bloco do teste de nível. A revisão vale para o bloco inteiro.
+id: placement.a1
+level: A1
+passage:
+  title_pt: "Um recado"
+  text_en: "Hi Sam! I'm at home today because I'm sick. Can you buy some milk and some fruit for me? The shop next to the station closes at six. Thank you! Leo"
+items:
+  - id: ex.placement.a1.v1
+    skill: vocabulary
+    prompt_en: "My mother's brother is my ___."
+    options:
+      - { id: a, text: "uncle" }
+      - { id: b, text: "cousin" }
+      - { id: c, text: "nephew" }
+      - { id: d, text: "father" }
+    answer: a
+  - id: ex.placement.a1.v2
+    skill: vocabulary
+    prompt_en: "I'm thirsty. Can I have some ___?"
+    options:
+      - { id: a, text: "water" }
+      - { id: b, text: "bread" }
+      - { id: c, text: "rice" }
+      - { id: d, text: "cheese" }
+    answer: a
+  - id: ex.placement.a1.v3
+    skill: vocabulary
+    prompt_en: "We have breakfast in the ___."
+    options:
+      - { id: a, text: "evening" }
+      - { id: b, text: "afternoon" }
+      - { id: c, text: "night" }
+      - { id: d, text: "morning" }
+    answer: d
+  - id: ex.placement.a1.v4
+    skill: vocabulary
+    prompt_en: "It's cold today. Wear your ___."
+    options:
+      - { id: a, text: "sandals" }
+      - { id: b, text: "sunglasses" }
+      - { id: c, text: "T-shirt" }
+      - { id: d, text: "coat" }
+    answer: d
+  - id: ex.placement.a1.v5
+    skill: vocabulary
+    prompt_en: "She works in a hospital. She's a ___."
+    options:
+      - { id: a, text: "waiter" }
+      - { id: b, text: "farmer" }
+      - { id: c, text: "nurse" }
+      - { id: d, text: "pilot" }
+    answer: c
+  - id: ex.placement.a1.g1
+    skill: grammar
+    prompt_en: "___ you from Brazil?"
+    options:
+      - { id: a, text: "Is" }
+      - { id: b, text: "Do" }
+      - { id: c, text: "Am" }
+      - { id: d, text: "Are" }
+    answer: d
+  - id: ex.placement.a1.g2
+    skill: grammar
+    prompt_en: "He ___ coffee every morning."
+    options:
+      - { id: a, text: "drink" }
+      - { id: b, text: "drinking" }
+      - { id: c, text: "is drink" }
+      - { id: d, text: "drinks" }
+    answer: d
+  - id: ex.placement.a1.g3
+    skill: grammar
+    prompt_en: "There ___ two chairs in the kitchen."
+    options:
+      - { id: a, text: "is" }
+      - { id: b, text: "have" }
+      - { id: c, text: "are" }
+      - { id: d, text: "has" }
+    answer: c
+  - id: ex.placement.a1.g4
+    skill: grammar
+    prompt_en: "I ___ like fish."
+    options:
+      - { id: a, text: "doesn't" }
+      - { id: b, text: "am not" }
+      - { id: c, text: "don't" }
+      - { id: d, text: "not" }
+    answer: c
+  - id: ex.placement.a1.g5
+    skill: grammar
+    prompt_en: "This is Ana. ___ brother is my friend."
+    options:
+      - { id: a, text: "His" }
+      - { id: b, text: "Her" }
+      - { id: c, text: "She" }
+      - { id: d, text: "Hers" }
+    answer: b
+  - id: ex.placement.a1.r1
+    skill: reading
+    prompt_en: "Why is Leo at home?"
+    options:
+      - { id: a, text: "He's sick." }
+      - { id: b, text: "He's working." }
+      - { id: c, text: "He's waiting for a train." }
+    answer: a
+  - id: ex.placement.a1.r2
+    skill: reading
+    prompt_en: "What does Leo want Sam to do?"
+    options:
+      - { id: a, text: "Go to the doctor." }
+      - { id: b, text: "Go to the shop." }
+      - { id: c, text: "Call the station." }
+    answer: b
+  - id: ex.placement.a1.r3
+    skill: reading
+    prompt_en: "When does Sam need to get there?"
+    options:
+      - { id: a, text: "After six." }
+      - { id: b, text: "Before six." }
+      - { id: c, text: "Tomorrow morning." }
+    answer: b
+status: draft
+review: { grammar: null, naturalness: null, level: null, human: null }

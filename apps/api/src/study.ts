@@ -64,13 +64,22 @@ export function studyRoutes(
   };
 
   api.get("/study/today", account, async (c) => {
-    const events = await store.readOwnEvents({
-      userId: c.get("account").id,
-      accessToken: c.get("accessToken"),
-    });
+    const userId = c.get("account").id;
+    const [events, onboarding] = await Promise.all([
+      store.readOwnEvents({ userId, accessToken: c.get("accessToken") }),
+      content.placement.length ? store.readOnboarding(userId) : null,
+    ]);
+    const skipped = onboarding?.steps.includes("placement_skipped");
     return c.json({
-      ...recommend(infos, events, new Date()),
+      ...recommend(infos, events, new Date(), onboarding?.placement?.start),
       words: wordsOf(events),
+      placement: !onboarding
+        ? "unavailable"
+        : onboarding.placement
+          ? "done"
+          : skipped
+            ? "skipped"
+            : "pending",
     } satisfies StudyPlan);
   });
 
