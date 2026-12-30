@@ -25,7 +25,8 @@ import {
   screenY,
 } from "./layout.ts";
 
-const SPEED = { x: 0.092, z: 0.12 };
+/** Combina com a passada do desenho: mais rápido, os pés deslizam no chão. */
+const SPEED = { x: 0.082, z: 0.107 };
 const COLUMNS = PERSON.idle + PERSON.side + PERSON.back + PERSON.front;
 const STRIP = 2;
 /** Luzes que tingem quem passa por perto: posição, alcance e cor. */
@@ -263,9 +264,10 @@ class Lobby extends Phaser.Scene {
         ? PERSON.idle + PERSON.side
         : PERSON.idle + PERSON.side + PERSON.back;
     let frame: number;
-    if (walking) frame = start + (Math.floor(a.phase) % (sideways ? PERSON.side : 4));
+    if (walking) frame = start + (Math.floor(a.phase) % (sideways ? PERSON.side : PERSON.front));
     else if (a.face === "up") frame = PERSON.idle + PERSON.side;
-    else frame = this.options.still ? 0 : Math.floor(this.time.now / 260 + a.row * 1.7) % 4;
+    else
+      frame = this.options.still ? 0 : Math.floor(this.time.now / 260 + a.row * 1.7) % PERSON.idle;
     const x = this.toScreen(a.x, scaleAt(a.z));
     const ground = Math.round(screenY(a.z));
     const beat = this.options.still ? 0 : Math.abs(Math.sin(this.time.now / 268 + a.hop * 9));
@@ -507,7 +509,7 @@ class Lobby extends Phaser.Scene {
         p.z += (az / time) * delta;
       }
     }
-    if (this.walking) p.phase += delta * 0.0125;
+    if (this.walking) p.phase += delta * 0.018;
     this.reach();
   }
 

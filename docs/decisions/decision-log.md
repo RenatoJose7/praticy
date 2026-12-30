@@ -46,6 +46,7 @@ Só mudam com sua aprovação.
 | C-39 | Licença: todos os direitos reservados (P-14). Notas pessoais e avaliação de risco legal ficam fora do repositório (P-13) |
 | C-40 | Cada tarefa em branch e worktree próprias, com PR. Renato revisa e faz o merge; agentes nunca fazem |
 | C-41 | E-mails do sistema pelo Resend, com código para digitar na tela |
+| C-42 | O protagonista das histórias continua sendo o mascote, nunca um humano: sem o balão na mão, com cachecol amarelo e um pouco maior. *Into the Pit* é referência só de movimento e sprites. Pedido em 29/12/2026 |
 | C-35 | Toda palavra das histórias tem tradução, e não só as expressões |
 | C-36 | Cada história mostra o personagem em uma pose própria na capa |
 | C-29 | De B2 em diante, mais material real (artigos, podcasts, vídeos) e menos aulas prontas. Material de terceiros é só **referência**: link para o original e exercícios com texto nosso, sem copiar |

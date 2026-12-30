@@ -1,4 +1,4 @@
-// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage]
+// Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people]
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { FLOOR_W, NEAR, PERSON, PROPS, STAGE } from "../../apps/stories/src/map/layout.ts";
@@ -96,7 +96,7 @@ const page = async () => {
 };
 const read = (name: string) => readFileSync(new URL(name, import.meta.url), "utf8");
 /** O saguão em camadas: parede, chão, móveis e pessoas, tudo na mesma paleta reduzida. */
-function stageJobs(): Promise<void>[] {
+function stageJobs(peopleOnly: boolean): Promise<void>[] {
   const room = read("shapes.glsl") + read("stage.glsl");
   const cast = read("shapes.glsl") + read("people.glsl");
   const n = quick ? 1 : 2;
@@ -118,7 +118,21 @@ function stageJobs(): Promise<void>[] {
     outline = 0,
   ) => (await page()).evaluate(toPixelArt, { parts, w, h, colors, outline });
   const columns = PERSON.idle + PERSON.side + PERSON.back + PERSON.front;
+  const people = async () => {
+    const [w, h] = [PERSON.w * columns, PERSON.h * PERSON.rows];
+    const url = await (await page()).evaluate(renderShader, {
+      shader: cast,
+      floats: { uFrame: [PERSON.w, PERSON.h, PERSON.foot] },
+      exact: true,
+      w,
+      h,
+      n: quick ? 2 : 3,
+    });
+    save(storyFolder, "people.png", await pixels([{ url, x: 0 }], w, h, 64, PERSON.w));
+  };
+  if (peopleOnly) return [people()];
   return [
+    people(),
     (async () => {
       const cut = 4;
       const w = STAGE.w / cut;
@@ -147,18 +161,6 @@ function stageJobs(): Promise<void>[] {
       );
       const h = Math.max(...list.map((p) => p.h));
       save(storyFolder, "props.png", await pixels(parts, x, h, 72));
-    })(),
-    (async () => {
-      const [w, h] = [PERSON.w * columns, PERSON.h * PERSON.rows];
-      const url = await (await page()).evaluate(renderShader, {
-        shader: cast,
-        floats: { uFrame: [PERSON.w, PERSON.h, PERSON.foot] },
-        exact: true,
-        w,
-        h,
-        n: quick ? 2 : 3,
-      });
-      save(storyFolder, "people.png", await pixels([{ url, x: 0 }], w, h, 56, PERSON.h));
     })(),
     (async () => save(storyFolder, "city.png", await (await page()).evaluate(drawCity)))(),
   ];
@@ -192,7 +194,7 @@ if (!only || only === "character")
         save(characterFolder, `${name}.webp`, await (await page()).evaluate(renderShader, args));
       })(),
     );
-if (!only || only === "stage") jobs.push(...stageJobs());
+if (!only || only === "stage" || only === "people") jobs.push(...stageJobs(only === "people"));
 if (!only || only === "landscape")
   for (const [name, options] of Object.entries<LandscapeOptions>({
     "landscape.webp": { w: 900, h: 1150, dot: 4.2, blur: 0, quality: 0.6 },
