@@ -77,6 +77,14 @@ export async function expectAccessible(page: Page) {
   expect(wide).toEqual([]);
 }
 
+/** O tutorial tem teste próprio; nos outros, ele só ficaria na frente. */
+export async function skipTutorial(site: Site, email: string) {
+  await site.db.query(
+    "insert into public.onboarding (user_id, step) select id, 'tutorial_seen' from auth.users where email = $1",
+    [email],
+  );
+}
+
 /** Cria e ativa uma conta pela API; o navegador fica com a sessão. */
 export async function enter(page: Page, site: Site, email: string) {
   const post = (path: string, data: object) =>
@@ -92,6 +100,7 @@ export async function enter(page: Page, site: Site, email: string) {
   });
   const token = new URL(site.links.at(-1) as string).hash.match(/token=([^&]+)/)?.[1];
   expect((await post("/auth/confirm", { token })).status()).toBe(204);
+  await skipTutorial(site, email);
   // Sem isto, só a primeira conta de cada servidor teria IA, e a ordem dos testes varia.
   await site.db.query("update public.profile set ai_access = 'paid'");
 }

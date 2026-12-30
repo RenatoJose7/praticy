@@ -101,3 +101,14 @@ it("sem a segunda revisão, o teste não aparece", async () => {
   expect((await send(eva, [answersOf("A2", true)])).status).toBe(404);
   await other.db.close();
 }, 60_000);
+
+it("o tutorial abre uma vez por conta, e repetir o aviso não falha", async () => {
+  const [eva, leo] = [
+    await t.newAccount("eva@example.test"),
+    await t.newAccount("leo@example.test"),
+  ];
+  expect((await today(eva)).tutorialSeen).toBe(false);
+  for (let i = 0; i < 2; i++) expect((await eva.send("POST", "/tutorial/seen")).status).toBe(204);
+  expect(await today(eva)).toMatchObject({ tutorialSeen: true, placement: "pending" });
+  expect((await today(leo)).tutorialSeen).toBe(false);
+});

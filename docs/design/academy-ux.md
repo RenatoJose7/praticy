@@ -50,6 +50,8 @@ O motivo aparece só quando há um, em uma linha, com link para a evidência.
 6. "Você lembra?": até 6 palavras consultadas nas histórias, com a tradução escondida. Não gera evidência.
 7. "Novidades": as três mais novas de `news.ts`, escritas à mão a cada entrega.
 
+**Tutorial (`tutorial.tsx`):** cinco passos com o mascote, em tela própria. Abre no primeiro acesso à tela Hoje. Terminar ou pular vale para a conta toda, e dá para rever pela Conta.
+
 Falta: sessão com vários blocos seguidos, duração ajustável na tela, retomar a aula no exercício exato e link do motivo para a evidência.
 
 ## 4. Sessão

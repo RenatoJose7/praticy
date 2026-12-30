@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { TERMS_VERSION } from "../packages/contracts/src/terms.ts";
-import { enter, expect, expectAccessible, PASSWORD, test } from "./site.ts";
+import { enter, expect, expectAccessible, PASSWORD, skipTutorial, test } from "./site.ts";
 
 /** Sai da página antes: um pedido em andamento, já sem cookie, levaria de volta para Entrar. */
 async function signOut(page: Page) {
@@ -48,6 +48,8 @@ test("a pessoa cria a conta e usa as duas aplicações sem entrar de novo", asyn
   // Colado com espaço, como alguns leitores de e-mail copiam.
   await codeField.fill(`${code.slice(0, 3)} ${code.slice(3)}`);
   await page.getByRole("button", { name: "Ativar e entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Oi, Ana!" })).toBeVisible();
+  await page.getByRole("button", { name: "Pular tutorial" }).click();
   await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
   await expectAccessible(page);
 
@@ -95,6 +97,7 @@ test("depois de entrar, volta só para endereços nossos", async ({ page, site }
   });
   const token = new URL(site.links.at(-1) as string).hash.match(/token=([^&]+)/)?.[1];
   expect((await post("/auth/confirm", { token })).status()).toBe(204);
+  await skipTutorial(site, email);
 
   for (const [wanted, landed] of [
     ["https://evil.test/", "/academy/"],
@@ -188,6 +191,8 @@ test("o botão do e-mail ativa a conta, e o código troca a senha", async ({ pag
   await expect(page.getByRole("heading", { name: "Boas-vindas, Ana!" })).toBeVisible();
   await expectAccessible(page);
   await page.getByRole("button", { name: "Ativar e entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Oi, Ana!" })).toBeVisible();
+  await page.getByRole("button", { name: "Pular tutorial" }).click();
   await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
 
   await signOut(page);

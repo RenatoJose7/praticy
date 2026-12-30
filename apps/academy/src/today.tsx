@@ -1,7 +1,7 @@
 import type { LookedUpWord, Me, StoryCard, StudyBlock, StudyPlan } from "@praticy/contracts";
 import { Button, Character, Loading, Notice, Skeleton, useResource } from "@praticy/ui";
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, Redirect } from "wouter";
 import panorama from "./art/panorama.webp";
 import { isCourseLevel } from "./course.ts";
 import { NEWS } from "./news.ts";
@@ -276,6 +276,7 @@ function News({ placement }: { placement: StudyPlan["placement"] }) {
 export function Today({ me }: { me: Me }) {
   const { data, error, reload } = useResource<StudyPlan>("/study/today");
   if (!data && !error) return <TodaySkeleton />;
+  if (data && !data.tutorialSeen) return <Redirect to="/tutorial" replace />;
   const [first, ...others] = data?.blocks ?? [];
   const level = first?.level ?? data?.start ?? data?.lessons.at(-1)?.unit.slice(0, 2);
   return (
