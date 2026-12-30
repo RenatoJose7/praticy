@@ -8,6 +8,12 @@ export const NEWS: {
   needsPlacement?: boolean;
 }[] = [
   {
+    title: "Tutorial",
+    text: "Cinco passos rápidos para conhecer o Praticy.",
+    href: "/tutorial",
+    link: "Ver o tutorial",
+  },
+  {
     title: "Teste de nível",
     text: "Em uns 10 minutos, ele escolhe por onde suas aulas começam.",
     href: "/nivel",

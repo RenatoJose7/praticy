@@ -53,6 +53,8 @@ export type StudyPlan = {
   start: PlacementResult["start"] | null;
   /** `unavailable`: o teste ainda não foi publicado. */
   placement: "unavailable" | "pending" | "skipped" | "done";
+  /** Já viu ou pulou o tutorial. */
+  tutorialSeen: boolean;
 };
 
 export const AttemptRequest = z.strictObject({

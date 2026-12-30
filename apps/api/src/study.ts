@@ -68,21 +68,29 @@ export function studyRoutes(
     const userId = c.get("account").id;
     const [events, onboarding] = await Promise.all([
       store.readOwnEvents({ userId, accessToken: c.get("accessToken") }),
-      content.placement.length ? store.readOnboarding(userId) : null,
+      store.readOnboarding(userId),
     ]);
-    const skipped = onboarding?.steps.includes("placement_skipped");
+    // Com o teste fora do ar, um resultado antigo não muda a ordem das aulas.
+    const start = content.placement.length ? onboarding.placement?.start : undefined;
+    const skipped = onboarding.steps.includes("placement_skipped");
     return c.json({
-      ...recommend(infos, events, new Date(), onboarding?.placement?.start),
+      ...recommend(infos, events, new Date(), start),
       ...wordsOf(events),
-      start: onboarding?.placement?.start ?? null,
-      placement: !onboarding
+      start: start ?? null,
+      placement: !content.placement.length
         ? "unavailable"
         : onboarding.placement
           ? "done"
           : skipped
             ? "skipped"
             : "pending",
+      tutorialSeen: onboarding.steps.includes("tutorial_seen"),
     } satisfies StudyPlan);
+  });
+
+  api.post("/tutorial/seen", account, async (c) => {
+    await store.markOnboarding(c.get("account").id, "tutorial_seen");
+    return c.body(null, 204);
   });
 
   api.get("/lessons/:id", account, (c) => {

@@ -55,6 +55,13 @@ export function Account({ me }: { me: Me }) {
           </Link>
         </p>
       </Section>
+      <Section title="Tutorial">
+        <p>
+          <Link href="/tutorial" className="inline-flex min-h-11 items-center">
+            Ver o tutorial de novo
+          </Link>
+        </p>
+      </Section>
       <Wardrobe />
       <PreferencesForm saved={me.preferences} />
       <Section title="IA">
