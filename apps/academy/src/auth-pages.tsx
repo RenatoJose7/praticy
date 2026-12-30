@@ -207,7 +207,38 @@ function NoCode({ resend, back }: { resend: () => Promise<void>; back: () => voi
   );
 }
 
+function GoogleButton({ signup }: { signup?: { displayName: string; adultDeclared: boolean } }) {
+  const { busy, error, submit } = useSubmit(async () => {
+    const { url } = await api<{ url: string }>("POST", "/auth/google/start", {
+      destination: returnPath(),
+      ...(signup ? { signup: { ...signup, termsVersion: TERMS_VERSION } } : {}),
+    });
+    location.assign(url);
+  });
+  return (
+    <>
+      <Button
+        tone="plain"
+        busy={busy}
+        onClick={submit}
+        disabled={signup && (!signup.displayName.trim() || !signup.adultDeclared)}
+      >
+        {signup ? "Criar conta com Google" : "Entrar com Google"}
+      </Button>
+      {error && <Notice tone="error">{error}</Notice>}
+    </>
+  );
+}
+
 export function Login() {
+  const [google, setGoogle] = useState(false);
+  const result = new URLSearchParams(location.search).get("google");
+  useEffect(() => {
+    api<PublicConfig>("GET", "/config").then(
+      (c) => setGoogle(Boolean(c.googleEnabled)),
+      () => {},
+    );
+  }, []);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const { busy, error, submit } = useSubmit(async () => {
@@ -239,6 +270,14 @@ export function Login() {
           Entrar
         </Button>
       </form>
+      {result && (
+        <Notice tone="error">
+          {result === "closed"
+            ? "O cadastro está fechado no momento."
+            : "Não foi possível entrar com Google. Se for sua primeira vez, crie uma conta."}
+        </Notice>
+      )}
+      {google && <GoogleButton />}
       <p>
         Primeira vez aqui? <Link href="/criar-conta">Criar conta</Link>
       </p>
@@ -250,11 +289,15 @@ export function Signup() {
   const [form, setForm] = useState({ displayName: "", email: "", password: "" });
   const [adult, setAdult] = useState(false);
   const [sent, setSent] = useState(false);
+  const [google, setGoogle] = useState(false);
   const [open, setOpen] = useState(true);
   useEffect(() => {
     // Se a consulta falhar, o formulário continua: o servidor decide no envio.
     api<PublicConfig>("GET", "/config").then(
-      (c) => setOpen(c.signupOpen),
+      (c) => {
+        setOpen(c.signupOpen);
+        setGoogle(Boolean(c.googleEnabled));
+      },
       () => {},
     );
   }, []);
@@ -299,6 +342,18 @@ export function Signup() {
             maxLength={60}
             {...field("displayName")}
           />
+          <Choice
+            label="Tenho 18 anos ou mais."
+            required
+            checked={adult}
+            onChange={(e) => setAdult(e.target.checked)}
+          />
+          {google && (
+            <>
+              <GoogleButton signup={{ displayName: form.displayName, adultDeclared: adult }} />
+              <p className="text-center text-secondary">ou use e-mail e senha</p>
+            </>
+          )}
           <TextField
             label="E-mail"
             type="email"
@@ -314,12 +369,6 @@ export function Signup() {
             minLength={10}
             hint="No mínimo 10 caracteres. Uma frase funciona bem."
             {...field("password")}
-          />
-          <Choice
-            label="Tenho 18 anos ou mais."
-            required
-            checked={adult}
-            onChange={(e) => setAdult(e.target.checked)}
           />
           {error && <Notice tone="error">{error}</Notice>}
           <Button type="submit" busy={busy}>

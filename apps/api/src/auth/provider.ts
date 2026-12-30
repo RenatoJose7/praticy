@@ -17,6 +17,8 @@ export type Proof = { token: string } | { email: string; code: string };
 export class AuthUnavailable extends Error {}
 
 export interface AuthProvider {
+  googleLogin?(idToken: string, nonce: string, accessToken: string): Promise<AuthSession | null>;
+  createGoogleUser?(email: string, displayName: string, termsVersion: string): Promise<void>;
   /** Não revela se o e-mail já existe. */
   signup(input: SignupInput): Promise<void>;
   login(input: {

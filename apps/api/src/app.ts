@@ -16,6 +16,7 @@ import type { OwnAccount } from "@praticy/database";
 import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { secureHeaders } from "hono/secure-headers";
+import { googleRoutes } from "./auth/google.ts";
 import { type AuthSession, AuthUnavailable, type Proof } from "./auth/provider.ts";
 import type { AppDeps } from "./deps.ts";
 import { ApiError } from "./errors.ts";
@@ -88,7 +89,10 @@ export function createApp(deps: AppDeps) {
 
   api.get("/config", async (c) => {
     const flags = await deps.store.readFlags();
-    return c.json({ signupOpen: flags.signup_open } satisfies PublicConfig);
+    return c.json({
+      signupOpen: flags.signup_open,
+      ...(deps.google ? { googleEnabled: true } : {}),
+    } satisfies PublicConfig);
   });
 
   // Entrada e saída ------------------------------------------------------
@@ -105,6 +109,7 @@ export function createApp(deps: AppDeps) {
       ? "Código incorreto ou vencido. Confira os números ou peça outro."
       : "Este link venceu ou já foi usado.";
 
+  api.route("/auth/google", googleRoutes(deps));
   api.post("/auth/signup", async (c) => {
     const input = await readBody(c, SignupRequest);
     await limitAttempts(c, deps, "signup", input.email);

@@ -115,3 +115,24 @@ it("confere o código junto do e-mail, e o link sozinho", async () => {
     { type: "email", token_hash: "h" },
   ]);
 });
+
+it("reserva a chave administrativa para o cadastro Google e valida o token com nonce", async () => {
+  const { calls, fetcher } = fake([Response.json({ id: "u" }), session()]);
+  const auth = createSupabaseAuth(config, { fetcher });
+  await auth.createGoogleUser?.("ana@example.com", "Ana", "v1");
+  await auth.googleLogin?.("id", "nonce", "access");
+  expect(calls[0]).toMatchObject({
+    key: "sec",
+    path: "/auth/v1/admin/users",
+    body: {
+      email: "ana@example.com",
+      email_confirm: true,
+      user_metadata: { adult_declared: true, display_name: "Ana", terms_version: "v1" },
+    },
+  });
+  expect(calls[1]).toMatchObject({
+    key: "pub",
+    path: "/auth/v1/token?grant_type=id_token",
+    body: { provider: "google", nonce: "nonce", id_token: "id", access_token: "access" },
+  });
+});
