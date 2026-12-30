@@ -5,25 +5,64 @@ int who;
 float walk, phase, breath;
 const float SKIN = 1.0, HAIR = 2.0, TOP = 3.0, LOW = 4.0, SHOE = 5.0, EXTRA = 6.0, METAL = 7.0, INK = 8.0, GOLD = 9.0, WHITE = 10.0, HAND = 11.0;
 
+float blink, reach = 1.0; // reach: passada mais curta de frente e de costas
+const float CLOTH = 12.0, PALE = 13.0, SIZE = 1.2;
+
+/** Leva ao corpo do mascote: sobe e desce a cada passo, inclina para a frente e amassa ao pisar. */
+vec3 toBody(vec3 p, out float squash) {
+  float up = abs(sin(phase)) * walk; // 0 ao pisar, 1 com as pernas juntas
+  squash = 1.0 + walk * (up - 0.55) * 0.13 + breath * 0.025;
+  vec3 b = p - vec3(0.0, 22.5 + up * 3.0 + breath * 0.4, 0.0);
+  b.xy = rot(cos(phase) * walk * 0.07) * b.xy;
+  b.yz = rot(walk * 0.16) * b.yz;
+  b.y /= squash;
+  b.xz *= sqrt(squash);
+  return b;
+}
 vec2 mascot(vec3 p) {
-  float hop = abs(sin(phase)) * 2.2 * walk + breath * 0.5;
-  float swing = sin(phase) * walk;
-  vec3 b = p - vec3(0.0, 21.0 + hop, 0.0);
-  b.xy = rot(swing * 0.07) * b.xy;
-  float body = smin(ell(b + vec3(0, 2.5, 0), vec3(11.6, 11.4 - breath * 0.3, 9.6)), ell(b - vec3(0, 4.4, 0), vec3(10.6, 9.6, 9.0)), 4.0);
+  float squash;
+  vec3 b = toBody(p, squash);
+  float body = smin(ell(b + vec3(0, 2.5, 0), vec3(11.4, 11.0, 9.8)), ell(b - vec3(0, 4.6, 0), vec3(10.6, 9.8, 9.2)), 4.0);
   vec2 r = vec2(body, INK);
-  float tuft = length(b - vec3(0.8, 18.0, 0.0)) - 2.7;
-  tuft = smin(tuft, cap(b, vec3(2.0, 17.4, 0.0), vec3(-0.8, 12.2, 0.0), 1.7, 0.7), 1.0);
-  r = pick(r, tuft, INK);
+  // O topete chega atrasado em relação ao corpo.
+  float lag = sin(phase * 2.0 - 1.1) * walk;
+  vec3 tip = vec3(0.8 + breath * 0.7, 18.6 + lag * 0.8, -3.6 * walk - lag * 1.8);
+  r = pick(r, smin(length(b - tip) - 2.9, cap(b, tip, vec3(-0.6, 12.0, 0.0), 1.8, 1.2), 1.4), INK);
   for (int i = 0; i < 2; i++) {
-    float side = i == 0 ? -1.0 : 1.0, s = swing * side;
-    r = pick(r, ell(p - vec3(side * 6.2, 3.0 + max(-cos(phase) * side, 0.0) * 3.0 * walk, 2.0 + s * 6.5), vec3(4.4, 2.9, 6.0)), INK);
-    r = pick(r, ell(b - vec3(side * 12.6, -2.0 + abs(s), 2.0 - s * 5.5), vec3(3.0, 4.4, 3.2)), INK);
+    float side = i == 0 ? -1.0 : 1.0;
+    // Passada: o pé pisa à frente, desliza para trás no chão e volta pelo ar.
+    float stride = cos(phase) * side, lift = max(-sin(phase) * side, 0.0) * walk;
+    vec3 foot = vec3(side * 5.6, 3.0 + lift * 5.4, 0.6 + stride * 8.4 * walk * reach);
+    r = pick(r, cap(p, vec3(side * 5.0, 13.5, 0.0), foot + vec3(0.0, 0.6, -1.2), 3.2, 2.7), INK);
+    vec3 f = p - foot;
+    f.yz = rot((-stride * 0.34 * (1.0 - lift) + lift * 0.5) * walk * reach) * f.yz;
+    r = pick(r, ell(f - vec3(0.0, -0.2, 1.4), vec3(4.3, 2.9, 6.0)), PALE);
+    // Braço oposto à perna, com a mão um pouco atrasada.
+    float arm = -cos(phase - 0.35) * side * walk;
+    vec3 sh = vec3(side * 9.6, 0.4, 0.0);
+    vec3 hand = vec3(side * (13.4 - walk * 1.2), -6.0 + abs(arm) * 2.6 + breath * 0.5, 1.6 + arm * 8.6);
+    r = pick(r, cap(b, sh, hand, 2.4, 2.0), INK);
+    r = pick(r, length(b - hand) - 3.4, PALE);
   }
-  // Balãozinho no peito, como um broche.
-  vec3 q = b - vec3(0.0, -4.6, 8.6);
-  r = pick(r, min(rbox(q, vec3(5.2, 3.2, 1.6), 1.4), cap(q, vec3(-3.0, -2.0, 0.0), vec3(-4.2, -5.0, 0.0), 1.2, 0.4)), GOLD);
+  // Cachecol: a ponta voa atrás de quem anda e cai quando para.
+  float ring = length(vec2(length(b.xz * vec2(0.92, 1.05)) - 9.4, (b.y + 2.6 + 0.10 * b.z) * 0.72)) - 2.5;
+  r = pick(r, ring, CLOTH);
+  float wave = sin(phase * 2.0 - 1.8) * walk;
+  vec3 knot = vec3(-6.4, -2.2, -7.6), mid = vec3(-7.6, -6.0 + 2.2 * walk + wave, -10.4 - 1.6 * walk);
+  vec3 tail = vec3(-7.6 + breath * 0.6, -10.4 + 4.4 * walk - wave * 2.6, -11.0 - 4.6 * walk);
+  r = pick(r, min(cap(b, knot, mid, 2.4, 2.4), cap(b, mid, tail, 2.4, 3.0)), CLOTH);
   return r;
+}
+vec3 mascotColor(vec3 p, float m) {
+  float squash;
+  vec3 b = toBody(p, squash);
+  if (m == CLOTH) return vec3(0.92, 0.42, 0.03);
+  if (m == PALE) return vec3(0.075, 0.115, 0.24);
+  if (b.z > 0.0) {
+    vec2 eye = vec2(abs(b.x) - 3.7, b.y - 4.6);
+    if (length(eye / vec2(2.3, blink > 0.5 ? 0.9 : 3.9)) < 1.0) return vec3(2.0);
+  }
+  return vec3(0.022, 0.034, 0.078);
 }
 vec2 human(vec3 p) {
   float bob = abs(cos(phase)) * 1.1 * walk + breath * 0.35;
@@ -85,20 +124,13 @@ vec2 human(vec3 p) {
   }
   return r;
 }
-vec2 scene(vec3 p) { return who == 0 ? mascot(p) : human(p); }
+vec2 scene(vec3 p) { return who == 0 ? mascot(p / SIZE) * vec2(SIZE, 1.0) : human(p); }
 vec3 normalAt(vec3 p) {
   vec2 e = vec2(0.05, -0.05);
   return normalize(e.xyy * scene(p + e.xyy).x + e.yyx * scene(p + e.yyx).x + e.yxy * scene(p + e.yxy).x + e.xxx * scene(p + e.xxx).x);
 }
 vec3 color(vec3 p, float m) {
-  if (who == 0) {
-    float hop = abs(sin(phase)) * 2.2 * walk + breath * 0.5;
-    vec3 b = p - vec3(0.0, 21.0 + hop, 0.0);
-    b.xy = rot(sin(phase) * walk * 0.07) * b.xy;
-    if (m == GOLD) return length(vec2(abs(abs(b.x) - 1.0) - 1.0, b.y + 4.6)) < 0.7 ? vec3(0.02) : vec3(1.0, 0.58, 0.06);
-    if (b.z > 0.0 && ell(vec3(abs(b.x) - 3.6, b.y - 4.4, 0.0), vec3(1.75, 3.4, 9.0)) < 0.0) return vec3(1.6);
-    return vec3(0.018, 0.025, 0.048);
-  }
+  if (who == 0) return mascotColor(p / SIZE, m);
   float hip = 23.5 + abs(cos(phase)) * 1.1 * walk + breath * 0.35;
   vec3 c = p - vec3(0.0, hip + 25.8, 0.6);
   if (who > 3) {
@@ -136,10 +168,13 @@ void main() {
   vec2 q = vec2(mod(px.x, uFrame.x) - uFrame.x * 0.5, uFrame.z - mod(px.y, uFrame.y));
   const float TAU = 6.2831853;
   float yaw;
-  if (col < 4) { yaw = 0.62; walk = 0.0; phase = 0.0; breath = sin(float(col) / 4.0 * TAU); }
-  else if (col < 12) { yaw = 1.25; walk = 1.0; phase = float(col - 4) / 8.0 * TAU; }
-  else if (col < 16) { yaw = 3.14159; walk = 0.8; phase = float(col - 12) / 4.0 * TAU; }
-  else { yaw = 0.0; walk = 0.8; phase = float(col - 16) / 4.0 * TAU; }
+  int f = col % 8;
+  phase = float(f) / 8.0 * TAU;
+  walk = 1.0;
+  if (col < 8) { yaw = 0.62; walk = 0.0; breath = sin(phase); phase = 0.0; blink = f == 6 ? 1.0 : 0.0; }
+  else if (col < 16) yaw = 1.08;
+  else if (col < 24) { yaw = 3.14159; walk = 0.8; reach = 0.6; }
+  else { yaw = 0.0; walk = 0.8; reach = 0.6; }
   mat3 turn = mat3(cos(yaw), 0.0, sin(yaw), 0.0, 1.0, 0.0, -sin(yaw), 0.0, cos(yaw));
   vec3 rd = turn * vec3(0.0, -SIN, -COS);
   vec3 ro = turn * vec3(q.x, q.y * COS, -q.y * SIN) - rd * 90.0;
@@ -158,8 +193,10 @@ void main() {
   float s = 1.0, d = 0.8;
   for (int i = 0; i < 18; i++) { float h = scene(p + n * 0.3 + key * d).x; s = min(s, 6.0 * h / d); d += clamp(h, 0.5, 4.0); if (s < 0.02) break; }
   float ao = clamp(0.35 + 0.65 * scene(p + n * 2.5).x / 2.5, 0.0, 1.0);
-  vec3 l = vec3(1.75, 1.42, 1.02) * max(dot(n, key), 0.0) * clamp(s, 0.0, 1.0) + vec3(0.21, 0.26, 0.40) * (0.65 + 0.35 * n.y) * ao;
-  vec3 c = color(p, m) * l + vec3(0.18, 0.34, 0.72) * pow(max(dot(n, back), 0.0), 1.5) * 0.8;
-  if (m == INK) c += vec3(0.10, 0.14, 0.26) * pow(max(dot(n, normalize(key - rd)), 0.0), 10.0);
+  // Luz em degraus, como em desenho à mão: sombra, meio-tom e claro, sem degradê.
+  float lit = max(dot(n, key), 0.0) * clamp(s, 0.0, 1.0);
+  float tone = lit > 0.66 ? 1.0 : lit > 0.24 ? 0.55 : 0.1;
+  vec3 l = vec3(1.62, 1.34, 1.0) * tone + vec3(0.22, 0.28, 0.44) * (ao > 0.6 ? 0.9 : 0.6);
+  vec3 c = color(p, m) * l + vec3(0.13, 0.25, 0.52) * (dot(n, back) > 0.62 ? 0.6 : 0.0);
   outColor = vec4(film(c), 1.0);
 }

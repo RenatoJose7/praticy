@@ -25,7 +25,7 @@ export const PROPS = {
 export type Prop = keyof typeof PROPS;
 
 /** Quadro das pessoas: os pés ficam na linha `foot`. */
-export const PERSON = { w: 48, h: 64, foot: 60, rows: 7, idle: 4, side: 8, back: 4, front: 4 };
+export const PERSON = { w: 64, h: 72, foot: 65, rows: 7, idle: 8, side: 8, back: 8, front: 8 };
 
 export type Point = { x: number; z: number };
 export type Facing = "up" | "down" | "left" | "right";
