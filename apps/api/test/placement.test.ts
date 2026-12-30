@@ -52,7 +52,7 @@ it("sobe para o B1, guarda o resultado e muda a ordem das aulas", async () => {
   expect(events).toMatchObject([{ type: "assessment.completed", targets: [] }]);
 
   const plan = await today(ana);
-  expect(plan.placement).toBe("done");
+  expect(plan).toMatchObject({ placement: "done", start: "B1", wordCount: 0 });
   expect(plan.blocks[0]).toMatchObject({ level: "B1", kind: "lesson" });
   expect(plan.completed).toBe(0);
 });

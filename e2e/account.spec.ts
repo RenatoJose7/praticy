@@ -1,5 +1,12 @@
+import type { Page } from "@playwright/test";
 import { TERMS_VERSION } from "../packages/contracts/src/terms.ts";
 import { enter, expect, expectAccessible, PASSWORD, test } from "./site.ts";
+
+/** Sai da página antes: um pedido em andamento, já sem cookie, levaria de volta para Entrar. */
+async function signOut(page: Page) {
+  await page.goto("about:blank");
+  await page.context().clearCookies();
+}
 
 test("a pessoa cria a conta e usa as duas aplicações sem entrar de novo", async ({
   page,
@@ -94,7 +101,7 @@ test("depois de entrar, volta só para endereços nossos", async ({ page, site }
     ["//evil.test/", "/academy/"],
     ["/stories/", "/stories/"],
   ]) {
-    await page.context().clearCookies();
+    await signOut(page);
     await page.goto(`${site.origin}/academy/entrar?volta=${encodeURIComponent(wanted as string)}`);
     await page.getByLabel("E-mail").fill(email);
     await page.getByLabel("Senha").fill(PASSWORD);
@@ -183,7 +190,7 @@ test("o botão do e-mail ativa a conta, e o código troca a senha", async ({ pag
   await page.getByRole("button", { name: "Ativar e entrar" }).click();
   await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
 
-  await page.context().clearCookies();
+  await signOut(page);
   await page.goto(`${site.origin}/academy/recuperar`);
   await page.getByLabel("E-mail").fill(email);
   await page.clock.install();

@@ -4,10 +4,12 @@ import type { ReactNode } from "react";
 type AppName = "academy" | "stories" | "admin";
 const NAMES: Record<AppName, string> = { academy: "Academy", stories: "Stories", admin: "Painel" };
 
-type FrameProps = { app: AppName; me?: Me; children: ReactNode };
+/** `wide` é para telas em colunas; as de leitura ficam estreitas. */
+type FrameProps = { app: AppName; me?: Me; wide?: boolean; children: ReactNode };
 
 /** Sem `me`, a conta ainda está carregando: o menu aparece e o Painel espera. */
-export function AppFrame({ app, me, children }: FrameProps) {
+export function AppFrame({ app, me, wide = false, children }: FrameProps) {
+  const width = wide ? "max-w-7xl" : "max-w-4xl";
   const apps: AppName[] = (me ? me.roles.includes("admin") : app === "admin")
     ? ["academy", "stories", "admin"]
     : ["academy", "stories"];
@@ -20,7 +22,7 @@ export function AppFrame({ app, me, children }: FrameProps) {
         Ir para o conteúdo
       </a>
       <header className="border-b-2 border-line bg-surface">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-2 px-4 py-2">
+        <div className={`mx-auto flex flex-wrap items-center gap-x-2 px-4 py-2 ${width}`}>
           <nav aria-label="Aplicações" className="flex gap-1">
             {apps.map((name) => (
               <a
@@ -41,7 +43,7 @@ export function AppFrame({ app, me, children }: FrameProps) {
           </a>
         </div>
       </header>
-      <main id="conteudo" className="mx-auto max-w-4xl overflow-x-clip px-4 py-10">
+      <main id="conteudo" className={`mx-auto overflow-x-clip px-4 py-10 ${width}`}>
         {children}
       </main>
       {location.pathname !== REPORT_PAGE && (

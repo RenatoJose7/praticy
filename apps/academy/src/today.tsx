@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Link } from "wouter";
 import panorama from "./art/panorama.webp";
 import { isCourseLevel } from "./course.ts";
+import { NEWS } from "./news.ts";
 import { PlacementInvite } from "./placement.tsx";
-import { TodaySkeleton } from "./skeletons.tsx";
+import { COLUMNS, TodaySkeleton } from "./skeletons.tsx";
 import { Trail } from "./trail.tsx";
 
 const KIND: Record<StudyBlock["kind"], string> = {
@@ -37,11 +38,11 @@ function Week({ recent }: { recent: string[] }) {
   const count = days.filter((d) => d.done).length;
   return (
     <div>
-      <ul aria-hidden="true" className="flex gap-1.5">
+      <ul aria-hidden="true" className="grid max-w-72 grid-cols-7 gap-1.5 lg:gap-1">
         {days.map((day) => (
           <li
             key={day.name}
-            className={`grid size-9 place-items-center rounded-full border-2 text-sm font-extrabold ${
+            className={`grid aspect-square place-items-center rounded-full border-2 text-sm font-extrabold ${
               day.done
                 ? "border-primary bg-primary text-on-primary"
                 : day.today
@@ -66,17 +67,17 @@ function Next({ block, completed }: { block: StudyBlock | undefined; completed: 
   return (
     <section
       aria-label="Próximo passo"
-      className="relative isolate grid items-end gap-x-4 overflow-hidden rounded-panel p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-6"
+      className="relative isolate overflow-hidden rounded-panel p-4 pb-14 sm:p-6 sm:pb-20"
     >
       <div
         aria-hidden="true"
         style={{ backgroundImage: `url(${panorama})`, filter: "var(--art)" }}
         className="absolute inset-0 -z-10 bg-cover bg-bottom"
       />
-      <div className="grid gap-3 rounded-panel bg-surface p-5 sm:max-w-lg sm:p-7">
+      <div className="grid gap-3 rounded-panel bg-surface p-5 sm:p-7">
         {block ? (
           <>
-            <h2 lang="en" className="text-4xl sm:text-5xl">
+            <h2 lang="en" className="text-4xl">
               {block.title}
             </h2>
             <p className="text-lg">{block.goalPt}</p>
@@ -110,10 +111,6 @@ function Next({ block, completed }: { block: StudyBlock | undefined; completed: 
           </>
         )}
       </div>
-      <Character
-        pose="teacher"
-        className="-mt-2 -mb-3 w-32 justify-self-end sm:mt-0 sm:w-52 lg:w-60"
-      />
     </section>
   );
 }
@@ -221,22 +218,74 @@ function Story() {
   );
 }
 
+/** Quem estuda: o mascote com a roupa escolhida, o ponto de partida, a semana e as palavras. */
+function Profile({ me, plan }: { me: Me; plan: StudyPlan }) {
+  const { start, placement, wordCount } = plan;
+  return (
+    <section aria-label="Seu perfil" className="grid min-w-0 grid-cols-1 content-start gap-5">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 lg:grid-cols-1 lg:gap-2">
+        <Character pose="teacher" className="w-24 sm:w-32 lg:w-full lg:max-w-52" />
+        <div>
+          <h2 className="text-2xl wrap-anywhere">{me.displayName}</h2>
+          <p className="text-secondary">
+            {start ? `Aulas a partir do ${start}` : "Nível: ainda não sabemos"}
+          </p>
+          {/* Com o convite na tela, o link seria repetido. */}
+          {(start || placement === "skipped") && (
+            <Link href="/nivel" className="inline-flex min-h-11 items-center">
+              {start ? "Ver meu nível" : "Descobrir meu nível"}
+            </Link>
+          )}
+        </div>
+      </div>
+      <Week recent={plan.recent} />
+      {wordCount > 0 && (
+        <p>
+          <strong className="text-2xl font-extrabold">{wordCount}</strong>{" "}
+          {wordCount === 1 ? "palavra consultada" : "palavras consultadas"} nas histórias
+        </p>
+      )}
+    </section>
+  );
+}
+
+function News({ placement }: { placement: StudyPlan["placement"] }) {
+  const shown = NEWS.filter(
+    (n) => !n.needsPlacement || placement === "skipped" || placement === "done",
+  ).slice(0, 3);
+  return (
+    <section aria-labelledby="novidades" className="grid gap-3">
+      <h2 id="novidades" className="text-2xl">
+        Novidades
+      </h2>
+      <ul className="grid gap-4">
+        {shown.map(({ title, text, href, link }) => (
+          <li key={title}>
+            <h3 className="font-extrabold">{title}</h3>
+            <p className="text-secondary">{text}</p>
+            <Link href={href} className="inline-flex min-h-11 items-center">
+              {link}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Today({ me }: { me: Me }) {
   const { data, error, reload } = useResource<StudyPlan>("/study/today");
   if (!data && !error) return <TodaySkeleton />;
   const [first, ...others] = data?.blocks ?? [];
-  const level = first?.level ?? data?.lessons.at(-1)?.unit.slice(0, 2);
+  const level = first?.level ?? data?.start ?? data?.lessons.at(-1)?.unit.slice(0, 2);
   return (
-    <div className="grid gap-8 sm:gap-10">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <div>
-          <h1 className="text-4xl">Hoje</h1>
-          <p className="text-secondary">
-            Seu tempo diário é de {me.preferences.dailyMinutes} minutos.{" "}
-            <Link href="/conta">Mudar</Link>
-          </p>
-        </div>
-        {data && <Week recent={data.recent} />}
+    <div className="grid gap-8">
+      <div>
+        <h1 className="text-4xl">Hoje</h1>
+        <p className="text-secondary">
+          Seu tempo diário é de {me.preferences.dailyMinutes} minutos.{" "}
+          <Link href="/conta">Mudar</Link>
+        </p>
       </div>
       {error && (
         <div className="grid justify-items-start gap-4">
@@ -245,18 +294,20 @@ export function Today({ me }: { me: Me }) {
         </div>
       )}
       {data && (
-        <>
-          {data.placement === "pending" && <PlacementInvite onSkip={reload} />}
-          <Next block={first} completed={data.completed} />
-          <Others blocks={others} />
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className={COLUMNS}>
+          <Profile me={me} plan={data} />
+          <div className="grid min-w-0 content-start gap-8">
+            {data.placement === "pending" && <PlacementInvite onSkip={reload} />}
+            <Next block={first} completed={data.completed} />
+            <Others blocks={others} />
             <Trail level={isCourseLevel(level) ? level : "A1"} lessons={data.lessons} />
-            <div className="grid content-start gap-10">
-              <Words words={data.words} />
-              <Story />
-            </div>
           </div>
-        </>
+          <div className="grid min-w-0 content-start gap-10">
+            <Story />
+            <Words words={data.words} />
+            <News placement={data.placement} />
+          </div>
+        </div>
       )}
     </div>
   );
