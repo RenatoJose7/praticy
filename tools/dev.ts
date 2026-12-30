@@ -3,6 +3,7 @@ import { createServer } from "vite";
 import { startLocalServer, startSupabaseServer } from "../apps/api/src/local.ts";
 import { createResendMailer } from "../apps/api/src/mail.ts";
 import { createOpenAiProvider } from "../packages/ai-gateway/src/index.ts";
+import { readEnv } from "./lib/env.ts";
 import { readSupabaseConfig } from "./lib/supabase.ts";
 
 const PORT = Number(process.env.PORT ?? 4200);
@@ -11,22 +12,20 @@ const repo = new URL("..", import.meta.url).pathname;
 const origin = `http://localhost:${PORT}`;
 
 const useSupabase = process.argv.includes("--supabase");
-const aiKey = process.env.OPENAI_API_KEY?.trim();
-const mailKey = useSupabase ? process.env.RESEND_API_KEY?.trim() : undefined;
+const aiKey = readEnv("OPENAI_API_KEY");
+const mailKey = useSupabase ? readEnv("RESEND_API_KEY") : undefined;
 /** Sem domínio próprio, o Resend só entrega ao e-mail do dono da conta. */
 const send = mailKey
   ? createResendMailer({
       apiKey: mailKey,
-      from: process.env.MAIL_FROM?.trim() || "Praticy <onboarding@resend.dev>",
+      from: readEnv("MAIL_FROM") || "Praticy <onboarding@resend.dev>",
     })
   : null;
 const cover = readFileSync(`${repo}apps/academy/public/email.jpg`).toString("base64");
 const options: Parameters<typeof startLocalServer>[0] = {
   port: API_PORT,
   origin,
-  ...(aiKey
-    ? { ai: createOpenAiProvider({ apiKey: aiKey, model: process.env.OPENAI_MODEL?.trim() }) }
-    : {}),
+  ...(aiKey ? { ai: createOpenAiProvider({ apiKey: aiKey, model: readEnv("OPENAI_MODEL") }) } : {}),
   onMail: async (mail, link) => {
     const what = mail.kind === "signup" ? "ativação" : "nova senha";
     try {

@@ -1,9 +1,10 @@
 import type { SupabaseConfig } from "../../packages/database/src/index.ts";
+import { readEnv } from "./env.ts";
 
 /** Lê o `.env` sem nunca mostrar os valores. */
 export function readSupabaseConfig(): SupabaseConfig {
   const read = (name: string) => {
-    const value = process.env[name]?.trim();
+    const value = readEnv(name);
     if (!value) throw new Error(`Falta ${name} no arquivo .env.`);
     return value;
   };
