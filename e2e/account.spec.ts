@@ -1,5 +1,5 @@
 import { TERMS_VERSION } from "../packages/contracts/src/terms.ts";
-import { expect, expectAccessible, PASSWORD, test } from "./site.ts";
+import { enter, expect, expectAccessible, PASSWORD, test } from "./site.ts";
 
 test("a pessoa cria a conta e usa as duas aplicações sem entrar de novo", async ({
   page,
@@ -102,6 +102,19 @@ test("depois de entrar, volta só para endereços nossos", async ({ page, site }
     await expect(page.getByRole("navigation", { name: "Aplicações" })).toBeVisible();
     expect(page.url()).toBe(site.origin + landed);
   }
+});
+
+test("a roupa escolhida na Conta veste o mascote nas outras telas", async ({
+  page,
+  site,
+}, info) => {
+  await enter(page, site, `roupa-${info.project.name}@example.test`);
+  await page.goto(`${site.origin}/academy/conta`);
+  await page.getByText("Pirata", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Pirata" })).toBeChecked();
+  await expectAccessible(page);
+  await page.goto(`${site.origin}/academy/`);
+  await expect(page.locator('.rig img[src*="pirate-hat"]').first()).toBeVisible();
 });
 
 test("o servidor só entrega arquivos das aplicações", async ({ request, site }) => {

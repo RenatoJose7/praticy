@@ -126,6 +126,7 @@ Só mudam com sua aprovação.
 | T-70 | No servidor Node com Supabase, restringir a IPv4 a resolução automática do host configurado. Restaurar o lookup ao encerrar | Em 29/12/2026, quatro GET de saúde com pausas de 6 s passaram de 3.089 para 751 ms em média | DNS local corrigido ou host sem IPv4 |
 | T-71 | Consultar Auth e perfil com RLS em paralelo no PostgREST. Exigir IDs iguais e conta ativa. Ao renovar, reler o perfil. Manter o banco local sequencial | Elimina uma espera em série sem guardar sessão, perfil ou flags. A leitura e a gravação da partida continuam separadas | Mudança na identidade usada pela RLS |
 | T-72 | Preparar módulo e imagens do mapa ao carregar um catálogo com histórias. Manter o botão escolhido pressionado durante o envio, aguardando o servidor | Em 29/12/2026, mediana de três aberturas isoladas no Chromium passou de 822 para 60 ms com preparo concluído | Custo de transferência ou lentidão no catálogo |
+| T-73 | Roupas do mascote em peças separadas (`tools/art/character.glsl`), vestidas por cima de qualquer pose: obra, chef, detetive, astronauta, pijama, pirata, mago, rei e caipira. A pessoa escolhe na Conta; a escolha fica só no aparelho, como a aparência | Pedido em 30/12/2026; roupa nova não exige redesenhar o mascote, e guardar no aparelho dispensa mudar o banco | Pedido para a roupa acompanhar a conta em outros aparelhos |
 
 ## 3. HIPÓTESE A VALIDAR
 

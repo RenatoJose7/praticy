@@ -1,10 +1,18 @@
 export { AiReview } from "./ai-review.tsx";
 export { ApiFailure, api } from "./api.ts";
-export { Bubble, Character, CharacterSays, type Mood, type Pose } from "./character.tsx";
+export {
+  Bubble,
+  type Builder,
+  Character,
+  CharacterSays,
+  type Mood,
+  type Pose,
+} from "./character.tsx";
 export { Button, Card, Choice, Notice, SelectField, TextField } from "./controls.tsx";
 export { AppFrame } from "./frame.tsx";
 export { GlossedSentence } from "./glossed-sentence.tsx";
 export { mountApp } from "./mount.tsx";
+export { OUTFITS, type Outfit, readOutfit, writeOutfit } from "./outfits.ts";
 export { SessionGate, useSession } from "./session.tsx";
 export { Loading, Skeleton } from "./skeleton.tsx";
 export { audio, drawSound, noise, playSound, SOUNDS, type Sound, setSound } from "./sound.ts";

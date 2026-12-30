@@ -136,7 +136,22 @@
     transform-origin: 83% 54%;
     animation: rig-swing 1.9s ease-in-out infinite alternate;
   }
-  .rig[data-pose="lantern"]:not([data-awake]) .rig-prop {
+  /* Ferramentas giram em torno da mão que as segura. */
+  .rig:is([data-pose="wrench"], [data-pose="hammer"]) {
+    --tilt: 3deg;
+  }
+  :is([data-pose="wrench"], [data-pose="hammer"]) .rig-prop {
+    transform-origin: 80.2% 59.5%;
+    animation: rig-wrench 1.1s ease-in-out infinite alternate;
+  }
+  [data-pose="hammer"] .rig-prop {
+    animation: rig-hammer 0.8s cubic-bezier(0.6, 0, 0.9, 0.4) infinite alternate;
+  }
+  .rig[data-pose="mug"] {
+    --tilt: -3deg;
+  }
+  .rig:is([data-pose="lantern"], [data-pose="wrench"], [data-pose="hammer"]):not([data-awake])
+    .rig-prop {
     animation-play-state: paused;
   }
   [data-pose="pencil"] .rig-right img {
@@ -229,6 +244,22 @@
   @keyframes rig-point {
     to {
       transform: rotate(-16deg);
+    }
+  }
+  @keyframes rig-wrench {
+    from {
+      transform: rotate(-12deg);
+    }
+    to {
+      transform: rotate(16deg);
+    }
+  }
+  @keyframes rig-hammer {
+    from {
+      transform: rotate(-18deg);
+    }
+    to {
+      transform: rotate(34deg);
     }
   }
   @keyframes rig-swing {

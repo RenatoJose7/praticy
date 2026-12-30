@@ -73,6 +73,10 @@ export function AccountSkeleton() {
       <Loading label="Carregando sua conta" className="grid gap-6">
         <div className={`grid gap-4 ${CARD}`}>
           <Skeleton className="h-7 w-2/5" />
+          <Skeleton className="h-96" />
+        </div>
+        <div className={`grid gap-4 ${CARD}`}>
+          <Skeleton className="h-7 w-2/5" />
           <Skeleton className="h-12" />
           <Skeleton className="h-12" />
           <Skeleton className="h-12" />
