@@ -90,17 +90,83 @@ function AuthLayout({
   );
 }
 
-function MailSent({ children }: { children: ReactNode }) {
+type Field = { value: string; onChange: (value: string) => void };
+
+/** Código do e-mail. O tamanho é configurado no Supabase, de 6 a 10 números. */
+function CodeField({ value, onChange }: Field) {
   return (
-    <>
-      <Notice>{children}</Notice>
+    <TextField
+      label="Código do e-mail"
+      inputMode="numeric"
+      autoComplete="one-time-code"
+      pattern="[0-9]{6,10}"
+      title="Só os números do código"
+      required
+      autoFocus
+      style={{ fontSize: "1.5rem", fontWeight: 800, letterSpacing: "0.3em" }}
+      value={value}
+      // Colar "123 456" também funciona.
+      onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 10))}
+    />
+  );
+}
+
+function NewPasswordField({ value, onChange }: Field) {
+  return (
+    <TextField
+      label="Nova senha"
+      type="password"
+      autoComplete="new-password"
+      required
+      minLength={10}
+      hint="No mínimo 10 caracteres. Os outros aparelhos serão desconectados."
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  );
+}
+
+const RESEND_MS = 30_000;
+
+/** Quem não recebeu pede outro código ou volta para corrigir o endereço. */
+function NoCode({ resend, back }: { resend: () => Promise<void>; back: () => void }) {
+  const [sentAt, setSentAt] = useState(Date.now);
+  const [now, setNow] = useState(sentAt);
+  const wait = Math.max(0, Math.ceil((sentAt + RESEND_MS - now) / 1000));
+  const [again, setAgain] = useState(false);
+  const { busy, error, submit } = useSubmit(async () => {
+    setAgain(false);
+    await resend();
+    setAgain(true);
+    setSentAt(Date.now());
+    setNow(Date.now());
+  });
+  // Conta pelo relógio: a página fica parada enquanto a pessoa abre o e-mail.
+  const waiting = wait > 0;
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [waiting]);
+  return (
+    <div className="grid gap-3">
+      <p className="text-secondary">Não chegou? Veja também a caixa de spam.</p>
+      <div className="flex flex-wrap gap-3">
+        <Button tone="plain" busy={busy} disabled={waiting} onClick={submit}>
+          {waiting ? `Reenviar em ${wait} s` : "Reenviar código"}
+        </Button>
+        <Button tone="plain" onClick={back}>
+          Trocar o e-mail
+        </Button>
+      </div>
+      {again && <Notice>Enviamos outro código. O anterior não vale mais.</Notice>}
+      {error && <Notice tone="error">{error}</Notice>}
       {import.meta.env.DEV && (
         <p className="text-secondary">
-          Ambiente local: nenhum e-mail é enviado. O link aparece no terminal onde você rodou{" "}
-          <code>pnpm dev</code>.
+          Ambiente local: se o e-mail não sair, o código aparece no terminal do projeto.
         </p>
       )}
-    </>
+    </div>
   );
 }
 
@@ -155,12 +221,14 @@ export function Signup() {
       () => {},
     );
   }, []);
-  const { busy, error, submit } = useSubmit(async () => {
-    await api("POST", "/auth/signup", {
+  const send = () =>
+    api<void>("POST", "/auth/signup", {
       ...form,
       adultDeclared: adult,
       termsVersion: TERMS_VERSION,
     });
+  const { busy, error, submit } = useSubmit(async () => {
+    await send();
     setSent(true);
   });
   const field = (name: keyof typeof form) => ({
@@ -170,12 +238,12 @@ export function Signup() {
 
   if (sent) {
     return (
-      <AuthLayout title="Confirme seu e-mail" mood="happy" pose="pencil">
-        <MailSent>
-          Enviamos um link para {form.email}. Abra-o para ativar a conta. Se você já tinha uma,{" "}
-          <Link href="/entrar">entre</Link> ou <Link href="/recuperar">recupere a senha</Link>.
-        </MailSent>
-      </AuthLayout>
+      <ActivateByCode
+        name={form.displayName}
+        email={form.email}
+        resend={send}
+        back={() => setSent(false)}
+      />
     );
   }
   return (
@@ -231,6 +299,47 @@ export function Signup() {
   );
 }
 
+const WELCOME = "Falta pouco para começar a estudar.";
+
+function ActivateByCode({
+  name,
+  email,
+  resend,
+  back,
+}: {
+  name: string;
+  email: string;
+  resend: () => Promise<void>;
+  back: () => void;
+}) {
+  const [code, setCode] = useState("");
+  const { busy, error, submit } = useSubmit(async () => {
+    await api("POST", "/auth/confirm", { email, code });
+    location.replace(HOME);
+  });
+  return (
+    <AuthLayout
+      title={`Boas-vindas, ${name.trim()}!`}
+      lead={`${WELCOME} Enviamos um código para ${email}.`}
+      mood={moodOf(busy, error)}
+      pose="pencil"
+    >
+      <form onSubmit={submit} className="grid gap-4">
+        <CodeField value={code} onChange={setCode} />
+        {error && <Notice tone="error">{error}</Notice>}
+        <Button type="submit" busy={busy}>
+          Ativar e entrar
+        </Button>
+      </form>
+      <NoCode resend={resend} back={back} />
+      <p>
+        Já tinha uma conta? <Link href="/entrar">Entre</Link> ou{" "}
+        <Link href="/recuperar">recupere a senha</Link>.
+      </p>
+    </AuthLayout>
+  );
+}
+
 /** Pede um clique: leitores de e-mail abrem links sozinhos e gastariam o token. */
 export function ConfirmEmail() {
   const [token] = useState(linkToken);
@@ -242,7 +351,7 @@ export function ConfirmEmail() {
   const failed = Boolean(error) || !token;
   const welcome = {
     title: name ? `Boas-vindas, ${name}!` : "Boas-vindas!",
-    lead: "Falta pouco para começar a estudar. É só ativar sua conta.",
+    lead: `${WELCOME} É só ativar sua conta.`,
   };
   return (
     <AuthLayout
@@ -271,32 +380,32 @@ export function ConfirmEmail() {
 export function Recover() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const send = () => api<void>("POST", "/auth/recover", { email });
   const { busy, error, submit } = useSubmit(async () => {
-    await api("POST", "/auth/recover", { email });
+    await send();
     setSent(true);
   });
+  if (sent) return <ResetByCode email={email} resend={send} back={() => setSent(false)} />;
   return (
-    <AuthLayout title="Recuperar a senha" mood={moodOf(busy, error)}>
-      {sent ? (
-        <MailSent>
-          Se houver uma conta com {email}, o link para trocar a senha chega em instantes.
-        </MailSent>
-      ) : (
-        <form onSubmit={submit} className="grid gap-4">
-          <TextField
-            label="E-mail"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          {error && <Notice tone="error">{error}</Notice>}
-          <Button type="submit" busy={busy}>
-            Enviar link
-          </Button>
-        </form>
-      )}
+    <AuthLayout
+      title="Recuperar a senha"
+      lead="Enviamos um código para você criar outra."
+      mood={moodOf(busy, error)}
+    >
+      <form onSubmit={submit} className="grid gap-4">
+        <TextField
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        {error && <Notice tone="error">{error}</Notice>}
+        <Button type="submit" busy={busy}>
+          Enviar código
+        </Button>
+      </form>
       <p>
         <Link href="/entrar">Voltar para a entrada</Link>
       </p>
@@ -304,6 +413,41 @@ export function Recover() {
   );
 }
 
+function ResetByCode({
+  email,
+  resend,
+  back,
+}: {
+  email: string;
+  resend: () => Promise<void>;
+  back: () => void;
+}) {
+  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
+  const { busy, error, submit } = useSubmit(async () => {
+    await api("POST", "/auth/reset", { email, code, password });
+    location.replace(HOME);
+  });
+  return (
+    <AuthLayout
+      title="Criar nova senha"
+      lead={`Se houver uma conta com ${email}, o código chega em instantes.`}
+      mood={moodOf(busy, error)}
+    >
+      <form onSubmit={submit} className="grid gap-4">
+        <CodeField value={code} onChange={setCode} />
+        <NewPasswordField value={password} onChange={setPassword} />
+        {error && <Notice tone="error">{error}</Notice>}
+        <Button type="submit" busy={busy}>
+          Salvar e entrar
+        </Button>
+      </form>
+      <NoCode resend={resend} back={back} />
+    </AuthLayout>
+  );
+}
+
+/** Chegada pelo botão do e-mail: o token já vem no endereço. */
 export function NewPassword() {
   const [token] = useState(linkToken);
   const [password, setPassword] = useState("");
@@ -314,16 +458,7 @@ export function NewPassword() {
   return (
     <AuthLayout title="Criar nova senha" mood={moodOf(busy, error)}>
       <form onSubmit={submit} className="grid gap-4">
-        <TextField
-          label="Nova senha"
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={10}
-          hint="No mínimo 10 caracteres. Os outros aparelhos serão desconectados."
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <NewPasswordField value={password} onChange={setPassword} />
         {error && <Notice tone="error">{error}</Notice>}
         <Button type="submit" busy={busy}>
           Salvar e entrar
@@ -331,7 +466,7 @@ export function NewPassword() {
       </form>
       {error && (
         <p>
-          <Link href="/recuperar">Pedir outro link</Link>
+          <Link href="/recuperar">Pedir outro código</Link>
         </p>
       )}
     </AuthLayout>

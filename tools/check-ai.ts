@@ -1,17 +1,19 @@
 // Pede uma correção de verdade à OpenAI, com frases inventadas. Custa menos de um centavo de dólar.
+
 import {
   createGateway,
   createOpenAiProvider,
   writingReview,
 } from "../packages/ai-gateway/src/index.ts";
+import { readEnv } from "./lib/env.ts";
 
-const apiKey = process.env.OPENAI_API_KEY?.trim();
+const apiKey = readEnv("OPENAI_API_KEY");
 if (!apiKey) {
   console.log("Falta OPENAI_API_KEY no arquivo .env.");
   process.exit(2);
 }
 let spent = { inputTokens: 0, outputTokens: 0 };
-const provider = createOpenAiProvider({ apiKey, model: process.env.OPENAI_MODEL?.trim() });
+const provider = createOpenAiProvider({ apiKey, model: readEnv("OPENAI_MODEL") });
 const gateway = createGateway({
   // O código do erro (401, 429) ajuda a achar a causa; o texto dele não aparece.
   provider: {

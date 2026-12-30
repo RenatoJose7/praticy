@@ -51,6 +51,46 @@ describe("cadastro e entrada", () => {
     expect((await login(PASSWORD)).status).toBe(204);
   });
 
+  it("ativa pelo código, que só vale com o e-mail certo e uma vez, e gasta o link", async () => {
+    const email = "codigo@example.test";
+    await t.browser().send("POST", "/auth/signup", t.signupBody(email));
+    const { code = "", token = "" } = t.inbox.at(-1) ?? {};
+    expect(code).toMatch(/^\d{6}$/);
+    const confirm = (body: object) => t.browser().send("POST", "/auth/confirm", body);
+    expect((await confirm({ code })).status).toBe(400);
+    expect((await confirm({ email: "outra@example.test", code })).status).toBe(401);
+    expect((await confirm({ email, code })).status).toBe(204);
+    expect((await confirm({ email, code })).status).toBe(401);
+    expect((await confirm({ token })).status).toBe(401);
+  });
+
+  it("pedir outro código invalida o anterior, e o link do e-mail novo gasta o código", async () => {
+    const { email } = await t.newAccount("dois-codigos@example.test");
+    const ask = async () => {
+      await t.browser().send("POST", "/auth/recover", { email });
+      return t.inbox.at(-1);
+    };
+    const [first, second] = [await ask(), await ask()];
+    const reset = (proof: object) =>
+      t.browser().send("POST", "/auth/reset", { ...proof, password: "outra senha longa" });
+    expect((await reset({ token: first?.token })).status).toBe(401);
+    expect((await reset({ email, code: second?.code })).status).toBe(204);
+    expect((await reset({ token: second?.token })).status).toBe(401);
+  });
+
+  it("quem tenta adivinhar o código é barrado, mesmo trocando de endereço", async () => {
+    const email = "adivinha@example.test";
+    await t.browser().send("POST", "/auth/signup", t.signupBody(email));
+    const { code, token } = t.inbox.at(-1) ?? {};
+    const wrong = code === "000000" ? "000001" : "000000";
+    const guess = async (value?: string) =>
+      (await t.browser().send("POST", "/auth/confirm", { email, code: value })).status;
+    for (let i = 0; i < 6; i++) expect(await guess(wrong)).toBe(401);
+    expect(await guess(code)).toBe(429);
+    // A pessoa certa ainda entra pelo botão do e-mail.
+    expect((await t.browser().send("POST", "/auth/confirm", { token })).status).toBe(204);
+  });
+
   it("não revela se o e-mail existe", async () => {
     await t.newAccount("existe@example.test");
     const mails = t.inbox.length;

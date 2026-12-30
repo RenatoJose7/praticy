@@ -114,7 +114,7 @@ A conversa semanal com uma pessoa (C-28) não depende de código e pode começar
 | AI Gateway simulado | Pronto e testado; nenhuma tela o usa. A divisão de cotas é da Fase 2 |
 | Validador mínimo | Currículo. O de campanhas vem com o motor narrativo |
 | Tokens visuais | Tema claro e escuro, controles básicos |
-| Publicação de teste | **Não feita**: falta conta na Cloudflare e serviço de e-mail. Supabase de teste criado e conferido em 29/12/2026 |
+| Publicação de teste | **Não feita**: falta conta na Cloudflare e verificar o subdomínio no Resend. Supabase de teste criado e conferido em 29/12/2026 |
 
 | Critério de saída | Situação |
 |---|---|

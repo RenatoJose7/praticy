@@ -1,9 +1,12 @@
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
 import type { PGlite } from "@praticy/database/local";
-import type { AuthProvider, AuthSession, AuthUser, Mail } from "./provider.ts";
+import type { AuthProvider, AuthSession, AuthUser, Mail, Proof, SendMail } from "./provider.ts";
 
 const ACCESS_MINUTES = 60;
 const sha = (value: string) => createHash("sha256").update(value).digest("hex");
+type NewMail = Omit<Mail, "token" | "code">;
+const proofHash = (proof: Proof) =>
+  sha("token" in proof ? proof.token : `${proof.email}:${proof.code}`);
 const secret = () => randomBytes(32).toString("base64url");
 
 function hashPassword(password: string, salt = randomBytes(16).toString("hex")): string {
@@ -15,7 +18,7 @@ function passwordMatches(password: string, stored: string): boolean {
 }
 
 /** Login só para desenvolvimento e testes. Em vez de e-mail, chama `sendMail`. */
-export function createLocalAuth(db: PGlite, sendMail: (mail: Mail) => void): AuthProvider {
+export function createLocalAuth(db: PGlite, sendMail: SendMail): AuthProvider {
   async function openSession(user: AuthUser): Promise<AuthSession> {
     const tokens = { accessToken: secret(), refreshToken: secret() };
     await db.query(
@@ -25,22 +28,32 @@ export function createLocalAuth(db: PGlite, sendMail: (mail: Mail) => void): Aut
     );
     return { user, tokens };
   }
-  async function sendToken(userId: string, { to, kind, name }: Omit<Mail, "token">): Promise<void> {
+  async function sendToken(userId: string, { to, kind, name }: NewMail): Promise<void> {
     const token = secret();
+    const code = String(randomInt(1_000_000)).padStart(6, "0");
+    // Um pedido novo invalida o anterior, como no Supabase.
+    await db.query("delete from auth.local_token where user_id = $1 and kind = $2", [userId, kind]);
     await db.query(
-      "insert into auth.local_token values ($1, $2, $3, now() + make_interval(hours => $4))",
-      [sha(token), userId, kind, kind === "signup" ? 24 : 1],
+      `insert into auth.local_token
+       select hash, $2, $3, now() + interval '1 hour' from unnest($1::text[]) as hash`,
+      [[proofHash({ token }), proofHash({ email: to, code })], userId, kind],
     );
-    sendMail({ to, kind, token, ...(name ? { name } : {}) });
+    await sendMail({ to, kind, token, code, ...(name ? { name } : {}) });
   }
-  async function spendToken(token: string, kind: Mail["kind"]): Promise<AuthUser | null> {
+  async function spendProof(proof: Proof, kind: Mail["kind"]): Promise<AuthUser | null> {
     const { rows } = await db.query<AuthUser>(
       `delete from auth.local_token t using auth.users u
        where t.token_hash = $1 and t.kind = $2 and t.expires_at > now() and u.id = t.user_id
        returning u.id, u.email`,
-      [sha(token), kind],
+      [proofHash(proof), kind],
     );
-    return rows[0] ?? null;
+    const user = rows[0];
+    if (!user) return null;
+    await db.query("delete from auth.local_token where user_id = $1 and kind = $2", [
+      user.id,
+      kind,
+    ]);
+    return user;
   }
 
   return {
@@ -68,8 +81,8 @@ export function createLocalAuth(db: PGlite, sendMail: (mail: Mail) => void): Aut
       if (!user || !passwordMatches(password, user.encrypted_password)) return null;
       return openSession({ id: user.id, email: user.email });
     },
-    async confirmEmail(token) {
-      const user = await spendToken(token, "signup");
+    async confirmEmail(proof) {
+      const user = await spendProof(proof, "signup");
       if (!user) return null;
       await db.query("update auth.users set email_confirmed_at = now() where id = $1", [user.id]);
       return openSession(user);
@@ -81,8 +94,8 @@ export function createLocalAuth(db: PGlite, sendMail: (mail: Mail) => void): Aut
       );
       if (rows[0]) await sendToken(rows[0].id, { to: email, kind: "recovery" });
     },
-    async resetPassword(token, password) {
-      const user = await spendToken(token, "recovery");
+    async resetPassword(proof, password) {
+      const user = await spendProof(proof, "recovery");
       if (!user) return null;
       await db.query("update auth.users set encrypted_password = $2 where id = $1", [
         user.id,

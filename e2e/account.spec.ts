@@ -28,11 +28,17 @@ test("a pessoa cria a conta e usa as duas aplicações sem entrar de novo", asyn
   await expect(page.locator(".rig")).toHaveAttribute("data-mood", "peek");
   await page.getByLabel("Tenho 18 anos ou mais.").check();
   await page.getByRole("button", { name: "Criar conta" }).click();
-  await expect(page.getByRole("heading", { name: "Confirme seu e-mail" })).toBeVisible();
-
-  await page.goto(site.links.at(-1) as string);
   await expect(page.getByRole("heading", { name: "Boas-vindas, Ana!" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reenviar em" })).toBeDisabled();
   await expectAccessible(page);
+
+  const code = site.codes.at(-1) as string;
+  const codeField = page.getByLabel("Código do e-mail");
+  await codeField.fill(code === "000000" ? "000001" : "000000");
+  await page.getByRole("button", { name: "Ativar e entrar" }).click();
+  await expect(page.getByRole("alert")).toContainText("Código incorreto ou vencido");
+  // Colado com espaço, como alguns leitores de e-mail copiam.
+  await codeField.fill(`${code.slice(0, 3)} ${code.slice(3)}`);
   await page.getByRole("button", { name: "Ativar e entrar" }).click();
   await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
   await expectAccessible(page);
@@ -106,4 +112,41 @@ test("o servidor só entrega arquivos das aplicações", async ({ request, site 
     const res = await request.get(site.origin + path);
     expect(await res.text(), path).not.toContain("packageManager");
   }
+});
+
+test("o botão do e-mail ativa a conta, e o código troca a senha", async ({ page, site }, info) => {
+  const email = `link-${info.project.name}@example.test`;
+  const post = (path: string, data: object) =>
+    page.request.post(`${site.origin}/api/v1${path}`, { data, headers: { origin: site.origin } });
+  await post("/auth/signup", {
+    email,
+    password: PASSWORD,
+    displayName: "Ana",
+    adultDeclared: true,
+    termsVersion: TERMS_VERSION,
+  });
+  await page.goto(site.links.at(-1) as string);
+  await expect(page.getByRole("heading", { name: "Boas-vindas, Ana!" })).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Ativar e entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
+
+  await page.context().clearCookies();
+  await page.goto(`${site.origin}/academy/recuperar`);
+  await page.getByLabel("E-mail").fill(email);
+  await page.clock.install();
+  await page.getByRole("button", { name: "Enviar código" }).click();
+  await expect(page.getByRole("heading", { name: "Criar nova senha" })).toBeVisible();
+  await expectAccessible(page);
+
+  const first = site.codes.length;
+  await page.clock.runFor(31_000);
+  await page.getByRole("button", { name: "Reenviar código" }).click();
+  await expect(page.getByText("Enviamos outro código.")).toBeVisible();
+  expect(site.codes.length).toBe(first + 1);
+
+  await page.getByLabel("Código do e-mail").fill(site.codes.at(-1) as string);
+  await page.getByLabel("Nova senha").fill("outra frase bem longa");
+  await page.getByRole("button", { name: "Salvar e entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
 });

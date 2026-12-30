@@ -37,8 +37,16 @@ export const RecoverRequest = z.strictObject({
 });
 
 const OneTimeToken = z.string().min(20).max(512);
-export const ConfirmRequest = z.strictObject({ token: OneTimeToken });
-export const ResetPasswordRequest = z.strictObject({ token: OneTimeToken, password: Password });
+/** O código sozinho não identifica ninguém: vale só junto do e-mail que o recebeu. */
+const OneTimeCode = z.string().regex(/^\d{6,10}$/);
+export const ConfirmRequest = z.union([
+  z.strictObject({ token: OneTimeToken }),
+  z.strictObject({ email: Email, code: OneTimeCode }),
+]);
+export const ResetPasswordRequest = z.union([
+  z.strictObject({ token: OneTimeToken, password: Password }),
+  z.strictObject({ email: Email, code: OneTimeCode, password: Password }),
+]);
 
 export const PasswordCheck = z.strictObject({ password: z.string().min(1).max(128) });
 

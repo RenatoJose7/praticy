@@ -18,7 +18,7 @@ export function Button({ tone = "primary", busy = false, className = "", ...prop
       type="button"
       {...props}
       aria-disabled={busy || props["aria-disabled"]}
-      className={`mb-1 min-h-12 cursor-pointer rounded-control border-2 px-5 py-2 font-extrabold shadow-[0_4px_0_var(--edge)] active:translate-y-1 active:shadow-none motion-safe:transition motion-safe:duration-100 aria-disabled:cursor-progress aria-disabled:opacity-70 ${TONES[tone]} ${className}`}
+      className={`mb-1 min-h-12 cursor-pointer rounded-control border-2 px-5 py-2 font-extrabold shadow-[0_4px_0_var(--edge)] active:translate-y-1 active:shadow-none motion-safe:transition motion-safe:duration-100 aria-disabled:cursor-progress aria-disabled:opacity-70 disabled:cursor-default disabled:opacity-50 ${TONES[tone]} ${className}`}
     />
   );
 }

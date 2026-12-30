@@ -51,6 +51,8 @@ const LIMITS = {
   signup: { ip: 5, account: 3, window: 60 * MINUTES },
   recover: { ip: 10, account: 3, window: 60 * MINUTES },
   token: { ip: 20, account: 20, window: 15 * MINUTES },
+  // Código curto dá para adivinhar: poucas tentativas por e-mail, venham de onde vierem.
+  code: { ip: 20, account: 6, window: 15 * MINUTES },
 } as const;
 
 export async function limitAttempts(

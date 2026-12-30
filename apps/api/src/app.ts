@@ -16,7 +16,7 @@ import type { OwnAccount } from "@praticy/database";
 import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { secureHeaders } from "hono/secure-headers";
-import { type AuthSession, AuthUnavailable } from "./auth/provider.ts";
+import { type AuthSession, AuthUnavailable, type Proof } from "./auth/provider.ts";
 import type { AppDeps } from "./deps.ts";
 import { ApiError } from "./errors.ts";
 import { limitAttempts, readBody, requireOrigin } from "./http.ts";
@@ -98,6 +98,13 @@ export function createApp(deps: AppDeps) {
     return c.body(null, 204);
   };
 
+  const limitProof = (c: Context, proof: Proof) =>
+    "code" in proof ? limitAttempts(c, deps, "code", proof.email) : limitAttempts(c, deps, "token");
+  const refusal = (proof: Proof) =>
+    "code" in proof
+      ? "Código incorreto ou vencido. Confira os números ou peça outro."
+      : "Este link venceu ou já foi usado.";
+
   api.post("/auth/signup", async (c) => {
     const input = await readBody(c, SignupRequest);
     await limitAttempts(c, deps, "signup", input.email);
@@ -106,9 +113,9 @@ export function createApp(deps: AppDeps) {
     return c.body(null, 202);
   });
   api.post("/auth/confirm", async (c) => {
-    const { token } = await readBody(c, ConfirmRequest);
-    await limitAttempts(c, deps, "token");
-    return signIn(c, await deps.auth.confirmEmail(token), "Este link venceu ou já foi usado.");
+    const proof = await readBody(c, ConfirmRequest);
+    await limitProof(c, proof);
+    return signIn(c, await deps.auth.confirmEmail(proof), refusal(proof));
   });
   api.post("/auth/login", async (c) => {
     const input = await readBody(c, LoginRequest);
@@ -126,13 +133,9 @@ export function createApp(deps: AppDeps) {
     return c.body(null, 202);
   });
   api.post("/auth/reset", async (c) => {
-    const { token, password } = await readBody(c, ResetPasswordRequest);
-    await limitAttempts(c, deps, "token");
-    return signIn(
-      c,
-      await deps.auth.resetPassword(token, password),
-      "Este link venceu ou já foi usado.",
-    );
+    const { password, ...proof } = await readBody(c, ResetPasswordRequest);
+    await limitProof(c, proof);
+    return signIn(c, await deps.auth.resetPassword(proof, password), refusal(proof));
   });
 
   const account = requireAccount(deps);

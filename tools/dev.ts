@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
 import { createServer } from "vite";
 import { startLocalServer, startSupabaseServer } from "../apps/api/src/local.ts";
+import { createResendMailer } from "../apps/api/src/mail.ts";
 import { createOpenAiProvider } from "../packages/ai-gateway/src/index.ts";
+import { readEnv } from "./lib/env.ts";
 import { readSupabaseConfig } from "./lib/supabase.ts";
 
 const PORT = Number(process.env.PORT ?? 4200);
@@ -9,17 +12,30 @@ const repo = new URL("..", import.meta.url).pathname;
 const origin = `http://localhost:${PORT}`;
 
 const useSupabase = process.argv.includes("--supabase");
-const aiKey = process.env.OPENAI_API_KEY?.trim();
+const aiKey = readEnv("OPENAI_API_KEY");
+const mailKey = useSupabase ? readEnv("RESEND_API_KEY") : undefined;
+/** Sem domínio próprio, o Resend só entrega ao e-mail do dono da conta. */
+const send = mailKey
+  ? createResendMailer({
+      apiKey: mailKey,
+      from: readEnv("MAIL_FROM") || "Praticy <onboarding@resend.dev>",
+    })
+  : null;
+const cover = readFileSync(`${repo}apps/academy/public/email.jpg`).toString("base64");
 const options: Parameters<typeof startLocalServer>[0] = {
   port: API_PORT,
   origin,
-  ...(aiKey
-    ? { ai: createOpenAiProvider({ apiKey: aiKey, model: process.env.OPENAI_MODEL?.trim() }) }
-    : {}),
-  onMail: (mail, link) =>
-    console.log(
-      `\n  Link de ${mail.kind === "signup" ? "ativação" : "nova senha"} para ${mail.to}:\n  ${link}\n`,
-    ),
+  ...(aiKey ? { ai: createOpenAiProvider({ apiKey: aiKey, model: readEnv("OPENAI_MODEL") }) } : {}),
+  onMail: async (mail, link) => {
+    const what = mail.kind === "signup" ? "ativação" : "nova senha";
+    try {
+      await send?.(mail, link, { base64: cover });
+      if (send) return console.log(`\n  E-mail de ${what} entregue ao Resend.\n`);
+    } catch (error) {
+      console.log(`\n  O e-mail não saiu (${(error as Error).message}). Use o código daqui:`);
+    }
+    console.log(`\n  Código de ${what} para ${mail.to}: ${mail.code}\n  Ou o link: ${link}\n`);
+  },
 };
 if (useSupabase) await startSupabaseServer({ ...options, supabase: readSupabaseConfig() });
 else await startLocalServer({ ...options, dataDir: `${repo}.data/postgres` });
@@ -45,6 +61,10 @@ for (const [name, port, proxy] of [
 console.log(
   aiKey ? "\n  Correção por IA ligada." : "\n  Sem OPENAI_API_KEY: correção por IA desligada.",
 );
+if (useSupabase)
+  console.log(
+    send ? "  E-mails pelo Resend." : "  Sem RESEND_API_KEY: o código aparece aqui no terminal.",
+  );
 console.log(
   useSupabase
     ? `\n  Pronto: ${origin}\n  Usando o projeto Supabase do arquivo .env.\n`
