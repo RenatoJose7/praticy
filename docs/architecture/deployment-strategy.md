@@ -1,14 +1,14 @@
 # Estratégia de implantação
 
-**Responsabilidade:** ambientes, entrega, backup e recuperação. **Só o ambiente local existe.** Contas externas exigem aprovação.
+**Responsabilidade:** ambientes, entrega, backup e recuperação. O Cloudflare Pages está conectado ao GitHub. Contas externas exigem aprovação.
 
 ## 1. Ambientes
 
 | Ambiente | Dados | IA |
 |---|---|---|
 | Local | PGlite em `.data/` (T-33), fictícios | Simulada por padrão |
-| Prévia | Projeto Supabase de teste (`praticy-dev`), fictícios | Plano gratuito, só dados sintéticos |
-| Produção | Projeto Supabase real | Plano gratuito, só na conta do Renato (T-18) |
+| Prévia | Sem banco ou envio de e-mail | Desligada |
+| Produção | Supabase de teste durante o pré-lançamento | Desligada |
 
 Os dois projetos ativos do plano grátis cobrem prévia e produção.
 
@@ -25,7 +25,14 @@ flowchart LR
 
 ### Endereço
 
-Subdomínio da Mireva (C-24), com cookie restrito ao próprio subdomínio, sem alcançar o site principal. Se o DNS da Mireva não estiver na Cloudflare, publica-se por **Pages com CNAME**, sem mover o domínio ([opções](../research/infrastructure-research.md)).
+O projeto `praticy` do Pages publica `main` em https://praticy.mirevadesign.com.br depois de cada merge. DNS CNAME `praticy` → `praticy.pages.dev`. Cookies restritos ao próprio host. O envio de código pelo Resend depende do PR #1.
+
+Cada branch do repositório tem uma prévia. O Pages comenta o link no PR. As prévias permitem conferir telas públicas, com cadastro fechado e sem chaves. A CI roda em paralelo. Aguarde os testes antes do merge.
+
+- Build na raiz com Node 22, `SKIP_DEPENDENCY_INSTALL=true`, `corepack pnpm install --frozen-lockfile && corepack pnpm build:pages`. Saída em `dist`, com as três aplicações e a API em `_worker.js`.
+- Só em produção, configurar `APP_ORIGIN` e `MAIL_FROM`, além dos segredos `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RATE_LIMIT_SECRET` e `RESEND_API_KEY`.
+- Conferir `/api/v1/config`, `/academy/criar-conta`, `/academy/confirmar` e o recebimento do código antes de liberar o cadastro a terceiros. Separar o banco definitivo antes do lançamento.
+- O Pages atende HTTP. A manutenção diária do Worker ainda precisa de agendamento separado.
 
 ### Repositório público
 
