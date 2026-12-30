@@ -11,6 +11,8 @@ import {
   Card,
   Character,
   Notice,
+  playSound,
+  setSound,
   useResource,
   useSubmit,
 } from "@praticy/ui";
@@ -18,7 +20,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import { LessonSkeleton } from "./skeletons.tsx";
 
-export function LessonPage({ id, ai }: { id: string; ai: boolean }) {
+export function LessonPage({ id, ai, sound }: { id: string; ai: boolean; sound: boolean }) {
+  useEffect(() => setSound(sound), [sound]);
   const elsewhere = new URLSearchParams(useSearch()).get("parte") === "outra-situacao";
   const { data, error, reload } = useResource<PublicLesson>(
     `/lessons/${id}${elsewhere ? "?parte=outra-situacao" : ""}`,
@@ -143,6 +146,7 @@ function Exercise({
     const body = { exerciseId: exercise.id, response, retry };
     const graded = await api<AttemptResult>("POST", "/attempts", body, key.current);
     setResult(graded);
+    playSound(graded.verdict);
     if (ai && graded.reviewable)
       setReview({ kind: "exercise", exerciseId: exercise.id, text: answer.trim() });
     key.current = crypto.randomUUID();
