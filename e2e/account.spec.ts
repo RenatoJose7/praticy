@@ -19,6 +19,7 @@ test("a pessoa cria a conta e usa as duas aplicações sem entrar de novo", asyn
   await expect(page.getByText("estar querendo fazer algo")).toBeVisible();
 
   await page.getByRole("link", { name: "Criar conta" }).click();
+  await expect(page.getByRole("button", { name: "Once upon a time" })).toBeVisible();
   await expectAccessible(page);
   await page.getByLabel("Como quer ser chamado").fill("Ana");
   await page.getByLabel("E-mail").fill(email);
