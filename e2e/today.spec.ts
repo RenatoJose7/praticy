@@ -10,8 +10,13 @@ test("Hoje: três colunas no computador, uma no celular, sem nada por cima de na
   const next = page.getByRole("region", { name: "Próximo passo" });
   const news = page.getByRole("region", { name: "Novidades" });
   await expect(profile.getByRole("heading", { name: "Ana" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "The Late Desk" })).toBeVisible();
-  await expect(profile.getByText("Etapa 1 · 0 de 100 XP")).toBeVisible();
+  // Quem ainda não fez o teste recebe uma história do nível mais fácil.
+  await expect(page.getByRole("heading", { name: "Soup for Six" })).toBeVisible();
+  await expect(profile.getByText("Etapa 1")).toBeVisible();
+  await expect(profile.getByText("0 de 100 XP")).toBeVisible();
+  await expect(
+    profile.getByText("Faltam 50 XP para esta roupa").filter({ visible: true }),
+  ).toHaveCount(1);
   await expect(profile.getByText("Ainda não disponível")).toBeVisible();
 
   const boxOf = async (part: typeof profile) =>
@@ -66,8 +71,41 @@ test("Hoje: três colunas no computador, uma no celular, sem nada por cima de na
     await expectAccessible(page);
   }
   await path.getByRole("button", { name: "Do zero (A1)" }).click();
-  await expect(path.getByText("2. Pessoas e família (ainda não disponível)")).toBeVisible();
+  await expect(path.getByRole("link", { name: /Pessoas e família/ })).toBeVisible();
 
   await news.getByRole("link", { name: "Avise um erro" }).click();
   await expect(page).toHaveURL(/\/avisar$/);
+});
+
+test("o destaque mostra o teste na primeira vez e, depois, onde a pessoa parou", async ({
+  page,
+  site,
+}, info) => {
+  await enter(page, site, `parou-${info.project.name}@example.test`);
+  await page.goto(`${site.origin}/academy/`);
+  const hero = page.getByRole("region", { name: "Próximo passo" });
+  await expect(hero.getByRole("link", { name: "Fazer o teste" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ou comece por uma aula" })).toBeVisible();
+
+  const sent = await page.request.post(`${site.origin}/api/v1/attempts`, {
+    data: {
+      exerciseId: "ex.b1.u02.l01.e01",
+      response: { kind: "choice", optionId: "a" },
+      retry: false,
+    },
+    headers: { origin: site.origin, "idempotency-key": crypto.randomUUID() },
+  });
+  expect(sent.ok()).toBe(true);
+  await page.reload();
+  await expect(hero.getByRole("heading", { name: "Continue de onde parou" })).toBeVisible();
+  await expect(hero.getByText("1 de 6 exercícios feitos")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Fazer o teste" })).toBeVisible();
+  await expectAccessible(page);
+
+  await hero.getByRole("link", { name: "Continuar: How long?" }).click();
+  await expect(page.getByText("The lift has been broken")).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Rever a explicação" }).click();
+  await page.getByRole("button", { name: "Praticar" }).click();
+  await expect(page.getByText("The lift has been broken")).toBeVisible();
 });

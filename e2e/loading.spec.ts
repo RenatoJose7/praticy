@@ -14,7 +14,7 @@ test("enquanto carrega, os blocos ocupam o lugar da tela", async ({ page, site }
 
   await page.goto(`${site.origin}/academy/`);
   await expect(page.getByRole("status")).toHaveText("Carregando seu dia");
-  await expect(page.getByRole("link", { name: "Conta" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Conta", exact: true })).toBeVisible();
   await expectAccessible(page);
 
   await page.goto(`${site.origin}/academy/aula/lesson.b1.u02.l01`);

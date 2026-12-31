@@ -1,0 +1,187 @@
+id: lesson.a1.u12.l01
+unit: A1-12
+title: "Welcome!"
+goal_pt: "Receber alguém por um dia, do encontro à despedida."
+minutes: 10
+components: [lexis.hosting, lexis.repair-phrases]
+intro:
+  - title_pt: "Receber bem"
+    body_pt: "Dê as boas-vindas e ofereça algo."
+    examples:
+      - { en: "Welcome! Come in.", pt: "Boas-vindas! Pode entrar." }
+      - { en: "Would you like some water?", pt: "Quer um pouco de água?" }
+  - title_pt: "O plano do dia"
+    body_pt: "Junte o que você já sabe: horário, caminho e planos."
+    examples:
+      - { en: "First, we're going to have lunch.", pt: "Primeiro, vamos almoçar." }
+      - { en: "The museum opens at two.", pt: "O museu abre às duas." }
+  - title_pt: "Quando você não entende"
+    body_pt: "Peça mais devagar, ou pergunte o que a palavra quer dizer."
+    examples:
+      - { en: "Can you speak slowly, please?", pt: "Pode falar devagar, por favor?" }
+      - { en: "What does that mean?", pt: "O que isso quer dizer?" }
+exercises:
+  - id: ex.a1.u12.l01.e01
+    type: choice
+    objective: obj.a1.host-visitor
+    components: [lexis.hosting]
+    strength: recognition
+    prompt_en: "Hi! I'm at the station. How do I get to your house?"
+    support_pt: "Seu visitante chegou. Escolha a melhor resposta."
+    options:
+      - { id: a, text: "Take bus 12 and get off at the park." }
+      - { id: b, text: "I went by bus yesterday." }
+      - { id: c, text: "My house is very nice." }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Ele pergunta o caminho."
+    explain_pt: "Dê os passos: Take bus 12 and get off at the park."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u12.l01.e02
+    type: choice
+    objective: obj.a1.repair
+    components: [lexis.repair-phrases]
+    strength: recognition
+    prompt_en: "The museum is fully booked today."
+    support_pt: "Você não conhece booked. O que diz?"
+    options:
+      - { id: a, text: "Yes, I like books." }
+      - { id: b, text: "Sorry, what does booked mean?" }
+      - { id: c, text: "No, thank you." }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Não finja que entendeu."
+    explain_pt: "What does booked mean? Fully booked quer dizer lotado, sem vagas."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u12.l01.e03
+    type: free_text
+    objective: obj.a1.repair
+    components: [lexis.repair-phrases]
+    strength: guided
+    prompt_en: "Sorry, I don't ___. Can you say that again?"
+    support_pt: "Escreva só a palavra que falta: não entendo."
+    grading:
+      mode: accepted_list
+      accept:
+        - "understand"
+        - "follow"
+        - "get it"
+        - "Sorry, I don't understand. Can you say that again?"
+        - "Sorry, I don't follow. Can you say that again?"
+        - "Sorry, I don't get it. Can you say that again?"
+    hint_pt: "É o que você diz quando a frase não fez sentido para você."
+    explain_pt: "Sorry, I don't understand. É normal pedir para repetir."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u12.l01.e04
+    type: choice
+    objective: obj.a1.host-visitor
+    components: [lexis.hosting]
+    strength: recognition
+    prompt_en: "My train leaves at six. It's five now, and the station is thirty minutes away."
+    support_pt: "O que você sugere?"
+    options:
+      - { id: a, text: "Let's have dinner first." }
+      - { id: b, text: "Let's go tomorrow." }
+      - { id: c, text: "Let's go to the station now." }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "Falta uma hora, e o caminho leva meia."
+    explain_pt: "Let's go to the station now. Assim sobra meia hora."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u12.l01.e05
+    type: free_text
+    objective: obj.a1.host-visitor
+    components: [lexis.hosting]
+    strength: guided
+    prompt_en: "Would you ___ something to drink?"
+    support_pt: "Escreva só a palavra que falta: ofereça uma bebida."
+    grading:
+      mode: accepted_list
+      accept:
+        - "like"
+        - "want"
+        - "Would you like something to drink?"
+        - "Would you want something to drink?"
+    hint_pt: "É a mesma palavra de I'd like."
+    explain_pt: "Would you like something to drink? É o jeito educado de oferecer."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u12.l01.e06
+    type: free_text
+    objective: obj.a1.host-visitor
+    components: [lexis.hosting]
+    strength: guided
+    prompt_en: "did / like / you / food / the / ?"
+    support_pt: "Monte a pergunta: você gostou da comida?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "Did you like the food?"
+    hint_pt: "É sobre o que já passou: comece com Did."
+    explain_pt: "Did you like the food? Depois de did, o verbo fica simples."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u12.l01.e07
+    type: free_text
+    objective: obj.a1.host-visitor
+    components: [lexis.hosting]
+    strength: free
+    prompt_en: "I'm so happy to visit your city! What are we going to do today?"
+    support_pt: "Conte o plano do dia ao visitante: 3 atividades, com horário."
+    grading:
+      mode: rubric
+      accept:
+        - "Welcome! First, we're going to have breakfast at nine. Then, at eleven, we're going to visit the market. At one, we're going to have lunch by the river."
+    hint_pt: "First… Then… At one…"
+    explain_pt: "Planos com going to, na ordem, com os horários."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u12.l01.t01
+    type: free_text
+    objective: obj.a1.host-visitor
+    components: [lexis.hosting, lexis.repair-phrases]
+    strength: transfer
+    prompt_en: "Thank you for today! I loved your city. What was your favorite part?"
+    support_pt: "Seu visitante voltou para casa. Responda contando do que você mais gostou e convide para voltar."
+    grading:
+      mode: rubric
+      accept:
+        - "Thank you for coming! I loved the market. The food was great. Do you want to come again in July?"
+    hint_pt: "I liked… It was… Do you want to come again?"
+    explain_pt: "O dia já passou, então use o passado. O convite usa Do you want to."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

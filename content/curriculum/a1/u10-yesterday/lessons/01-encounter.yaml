@@ -1,0 +1,185 @@
+id: lesson.a1.u10.l01
+unit: A1-10
+title: "What did you do?"
+goal_pt: "Contar o que você fez no fim de semana."
+minutes: 10
+components: [grammar.past-simple, grammar.was-were, lexis.past-time]
+intro:
+  - title_pt: "O que passou"
+    body_pt: "Muitos verbos ganham -ed. Outros mudam: go vira went, have vira had, see vira saw."
+    examples:
+      - { en: "I watched a movie yesterday.", pt: "Vi um filme ontem." }
+      - { en: "We went to the beach.", pt: "Fomos à praia." }
+  - title_pt: "Perguntar e negar"
+    body_pt: "Use did para todas as pessoas. O verbo volta à forma simples."
+    examples:
+      - { en: "Did you like it?", pt: "Você gostou?" }
+      - { en: "I didn't go out.", pt: "Eu não saí." }
+  - title_pt: "Como foi"
+    body_pt: "O passado de be é was para I, he, she e it, e were para you, we e they."
+    examples:
+      - { en: "It was great.", pt: "Foi ótimo." }
+      - { en: "We were tired.", pt: "Estávamos cansados." }
+exercises:
+  - id: ex.a1.u10.l01.e01
+    type: choice
+    objective: obj.a1.past-events
+    components: [grammar.past-simple]
+    strength: recognition
+    prompt_en: "Last Saturday I ___ to a party."
+    support_pt: "Escolha a palavra que falta."
+    options:
+      - { id: a, text: "go" }
+      - { id: b, text: "goed" }
+      - { id: c, text: "went" }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "Go é um dos verbos que mudam."
+    explain_pt: "I went to a party. Go não recebe -ed: vira went."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u10.l01.e02
+    type: choice
+    objective: obj.a1.understand-past
+    components: [lexis.past-time]
+    strength: recognition
+    prompt_en: "First we had lunch. Then we went to a museum. After that, we took a taxi home."
+    support_pt: "O que eles fizeram logo depois do almoço?"
+    options:
+      - { id: a, text: "Foram ao museu" }
+      - { id: b, text: "Pegaram um táxi" }
+      - { id: c, text: "Voltaram a pé" }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Then mostra o passo seguinte."
+    explain_pt: "First, then e after that mostram a ordem. Depois do almoço vem o museu."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u10.l01.e03
+    type: free_text
+    objective: obj.a1.ask-past
+    components: [grammar.past-simple]
+    strength: guided
+    prompt_en: "___ you see the game last night?"
+    support_pt: "Escreva só a palavra que falta."
+    grading:
+      mode: accepted_list
+      accept:
+        - "Did"
+        - "Didn't"
+        - "Did not"
+        - "Did you see the game last night?"
+        - "Didn't you see the game last night?"
+        - "Did not you see the game last night?"
+    hint_pt: "É a palavra de pergunta do passado."
+    explain_pt: "Did you see the game? Depois de did, o verbo fica simples: see."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u10.l01.e04
+    type: free_text
+    objective: obj.a1.past-events
+    components: [grammar.was-were]
+    strength: guided
+    prompt_en: "The food ___ very good."
+    support_pt: "Escreva só a palavra que falta: estava muito boa."
+    grading:
+      mode: accepted_list
+      accept:
+        - "was"
+        - "The food was very good."
+    hint_pt: "É o passado de is."
+    explain_pt: "The food was very good. Is vira was."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u10.l01.e05
+    type: choice
+    objective: obj.a1.past-events
+    components: [grammar.past-simple]
+    strength: recognition
+    prompt_en: "Choose the correct sentence."
+    support_pt: "Você quer dizer que não trabalhou ontem."
+    options:
+      - { id: a, text: "I didn't worked yesterday." }
+      - { id: b, text: "I didn't work yesterday." }
+      - { id: c, text: "I don't worked yesterday." }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "O passado já está em didn't."
+    explain_pt: "I didn't work yesterday. Depois de didn't, o verbo não leva -ed."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u10.l01.e06
+    type: free_text
+    objective: obj.a1.ask-past
+    components: [grammar.past-simple]
+    strength: guided
+    prompt_en: "did / where / go / you / ?"
+    support_pt: "Monte a pergunta: aonde você foi?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "Where did you go?"
+    hint_pt: "Comece com Where."
+    explain_pt: "Where did you go? O verbo é go, não went, porque did já marca o passado."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u10.l01.e07
+    type: free_text
+    objective: obj.a1.past-events
+    components: [grammar.past-simple, grammar.was-were]
+    strength: free
+    prompt_en: "How was your weekend?"
+    support_pt: "Conte 3 coisas que você fez, na ordem. Diga como foi."
+    grading:
+      mode: rubric
+      accept:
+        - "It was good. On Saturday I went to the market. Then I cooked lunch. On Sunday I watched a movie."
+    hint_pt: "Use First, Then e verbos no passado."
+    explain_pt: "Verbos no passado e uma opinião com was: It was good."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u10.l01.t01
+    type: free_text
+    objective: obj.a1.past-events
+    components: [grammar.past-simple, lexis.past-time]
+    strength: transfer
+    prompt_en: "SATURDAY · 10:00 beach · 1:00 fish for lunch · 4:00 rain! · 5:00 bus home"
+    support_pt: "Este foi o sábado da Lia. Conte o que ela fez, em 3 frases."
+    grading:
+      mode: rubric
+      accept:
+        - "Lia went to the beach at ten. She had fish for lunch. Then it rained and she took the bus home."
+    hint_pt: "Lia é she. Comece com Lia went to…"
+    explain_pt: "Went, had, took: verbos que mudam. It rained recebe -ed."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

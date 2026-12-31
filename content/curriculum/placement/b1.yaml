@@ -119,5 +119,11 @@ items:
       - { id: b, text: "It works, even if it seems strange." }
       - { id: c, text: "Everyone in the office should do it." }
     answer: b
-status: draft
-review: { grammar: null, naturalness: null, level: null, human: null }
+status: pilot
+review:
+  {
+    grammar: "Claude (Opus 5.6), 2026-12-30: aprovada",
+    naturalness: "Claude (Opus 5.6), 2026-12-30: aprovada",
+    level: "Claude (Opus 5.6), 2026-12-30: adequado a B1",
+    human: null,
+  }

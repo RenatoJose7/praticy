@@ -17,6 +17,8 @@ type Evidence = Pick<
 >;
 
 const DAY = 86_400_000;
+const STARTS_HERE = "Seu teste de nível sugere começar por aqui.";
+
 export const RULES = {
   /** H-15: abaixo disso, a evidência é incerta e não conta. */
   minConfidence: 0.7,
@@ -107,7 +109,7 @@ export function recommend(
           ...(answered
             ? { reasonPt: `Você já fez ${answered} de ${lesson.exercises.length} exercícios.` }
             : lesson.level === start
-              ? { reasonPt: "Seu teste de nível sugere começar por aqui." }
+              ? { reasonPt: STARTS_HERE }
               : {}),
         },
       ];
@@ -126,8 +128,15 @@ export function recommend(
       ];
     return [];
   });
+  const sorted = blocks.sort((a, b) => a.order - b.order);
+  const entry = sorted.find((b) => b.reasonPt === STARTS_HERE);
   return {
-    blocks: blocks.sort((a, b) => a.order - b.order).map(({ order: _, ...block }) => block),
+    blocks: sorted.map(({ order: _, reasonPt, ...block }) =>
+      // "Comece por aqui" vale para uma aula só: a primeira do nível.
+      reasonPt === undefined || (reasonPt === STARTS_HERE && block.lessonId !== entry?.lessonId)
+        ? block
+        : { ...block, reasonPt },
+    ),
     completed,
     lessons: lessons.map((l) => ({
       id: l.id,

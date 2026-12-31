@@ -37,7 +37,7 @@ exercises:
     grading: { mode: key, accept: [b] }
     hint_pt: "Where pergunta o lugar."
     explain_pt: "Where… from? pergunta de onde você é: I'm from Brazil."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -61,7 +61,7 @@ exercises:
     grading: { mode: key, accept: [a] }
     hint_pt: "Você pode responder: A, N, A."
     explain_pt: "To spell é soletrar: dizer letra por letra."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -79,8 +79,14 @@ exercises:
     grading: { mode: accepted_list, accept: ["is", "'s", "My name is Ana"] }
     hint_pt: "É o verbo be, para uma coisa só: o nome."
     explain_pt: "My name is Ana. Na fala, fica My name's Ana."
-    status: draft
-    review: { grammar: null, naturalness: null, level: null, human: null }
+    status: pilot
+    review:
+      {
+        grammar: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        naturalness: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        level: "Claude (Opus 5.6), 2026-12-30: adequado a A1",
+        human: null,
+      }
   - id: ex.a1.u01.l01.e04
     type: choice
     objective: obj.a1.introduce
@@ -97,7 +103,7 @@ exercises:
     grading: { mode: key, accept: [b] }
     hint_pt: "Precisa do verbo e de uma palavrinha antes da profissão."
     explain_pt: "Profissão leva a ou an: I'm a nurse."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -115,7 +121,7 @@ exercises:
     grading: { mode: accepted_list, accept: ["I'm from Recife."] }
     hint_pt: "Cadê o verbo?"
     explain_pt: "I'm from Recife. Sem o verbo be, a frase fica incompleta."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -136,8 +142,14 @@ exercises:
       accept: ["Hi! I'm Ana. I'm from Brazil and I'm a teacher."]
     hint_pt: "São três partes: I'm… I'm from… I'm a…"
     explain_pt: "Nome, lugar e profissão podem ser apresentados com I'm."
-    status: draft
-    review: { grammar: null, naturalness: null, level: null, human: null }
+    status: pilot
+    review:
+      {
+        grammar: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        naturalness: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        level: "Claude (Opus 5.6), 2026-12-30: adequado a A1",
+        human: null,
+      }
 transfer:
   - id: ex.a1.u01.l01.t01
     type: free_text
@@ -170,5 +182,11 @@ transfer:
         - "Her name is Lucy Park. She's from Canada. She's a doctor."
     hint_pt: "Agora é sobre outra pessoa: troque I'm por She's."
     explain_pt: "Para falar de outra pessoa, use she is ou he is."
-    status: draft
-    review: { grammar: null, naturalness: null, level: null, human: null }
+    status: pilot
+    review:
+      {
+        grammar: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        naturalness: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        level: "Claude (Opus 5.6), 2026-12-30: adequado a A1",
+        human: null,
+      }

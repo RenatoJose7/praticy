@@ -19,9 +19,11 @@ export function PlacementInvite({ onSkip }: { onSkip: () => Promise<void> }) {
     await onSkip();
   });
   return (
-    <Card className="grid gap-3">
-      <h2 className="text-2xl">Por onde você começa?</h2>
-      <p>Um teste de uns 10 minutos escolhe suas primeiras aulas. Não vale nota.</p>
+    <div className="grid gap-3">
+      <h2 className="text-3xl">Por onde você começa?</h2>
+      <p className="text-lg">
+        Um teste de uns 10 minutos escolhe suas primeiras aulas. Não vale nota.
+      </p>
       {error && <Notice tone="error">{error}</Notice>}
       <div className="flex flex-wrap items-center gap-3">
         <Link
@@ -34,7 +36,7 @@ export function PlacementInvite({ onSkip }: { onSkip: () => Promise<void> }) {
           Pular por agora
         </Button>
       </div>
-    </Card>
+    </div>
   );
 }
 

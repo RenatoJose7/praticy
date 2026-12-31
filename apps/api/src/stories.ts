@@ -107,20 +107,23 @@ export function storyRoutes(
     const has = (id: string, status: string) =>
       plays.some((p) => p.campaignId === id && p.status === status);
     return c.json(
-      content.campaigns.map(
-        (s): StoryCard => ({
-          id: s.id,
-          title: s.title,
-          premisePt: s.premise_pt,
-          genres: s.genres,
-          level: s.level,
-          minutes: s.minutes,
-          contentNotes: s.content_notes,
-          pose: s.pose ?? "bubble",
-          draft: s.status === "draft",
-          progress: has(s.id, "playing") ? "playing" : has(s.id, "finished") ? "finished" : "new",
-        }),
-      ),
+      // Do nível mais fácil ao mais difícil; dentro do nível, na ordem do conteúdo.
+      [...content.campaigns]
+        .sort((a, b) => a.level.localeCompare(b.level))
+        .map(
+          (s): StoryCard => ({
+            id: s.id,
+            title: s.title,
+            premisePt: s.premise_pt,
+            genres: s.genres,
+            level: s.level,
+            minutes: s.minutes,
+            contentNotes: s.content_notes,
+            pose: s.pose ?? "bubble",
+            draft: s.status === "draft",
+            progress: has(s.id, "playing") ? "playing" : has(s.id, "finished") ? "finished" : "new",
+          }),
+        ),
     );
   });
 

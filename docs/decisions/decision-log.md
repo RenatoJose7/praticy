@@ -42,12 +42,13 @@ Só mudam com sua aprovação.
 | C-33 | Cenário das histórias em 2.5D visto de lado, com luz e profundidade, inspirado em *FNAF: Into the Pit* como referência de estilo, sem copiar arte. Andar também pelo teclado, com E para interagir. Pedido em 29/12/2026 |
 | C-34 | IA paga da OpenAI para corrigir as suas lições, com crédito pré-pago. Não autoriza recarga automática nem outro uso |
 | C-37 | Modelo da correção: `gpt-6-luna`, o mais barato, escolhido por você em 29/12/2026 |
-| C-38 | Publicação no GitHub como v0.1, autorizada em 29/12/2026. O segredo do episódio de teste vai junto; o das **próximas** campanhas fica em repositório privado |
+| C-38 | Publicação no GitHub como v0.1, autorizada em 29/12/2026. O segredo do episódio de teste vai junto; o das **próximas** campanhas ficaria em repositório privado. **Alterada em 30/12/2026:** as histórias ficam todas neste repositório público |
 | C-39 | Licença: todos os direitos reservados (P-14). Notas pessoais e avaliação de risco legal ficam fora do repositório (P-13) |
 | C-40 | Cada tarefa em branch e worktree próprias, com PR. Renato revisa e faz o merge; agentes nunca fazem |
 | C-41 | E-mails do sistema pelo Resend, com código para digitar na tela |
 | C-42 | O protagonista das histórias continua sendo o mascote, nunca um humano: sem o balão na mão, com cachecol amarelo e um pouco maior. *Into the Pit* é referência só de movimento e sprites. Pedido em 29/12/2026 |
 | C-43 | XP antecipado da Fase 3: o mascote fica dentro da roda de XP, que enche ao terminar aula ou história. "Amigos" aparece com cadeado, ainda não disponível; o cadeado não autoriza construir a função. Pedido em 30/12/2026 |
+| C-44 | Correção por IA para **todas as contas**, pedida por você em 31/12/2026. Altera C-34 e T-18. Continua sem recarga automática |
 | C-35 | Toda palavra das histórias tem tradução, e não só as expressões |
 | C-36 | Cada história mostra o personagem em uma pose própria na capa |
 | C-29 | De B2 em diante, mais material real (artigos, podcasts, vídeos) e menos aulas prontas. Material de terceiros é só **referência**: link para o original e exercícios com texto nosso, sem copiar |
@@ -86,7 +87,7 @@ Só mudam com sua aprovação.
 | T-15 | Campanhas em pasta `sealed/` do mesmo repositório, com aviso e diffs recolhidos | Spoilers e C-20 | Você ler algo sem querer |
 | T-16 | Fatia vertical antes de ampliar conteúdo | Testa a maior aposta cedo | — |
 | T-17 | IA nunca decide domínio sozinha: regras, listas de respostas e contestação também contam | Erros de correção | — |
-| T-18 | IA ligada só na conta do Renato | Custo controlado (C-34) | Orçamento para outras pessoas |
+| T-18 | IA ligada só na conta do Renato. **Alterada em 31/12/2026** (C-44, T-77) | Custo controlado (C-34) | Orçamento para outras pessoas |
 | T-19 | Terror psicológico, sem violência gráfica nem tema sexual | Menores e classificação | Parecer jurídico |
 | T-20 | Catálogo diz "adaptada de um clássico"; autor e obra aparecem nos créditos, após o final | Spoiler e direito moral de autoria | — |
 | T-21 | Dois formatos: **Histórias** (adaptadas) e **Situações** (10 a 15 min) | Variedade com pouco escopo | — |
@@ -132,6 +133,8 @@ Só mudam com sua aprovação.
 | T-73 | Roupas do mascote em peças separadas (`tools/art/character.glsl`), vestidas por cima de qualquer pose: obra, chef, detetive, astronauta, pijama, pirata, mago, rei e caipira. A pessoa escolhe na Conta; a escolha fica só no aparelho, como a aparência | Pedido em 30/12/2026; roupa nova não exige redesenhar o mascote, e guardar no aparelho dispensa mudar o banco | Pedido para a roupa acompanhar a conta em outros aparelhos |
 | T-74 | Avisos de erro em `/academy/avisar`, lidos no Painel. O print é reduzido no aparelho para JPEG de até 500 kB e guardado no próprio banco, por 90 dias. 1 aviso a cada 3 minutos (pedido em 30/12/2026) e 20 por dia, por conta | Sem contratar armazenamento nem depender de e-mail; refazer a imagem apaga local e data da foto | Avisos passarem de 100 MB no banco, ou você querer aviso por e-mail |
 | T-75 | Teste de nível em dois blocos de 13 perguntas: começa pelo A2 e, com 60% de acerto, sobe para o B1; senão, desce para o A1. O resultado é uma faixa por competência, com confiança baixa ou média, e só define onde as aulas novas começam. Quem passa no A2 começa pelo B1; os demais, pelo A1, pois o A2 ainda não tem aulas. O servidor corrige e guarda só no fim; o andamento fica na aba | Cerca de 10 minutos, sem calibrar itens e sem declarar domínio. “Não sei” reduz o chute | Itens calibrados, aulas de A2 ou a ponte publicada |
+| T-76 | Roupas do mascote liberadas por XP total, de 50 a 1000, em tela própria (`/academy/guarda-roupa`). A trava fica só na tela: roupa é enfeite e a escolha continua no aparelho. As quatro primeiras cabem nos 240 XP da v1. Pedido em 31/12/2026 | O XP passa a servir para alguma coisa | Ninguém abrir o guarda-roupa |
+| T-77 | IA para todos: 10 correções por pessoa e 300 no site inteiro, por dia. Contas nascem com acesso (`0006`); `none` tira de alguém; a chave do Painel desliga para todos | Pior caso abaixo de US$ 0,40 por dia, pelo mesmo cálculo de T-48; uso comum, centavos. Falta conferir o adendo de dados da OpenAI | Teto atingido com frequência ou gasto acima do estimado |
 
 ## 3. HIPÓTESE A VALIDAR
 

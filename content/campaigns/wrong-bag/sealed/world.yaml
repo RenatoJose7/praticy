@@ -1,0 +1,221 @@
+# Situação "The Wrong Bag". Área lacrada.
+start: s10
+facts: [f1, f2]
+decisive: [f1, f2]
+speakers: { gus: Gus, vera: Vera }
+secrets:
+  - { text: "chicken costume", scenes: [s20, s40, s45, s50, s60, s70, s75, s91, s92, s93, s94] }
+  - { text: "Grandpa Nico", scenes: [s20, s45, s60, s70, s75, s91, s92, s93] }
+  - { text: "to the party in a luggage cart", scenes: [s93] }
+
+scenes:
+  - id: s10
+    time: "8:10 a.m."
+    lines:
+      - { text: "You are at the airport. The bags go round and round." }
+      - { text: "Your bag is blue, with a yellow ribbon. There it is!" }
+      - { text: "You take it. Hm. It is very heavy." }
+      - { text: "Then the bag says: SQUEAK. Your bag never says that." }
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Read the name tag."
+        say:
+          - { facts: [f1], text: "The tag says: VERA LIMA. There is a phone number too." }
+          - { text: "You are not Vera. This is not your bag." }
+      - id: a2
+        kind: examine
+        label: "Look for another blue bag."
+        say:
+          - { text: "There is a red bag and a very sad box." }
+          - { text: "There is no other blue bag. Somebody has your bag now." }
+      - { id: a3, kind: choice, label: "Open the bag. Just a little.", goto: s20 }
+      - { id: a4, kind: choice, label: "Don't open it. Ask for help.", goto: s30 }
+
+  - id: s20
+    lines:
+      - { text: "You open the bag. A big orange beak looks at you." }
+      - { text: "It is a chicken costume. A very big one." }
+      - { text: "There is also a rubber chicken. SQUEAK, it says." }
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Read the card in the bag."
+        say:
+          - { facts: [f2], text: "\"Grandpa Nico is 80 today! Lunch is at noon.\"" }
+          - { facts: [f2], text: "\"Vera, you are the chicken. No excuses!\"" }
+      - id: a2
+        kind: examine
+        label: "Look at the costume."
+        say:
+          - { facts: [f2], text: "On the back, there are big letters: HAPPY 80, GRANDPA NICO!" }
+      - { id: a3, kind: choice, label: "Close the bag and ask for help.", goto: s30 }
+
+  - id: s30
+    time: "8:20 a.m."
+    lines:
+      - { text: "A small cart stops next to you. The driver is eating an apple." }
+      - { speaker: gus, text: "Hi! I'm Gus. I drive bags. Bags love me." }
+      - { speaker: gus, text: "Blue bag, yellow ribbon? There is another one!" }
+      - { speaker: gus, text: "A young woman has it. She is running to the bus stop." }
+    interactions:
+      - id: a1
+        kind: choice
+        label: "What time is her bus?"
+        say:
+          - { speaker: gus, text: "The town bus? It's at 8:45. There is only one." }
+      - id: a2
+        kind: choice
+        label: "Is that apple your breakfast?"
+        say:
+          - { speaker: gus, text: "This is apple number three. Breakfast was apple number one." }
+      - id: a3
+        kind: examine
+        label: "Look at the name tag."
+        say:
+          - { facts: [f1], text: "VERA LIMA, and a phone number." }
+      - { id: a4, kind: choice, label: "Call the number on the tag.", when: { exposed: f1 }, goto: s40 }
+      - { id: a5, kind: choice, label: "Run to the bus stop!", goto: s50 }
+
+  - id: s40
+    time: "8:25 a.m."
+    lines:
+      - { text: "Ring, ring, ring. Nobody answers." }
+      - { speaker: gus, text: "Send a message. Young people love messages." }
+    interactions:
+      - id: a1
+        kind: write
+        label: "Write a short message to Vera."
+        hint_pt: "Avise que você pegou a mala de Vera por engano e que a sua também é azul."
+        goto: s45
+      - { id: a2, kind: choice, label: "Send a photo of the bag.", goto: s45 }
+
+  - id: s45
+    time: "8:30 a.m."
+    lines:
+      - { text: "Your phone buzzes almost at once." }
+      - { speaker: vera, text: "OH NO! That's my bag! I have your bag!" }
+      - { speaker: vera, text: "I'm at the bus stop. My bus is at 8:45!" }
+      - { speaker: vera, text: "I need it for Grandpa Nico's party. Please!" }
+    interactions:
+      - { id: a1, kind: choice, label: "Stay there. I'm coming!", goto: s70 }
+      - { id: a2, kind: choice, label: "Can you come here? Your bag is very heavy.", goto: s60 }
+
+  - id: s50
+    time: "8:40 a.m."
+    lines:
+      - { text: "At the bus stop, a young woman is sitting on a blue bag." }
+      - { text: "It has a yellow ribbon. She is talking to herself." }
+      - { speaker: vera, text: "Cluck, cluck. No. CLUCK, cluck. Better." }
+      - { text: "She sees you and your bag." }
+      - { speaker: vera, text: "Nice bag! I have the same one. This one is mine." }
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Read the tag on your heavy bag."
+        say:
+          - { facts: [f1], text: "It says VERA LIMA." }
+      - { id: a2, kind: choice, label: "Are you Vera? This is your bag.", when: { exposed: f1 }, goto: s70 }
+      - { id: a3, kind: choice, label: "Do you need a chicken costume today?", when: { exposed: f2 }, goto: s70 }
+      - { id: a4, kind: choice, label: "Sorry. My mistake. Have a good trip!", goto: s94 }
+
+  - id: s60
+    time: "8:52 a.m."
+    lines:
+      - { text: "You wait. Vera runs in with your bag. Her face is red." }
+      - { speaker: vera, text: "Here is your bag. And there is my chicken!" }
+      - { speaker: vera, text: "But my bus is gone. A taxi is fifty dollars." }
+      - { speaker: vera, text: "Grandpa Nico is waiting for his chicken." }
+    interactions:
+      - id: a1
+        kind: choice
+        label: "How much money do you have?"
+        say:
+          - { speaker: vera, text: "Twelve dollars and a bus ticket." }
+      - { id: a2, kind: choice, label: "Gus! Can you help us?", goto: s93 }
+      - { id: a3, kind: choice, label: "Call your family. Somebody can drive you.", goto: s75 }
+
+  - id: s70
+    time: "8:43 a.m."
+    lines:
+      - { text: "Vera opens the two bags on the ground." }
+      - { speaker: vera, text: "My chicken! And this one is your bag." }
+      - { speaker: vera, text: "Mmm, there are cookies in here. Can I have one?" }
+      - { text: "The bus is coming." }
+      - { speaker: vera, text: "Grandpa Nico is 80 today. Come to lunch with me!" }
+      - { speaker: vera, text: "There's a big cake. And a dancing chicken." }
+    interactions:
+      - id: a1
+        kind: choice
+        label: "OK. But only one."
+        say:
+          - { speaker: vera, text: "Thank you! One. Or two. Or maybe six." }
+      - { id: a2, kind: choice, label: "Cake? Yes! Let's go!", goto: s91 }
+      - { id: a3, kind: choice, label: "No, thank you. Have a great party!", goto: s75 }
+
+  - id: s75
+    lines:
+      - { speaker: vera, text: "OK. But before you go, please write something on his birthday card." }
+      - { speaker: vera, text: "Grandpa loves cards. He reads them two or three times." }
+    interactions:
+      - id: a1
+        kind: write
+        label: "Write a birthday card for Grandpa Nico."
+        hint_pt: "Dê os parabéns ao vovô Nico e deseje um dia feliz, com frases curtas."
+        goto: s92
+      - { id: a2, kind: choice, label: "Draw a small chicken on the card.", goto: s92 }
+
+  - id: s91
+    time: "12:00 p.m."
+    ending: true
+    lines:
+      - { text: "Grandpa Nico's garden is full of people. Your bag is safe with you." }
+      - { text: "A very big chicken walks in and starts to dance." }
+      - { text: "Grandpa laughs and laughs. Then he gives you the first slice of cake." }
+      - { speaker: vera, text: "Cluck, cluck! That means thank you." }
+
+  - id: s92
+    time: "12:15 p.m."
+    ending: true
+    lines:
+      - { text: "You are at home with your own bag. Your phone buzzes." }
+      - { text: "It's a photo. Grandpa Nico is holding your card." }
+      - { text: "Next to him, there is a very tall, very happy chicken." }
+      - { speaker: vera, text: "He loves it! Thank you, thank you, thank you!" }
+
+  - id: s93
+    time: "12:05 p.m."
+    ending: true
+    lines:
+      - { speaker: gus, text: "Get in! This cart is not fast. But it is free." }
+      - { text: "You go to the party in a luggage cart. It takes three hours." }
+      - { text: "Cars honk. Children wave. Gus eats five apples." }
+      - { text: "Grandpa Nico sees a chicken on a cart. It is his best birthday." }
+      - { speaker: gus, text: "Is there cake? I like cake too, not only apples." }
+
+  - id: s94
+    time: "12:00 p.m."
+    ending: true
+    lines:
+      - { text: "Vera gets on the bus with your bag. You go home with hers." }
+      - { text: "At noon, your phone buzzes. She sees your number on your tag." }
+      - { speaker: vera, text: "Why are there cookies in my bag? WHERE IS MY CHICKEN?" }
+      - { text: "You look at the heavy bag. SQUEAK, it says." }
+
+glossary:
+  - { id: g1, forms: [round and round], pt: "dando voltas e voltas", en: "moving in circles again and again" }
+  - { id: g2, forms: [name tag], pt: "etiqueta com o nome", en: "a small card with a name" }
+  - { id: g3, forms: [tag], pt: "etiqueta", en: "a small card on a bag" }
+  - { id: g4, forms: [Look for], pt: "procurar", en: "try to find" }
+  - { id: g5, forms: [rubber chicken], pt: "galinha de borracha", en: "a toy chicken" }
+  - { id: g6, forms: [chicken costume], pt: "fantasia de galinha", en: "clothes to look like a chicken" }
+  - { id: g7, forms: [No excuses], pt: "sem desculpas", en: "you can't say no" }
+  - { id: g8, forms: [next to], pt: "ao lado de", en: "very near, at the side of" }
+  - { id: g9, forms: [bus stop], pt: "ponto de ônibus", en: "the place where you wait for a bus" }
+  - { id: g10, forms: [at once], pt: "na mesma hora", en: "immediately" }
+  - { id: g11, forms: [talking to herself], pt: "falando sozinha", en: "speaking with no one there" }
+  - { id: g14, forms: [Get in], pt: "sobe aí, entra", en: "come into the car or cart" }
+  - { id: g15, forms: [gets on], pt: "sobe (no ônibus)", en: "enters a bus or train" }
+  - { id: g16, forms: [luggage cart], pt: "carrinho de bagagem", en: "a small car for bags" }
+  - { id: g17, forms: [How much money], pt: "quanto dinheiro", en: "a question about money" }
+  - { id: g18, forms: [Just a little], pt: "só um pouquinho", en: "only a small amount" }

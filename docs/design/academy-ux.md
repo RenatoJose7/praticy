@@ -42,17 +42,21 @@ O motivo aparece só quando há um, em uma linha, com link para a evidência.
 
 **Como está no código (30/12/2026, `apps/academy/src/today.tsx` e `trail.tsx`):** três colunas a partir de 1024 px, em até 1792 px de largura. O menu e as laterais ficam parados e só o centro rola; em janela baixa, a lateral que não couber rola sozinha. Abaixo de 1024 px, uma coluna só, na ordem abaixo.
 
-1. **Esquerda, quem estuda:** mascote com a roupa escolhida dentro da roda de XP, nome, etapa, ponto de partida do teste de nível e semana de segunda a domingo, com os dias em que houve estudo ou consulta. Dia vazio não é cobrado. Abaixo, aulas concluídas, histórias terminadas, palavras consultadas e "Amigos", com cadeado e "Ainda não disponível".
-2. **Centro, o que fazer:** convite ao teste de nível, enquanto não for feito nem pulado, e a próxima aula em destaque, com objetivo e motivo.
+1. **Esquerda, quem estuda:** cartão com o mascote em pé na paisagem, com a roupa escolhida, e a etapa em amarelo. Abaixo, nome, ponto de partida do teste de nível, barra de XP e a próxima roupa que ele libera, com o XP que falta. Depois, a semana de segunda a domingo, com os dias em que houve estudo ou consulta (dia vazio não é cobrado), aulas concluídas, histórias terminadas, palavras consultadas e "Amigos", com "Ainda não disponível".
+2. **Centro, o que fazer:** um destaque só, nesta ordem: aula ou história que ficou no meio ("Continue de onde parou"); teste de nível, enquanto não for feito nem pulado; próxima aula, com objetivo e motivo. Com algo no meio, o convite ao teste desce para um cartão. A aula retomada abre no primeiro exercício sem resposta, com "Rever a explicação".
 3. "Se sobrar tempo": as outras aulas sugeridas.
 4. "Seu caminho": trilha das unidades sobre o cenário do nível, que se repete na vertical (`trail-*.webp`): campos no A1, praia no A2, serra no B1 e cidade no B2. Concluída: verde com sinal de feito. Atual: azul. Sem aula: cadeado, e não abre. Nível sem aula também tem cadeado, mas dá para olhar. Os nomes das unidades estão em `course.ts` e vêm do currículo; A2 e B2 ainda não têm unidades planejadas.
 5. **Direita, o resto:** história em andamento.
 6. "Você lembra?": até 6 palavras consultadas nas histórias, com a tradução escondida. Não gera evidência.
 7. "Novidades": cartão com as três mais novas de `news.ts`, escritas à mão a cada entrega. Cada linha tem ícone e é um link inteiro.
 
+**Menu (`frame.tsx`):** Academy, Stories, Roupas e, para administrador, Painel, no centro da tela, com ícone e nome. Cada ícone tem um gesto próprio (a página vira, a lanterna e a camisa balançam, o ponteiro gira) no mouse, no foco e uma vez na tela atual; sem movimento para quem pede menos animação. A Conta fica à direita, com a inicial do nome.
+
+**Guarda-roupa (`wardrobe.tsx`):** o mascote grande com a roupa atual e as dez opções em ordem de XP. As bloqueadas aparecem apagadas, com cadeado e preço em XP.
+
 **Tutorial (`tutorial.tsx`):** cinco passos com o mascote, em tela própria. Abre no primeiro acesso à tela Hoje. Terminar ou pular vale para a conta toda, e dá para rever pela Conta.
 
-Falta: sessão com vários blocos seguidos, duração ajustável na tela, retomar a aula no exercício exato e link do motivo para a evidência.
+Falta: sessão com vários blocos seguidos, duração ajustável na tela e link do motivo para a evidência.
 
 ## 4. Sessão
 

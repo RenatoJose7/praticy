@@ -1,0 +1,190 @@
+id: lesson.a1.u06.l01
+unit: A1-06
+title: "A table for two"
+goal_pt: "Pedir comida e avisar o que você não come."
+minutes: 10
+components: [grammar.would-like, grammar.some-any, lexis.food]
+intro:
+  - title_pt: "Pedir com educação"
+    body_pt: "I'd like é a forma educada de I want."
+    examples:
+      - { en: "I'd like a coffee, please.", pt: "Eu queria um café, por favor." }
+      - { en: "Can I have the bill, please?", pt: "Pode trazer a conta, por favor?" }
+  - title_pt: "Some e any"
+    body_pt: "Use some para afirmar e any para negar e para a maioria das perguntas."
+    examples:
+      - { en: "I'd like some water.", pt: "Eu queria um pouco de água." }
+      - { en: "We don't have any bread.", pt: "Não temos pão." }
+  - title_pt: "O que você não come"
+    body_pt: "Diga I don't eat, ou peça sem algo com without."
+    examples:
+      - { en: "I don't eat meat.", pt: "Eu não como carne." }
+      - { en: "A salad without cheese, please.", pt: "Uma salada sem queijo, por favor." }
+exercises:
+  - id: ex.a1.u06.l01.e01
+    type: choice
+    objective: obj.a1.order-food
+    components: [grammar.would-like]
+    strength: recognition
+    prompt_en: "What would you like to drink?"
+    support_pt: "Escolha a melhor resposta."
+    options:
+      - { id: a, text: "I like drink water." }
+      - { id: b, text: "Yes, I would." }
+      - { id: c, text: "I'd like some water, please." }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "Ele pergunta o que você quer agora."
+    explain_pt: "I'd like some water, please. I like fala de gosto; I'd like faz um pedido."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u06.l01.e02
+    type: choice
+    objective: obj.a1.read-menu
+    components: [lexis.food]
+    strength: recognition
+    prompt_en: "SOUP OF THE DAY: chicken and rice. Bread is free with soup."
+    support_pt: "O que é grátis?"
+    options:
+      - { id: a, text: "O pão, com a sopa" }
+      - { id: b, text: "A sopa" }
+      - { id: c, text: "O arroz" }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Free, aqui, é de graça."
+    explain_pt: "Bread is free with soup: quem pede sopa não paga o pão."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u06.l01.e03
+    type: free_text
+    objective: obj.a1.order-food
+    components: [grammar.would-like]
+    strength: guided
+    prompt_en: "I'd ___ a tomato sandwich, please."
+    support_pt: "Escreva só a palavra que falta."
+    grading:
+      mode: accepted_list
+      accept:
+        - "like"
+        - "love"
+        - "I'd like a tomato sandwich, please."
+        - "I'd love a tomato sandwich, please."
+    hint_pt: "I'd é a forma curta de I would."
+    explain_pt: "I'd like a tomato sandwich, please."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u06.l01.e04
+    type: choice
+    objective: obj.a1.state-restriction
+    components: [lexis.food]
+    strength: recognition
+    prompt_en: "I'm allergic to nuts."
+    support_pt: "O que o garçom não pode servir?"
+    options:
+      - { id: a, text: "Bolo de cenoura simples" }
+      - { id: b, text: "Bolo de nozes" }
+      - { id: c, text: "Suco de laranja" }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Allergic é alérgico. A que a pessoa tem alergia?"
+    explain_pt: "Allergic to nuts é ter alergia a castanhas e nozes."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u06.l01.e05
+    type: free_text
+    objective: obj.a1.order-food
+    components: [grammar.some-any]
+    strength: guided
+    prompt_en: "Sorry, we don't have ___ fish today."
+    support_pt: "Escreva só a palavra que falta."
+    grading:
+      mode: accepted_list
+      accept:
+        - "any"
+        - "the"
+        - "Sorry, we don't have any fish today."
+        - "Sorry, we don't have the fish today."
+    hint_pt: "A frase é negativa."
+    explain_pt: "We don't have any fish today. Na negação, use any."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u06.l01.e06
+    type: free_text
+    objective: obj.a1.state-restriction
+    components: [lexis.food]
+    strength: guided
+    prompt_en: "A burger ___ onions, please."
+    support_pt: "Escreva só a palavra que falta: sem cebola."
+    grading:
+      mode: accepted_list
+      accept:
+        - "without"
+        - "with no"
+        - "no"
+        - "A burger without onions, please."
+        - "A burger with no onions, please."
+        - "A burger no onions, please."
+    hint_pt: "É a palavra para pedir sem um ingrediente."
+    explain_pt: "A burger without onions, please. With é com, without é sem."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u06.l01.e07
+    type: free_text
+    objective: obj.a1.order-food
+    components: [grammar.would-like, lexis.food]
+    strength: free
+    prompt_en: "Hello! Are you ready to order?"
+    support_pt: "Peça uma comida e uma bebida, com educação."
+    grading:
+      mode: rubric
+      accept:
+        - "Yes, please. I'd like a chicken salad and an orange juice."
+    hint_pt: "Use I'd like… and…"
+    explain_pt: "I'd like, o que você quer, e please."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u06.l01.t01
+    type: free_text
+    objective: obj.a1.state-restriction
+    components: [grammar.would-like, lexis.food]
+    strength: transfer
+    prompt_en: "Dinner at my house on Saturday! Is there anything you don't eat?"
+    support_pt: "Responda ao convite: agradeça e diga uma coisa que você não come."
+    grading:
+      mode: rubric
+      accept:
+        - "Thank you! I don't eat meat, but I like fish and vegetables."
+    hint_pt: "I don't eat… ou I'm allergic to…"
+    explain_pt: "Agradeça e avise com I don't eat… Se quiser, diga do que gosta."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

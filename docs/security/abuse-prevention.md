@@ -20,7 +20,7 @@
 |---|---|---|
 | Fala com NPC | 6 | 60 |
 | Tutor | 4 | 25 |
-| Correção de texto | 1 | 5 |
+| Correção de texto (no código: T-77) | — | 10 por pessoa, 300 no site |
 | Glosa por IA | 6 | 30 |
 | API comum | 120 | 5.000 |
 | Tentativas de login | 5 | 30 |

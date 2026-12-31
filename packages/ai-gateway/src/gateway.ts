@@ -16,7 +16,7 @@ export type GatewayDeps = {
   provider: Provider;
   isEnabled: () => Promise<boolean>;
   accessOf: (userId: string) => Promise<"none" | "free_tier" | "paid">;
-  /** Reserva 1 pedido. A divisão entre contas (T-25) entra na Fase 2. */
+  /** Reserva 1 pedido, no limite da pessoa e no do site. */
   reserve: (userId: string, feature: AiFeature) => Promise<boolean>;
   record: (userId: string, usage: Usage) => Promise<void>;
   now?: () => number;

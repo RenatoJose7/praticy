@@ -1,6 +1,6 @@
 # Modelo de dados
 
-**Responsabilidade:** modelo conceitual e lógico. **Existe:** identidade e operação ([0001](../../packages/database/migrations/0001_identity.sql)); eventos, respostas e partidas ([0002](../../packages/database/migrations/0002_learning_and_stories.sql)); avisos de erro ([0003](../../packages/database/migrations/0003_problem_reports.sql)); teste de nível e passos do primeiro acesso ([0004](../../packages/database/migrations/0004_placement.sql)). Na 0002, o retrato da partida fica em `playthrough.state`, sem tabela `save_snapshot`, e o texto escrito no jogo fica em `narrative_action.payload`. O restante entra com a fase que o usa.
+**Responsabilidade:** modelo conceitual e lógico. **Existe:** identidade e operação ([0001](../../packages/database/migrations/0001_identity.sql)); eventos, respostas e partidas ([0002](../../packages/database/migrations/0002_learning_and_stories.sql)); avisos de erro ([0003](../../packages/database/migrations/0003_problem_reports.sql)); teste de nível e passos do primeiro acesso ([0004](../../packages/database/migrations/0004_placement.sql)); bloqueio de contas ([0005](../../packages/database/migrations/0005_account_access.sql)); IA para todas as contas ([0006](../../packages/database/migrations/0006_ai_for_everyone.sql)). Na 0002, o retrato da partida fica em `playthrough.state`, sem tabela `save_snapshot`, e o texto escrito no jogo fica em `narrative_action.payload`. O restante entra com a fase que o usa.
 
 ## 1. Princípios
 

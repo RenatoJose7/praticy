@@ -36,11 +36,11 @@ O Renato só conhece a **premissa** das campanhas. Nunca mostrar a ele segredo, 
 - A1 e B1 são produzidos **em paralelo** (C-03). "B1 primeiro" é só proposta (P-02).
 - Evento de aprendizagem tem conteúdo imutável, é idempotente e emitido só pelo servidor. Após 12 meses vira retrato + baldes.
 - Reconhecimento não prova domínio. Resposta incerta não reduz domínio.
-- IA só na conta do Renato: OpenAI paga para corrigir textos, sem recarga automática (C-34). Dado de terceiros nunca vai a IA gratuita. Voz fica no aparelho.
+- IA para todas as contas (C-44): OpenAI paga para corrigir textos, 10 por pessoa e 300 no site por dia, sem recarga automática. Dado de terceiros nunca vai a IA gratuita. Voz fica no aparelho.
 - RLS em toda tabela com dado de usuário; escrita só por funções do servidor.
 - Filtro de IA é mitigação, não garantia. Texto do aluno não entra em cache compartilhado.
 - Conteúdo só é publicado com validação automática, segunda IA independente e aprovação do lote. Não há revisor humano: nenhuma unidade pode ser chamada de "validada".
-- Repositório público: nunca enviar chaves, dados de usuário, notas pessoais ou recurso que não possa ser redistribuído. Segredo de campanha nova vai para repositório privado (C-38).
+- Repositório público: nunca enviar chaves, dados de usuário, notas pessoais ou recurso que não possa ser redistribuído. As histórias ficam neste repositório, com o enredo só em `sealed/` (C-38).
 
 ## Onde ler
 

@@ -59,7 +59,7 @@ test("a pessoa cria a conta e usa as duas aplicações sem entrar de novo", asyn
   await expectAccessible(page);
 
   // Preferência sobrevive à recarga.
-  await page.getByRole("link", { name: "Conta" }).click();
+  await page.getByRole("link", { name: "Conta", exact: true }).click();
   await page.getByLabel("Minutos por dia").fill("45");
   await page.getByRole("button", { name: "Salvar preferências" }).click();
   await expect(page.getByText("Preferências salvas.")).toBeVisible();
@@ -152,17 +152,33 @@ test("avisa um erro com print, e ele chega ao painel", async ({ page, site }, in
   await expect(page.getByRole("button", { name: "Reabrir" }).first()).toBeVisible();
 });
 
-test("a roupa escolhida na Conta veste o mascote nas outras telas", async ({
+test("o XP libera roupas, e a escolhida veste o mascote nas outras telas", async ({
   page,
   site,
 }, info) => {
   await enter(page, site, `roupa-${info.project.name}@example.test`);
-  await page.goto(`${site.origin}/academy/conta`);
-  await page.getByText("Pirata", { exact: true }).click();
-  await expect(page.getByRole("radio", { name: "Pirata" })).toBeChecked();
+  await page.goto(`${site.origin}/academy/guarda-roupa`);
+  await expect(page.getByRole("radio", { name: /Pijama/ })).toBeDisabled();
+  await expectAccessible(page);
+  // 150 XP: libera até Caipira. A conta do XP tem teste próprio.
+  let experience = { stage: 2, current: 50, needed: 100 };
+  await page.route("**/api/v1/study/today", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), experience } });
+  });
+  await page.reload();
+  await expect(page.getByRole("radio", { name: /Detetive/ })).toBeDisabled();
+  await page.getByText("Caipira", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: /Caipira/ })).toBeChecked();
   await expectAccessible(page);
   await page.goto(`${site.origin}/academy/`);
-  await expect(page.locator('.rig img[src*="pirate-hat"]').first()).toBeVisible();
+  const hat = page.getByRole("region", { name: "Seu perfil" }).locator('img[src*="caipira-hat"]');
+  await expect(hat.first()).toBeVisible();
+  // Em conta sem XP, no mesmo aparelho, a roupa não fica.
+  experience = { stage: 1, current: 0, needed: 100 };
+  await page.reload();
+  await expect(page.getByText("0 de 100 XP")).toBeVisible();
+  await expect(hat).toHaveCount(0);
 });
 
 test("o servidor só entrega arquivos das aplicações", async ({ request, site }) => {

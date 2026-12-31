@@ -62,8 +62,10 @@ describe("Stories", () => {
       for (const { scene, body } of seen)
         if (!secret.scenes.includes(scene)) expect(body.includes(secret.text), scene).toBe(false);
     }
-    expect(JSON.parse(catalog)[0].progress).toBe("finished");
-    const earned = { experience: { stage: 1, current: 50 }, stories: { finished: 1, total: 1 } };
+    const cards = JSON.parse(catalog) as { id: string; progress: string }[];
+    expect(cards.find((s) => s.id === campaign().id)?.progress).toBe("finished");
+    const total = t.deps.content.campaigns.length;
+    const earned = { experience: { stage: 1, current: 50 }, stories: { finished: 1, total } };
     expect(await today(ana)).toMatchObject(earned);
     // Recomeçar não tira o que já foi ganho.
     await open(ana, true);
@@ -125,7 +127,7 @@ describe("Stories", () => {
 describe("da história para a aula", () => {
   it("AC-03 e AC-04: o erro não para a cena, é gravado uma vez e vira sugestão", async () => {
     const rui = await t.newAccount("rui@example.test");
-    expect((await today(rui)).blocks.map((b) => b.kind)).toEqual(["lesson", "lesson"]);
+    expect(new Set((await today(rui)).blocks.map((b) => b.kind))).toEqual(new Set(["lesson"]));
     const view = await toWriting(rui);
     const write = view.interactions.find((a) => a.kind === "write")?.id as string;
     const text = "I've been studying English since two years.";
@@ -154,7 +156,36 @@ describe("Academy", () => {
   it("a aula vai sem gabarito, pista nem explicação", async () => {
     const body = await (await ana.send("GET", "/lessons/lesson.b1.u02.l01")).text();
     for (const word of ["accept", "grading", "hint", "explain"]) expect(body).not.toContain(word);
-    expect(JSON.parse(body)).toMatchObject({ level: "B1", draft: true });
+    expect(JSON.parse(body)).toMatchObject({ level: "B1", draft: false });
+  });
+
+  it("guarda onde a pessoa parou: aula ou história, a mais recente", async () => {
+    const rui = await t.newAccount("parou@example.test");
+    const lesson = "lesson.b1.u02.l01";
+    const resumeAt = async () =>
+      (await json<{ resumeAt: number }>(rui.send("GET", `/lessons/${lesson}`))).resumeAt;
+    expect(await today(rui)).toMatchObject({ resume: null });
+    expect(await resumeAt()).toBe(0);
+    for (const [id, optionId] of [
+      ["ex.b1.u02.l01.e01", "a"],
+      ["ex.b1.u02.l01.e02", "b"],
+    ]) {
+      const response = { kind: "choice", optionId };
+      const body = { exerciseId: id, response, retry: false };
+      expect((await rui.send("POST", "/attempts", body, key())).status).toBe(200);
+    }
+    expect((await today(rui)).resume).toMatchObject({
+      kind: "lesson",
+      lessonId: lesson,
+      answered: 2,
+    });
+    expect(await resumeAt()).toBe(2);
+    // Só abrir uma história não passa à frente; escrever nela, sim.
+    const view = await toWriting(rui);
+    expect((await today(rui)).resume?.kind).toBe("lesson");
+    const write = view.interactions.find((a) => a.kind === "write")?.id as string;
+    await play(rui, view, write, "I've been studying English since two years.");
+    expect((await today(rui)).resume).toMatchObject({ kind: "story", storyId: "demo-episode" });
   });
 
   it("primeiro a pista, depois a forma; repetir o envio não conta de novo", async () => {
@@ -206,9 +237,14 @@ it("o mapa cobre todas as ações e não mostra segredo antes da hora", async ()
   expect(validateCampaign(campaign()).problems).toEqual([]);
 });
 
-it("rascunho não aparece fora do ambiente de teste", async () => {
-  const { loadContent } = await import("@praticy/content");
-  expect(loadContent({ drafts: false })).toEqual({ lessons: [], campaigns: [], placement: [] });
+it("o conteúdo da v1 está liberado, e aula com exercício não liberado conta como rascunho", async () => {
+  const { isDraftLesson, loadContent } = await import("@praticy/content");
+  const { lessons, campaigns, placement } = loadContent({ drafts: false });
+  expect([lessons.length, campaigns.length, placement.length]).toEqual([13, 4, 3]);
+  const [lesson] = lessons as [(typeof lessons)[number]];
+  const [first, ...rest] = lesson.exercises;
+  const pending = { ...first, status: "ai_reviewed" } as (typeof lesson.exercises)[number];
+  expect(isDraftLesson({ ...lesson, exercises: [pending, ...rest] })).toBe(true);
 });
 
 it("toda opção da história pode ser percorrida", () => {

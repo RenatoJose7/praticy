@@ -4,10 +4,11 @@ export const NEWS_ICONS = {
   target:
     "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z",
   flag: "M5 21V4M5 4.5h13l-3 4.5 3 4.5H5",
+  pencil: "M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19 4 20ZM14 6.5l3.5 3.5",
   shirt: "M8.5 4 3.5 7l2 4L8 10v10h8V10l2.5 1 2-4-5-3a3.5 3.5 0 0 1-7 0Z",
 };
 
-/** Da mais nova para a mais antiga. A tela Hoje mostra as três primeiras. */
+/** Novidades primeiro; avisar erro fica sempre entre as visíveis. A tela Hoje mostra as três primeiras. */
 export const NEWS: {
   title: string;
   text: string;
@@ -16,6 +17,24 @@ export const NEWS: {
   /** Só aparece com o teste de nível publicado e sem o convite na tela. */
   needsPlacement?: boolean;
 }[] = [
+  {
+    title: "Correção por IA",
+    text: "Agora para todos. O que você escreve vai para a OpenAI, sem seu nome.",
+    href: "/conta",
+    icon: "pencil",
+  },
+  {
+    title: "Roupas por XP",
+    text: "Aulas e histórias agora liberam roupas para o mascote.",
+    href: "/guarda-roupa",
+    icon: "shirt",
+  },
+  {
+    title: "Avise um erro",
+    text: "Algo quebrou? Conte o que houve e mande um print.",
+    href: "/avisar",
+    icon: "flag",
+  },
   {
     title: "Tutorial",
     text: "Cinco passos rápidos para conhecer o Praticy.",
@@ -28,17 +47,5 @@ export const NEWS: {
     href: "/nivel",
     icon: "target",
     needsPlacement: true,
-  },
-  {
-    title: "Avise um erro",
-    text: "Algo quebrou? Conte o que houve e mande um print.",
-    href: "/avisar",
-    icon: "flag",
-  },
-  {
-    title: "Guarda-roupa",
-    text: "O mascote ganhou nove roupas, de chef a astronauta.",
-    href: "/conta",
-    icon: "shirt",
   },
 ];

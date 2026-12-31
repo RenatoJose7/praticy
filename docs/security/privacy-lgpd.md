@@ -38,7 +38,7 @@ Pode aparecer **dado sensível por acidente** (saúde, religião) em textos livr
 |---|---|---|
 | Supabase | Conta e aprendizagem | São Paulo (verificar suboperadores) |
 | Cloudflare | Tráfego e arquivos | Global |
-| OpenAI (em uso, só na conta do administrador) | Texto sem identificador; adendo de dados ainda **não conferido** | Fora do Brasil |
+| OpenAI (em uso, em todas as contas desde C-44) | Texto sem identificador; adendo de dados ainda **não conferido** | Fora do Brasil |
 | Google (Gemini pago) | Texto sem identificador | Fora do Brasil |
 | Resend | E-mail | Fora do Brasil |
 | Sentry | Erros técnicos, sem texto do aluno | Fora do Brasil |
@@ -90,7 +90,7 @@ Consequências:
 
 **Situação:** nada foi publicado ainda. O cadastro está previsto como público (C-18), e a consulta sobre este ponto está em P-09.
 
-Redução de dano adotada: IA só na conta do administrador (T-18), terror leve (T-19), poucos dados coletados e chave para fechar o cadastro.
+Redução de dano adotada: IA só corrige textos, sem conversa livre, e com limite por pessoa (T-77); terror leve (T-19), poucos dados coletados e chave para fechar o cadastro.
 
 ## 6. Pequeno porte
 

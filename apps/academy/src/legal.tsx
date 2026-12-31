@@ -72,7 +72,7 @@ const privacy = [
   ],
   [
     "Fornecedores e outros países",
-    "A Cloudflare entrega o site e processa o tráfego. O Supabase mantém o banco de dados e a autenticação. O Resend entrega e-mails de acesso. O Google participa se você escolher essa forma de entrada. No beta, somente a conta do administrador pode enviar textos para correção pela OpenAI. Alguns fornecedores podem tratar dados fora do Brasil. As garantias para essas transferências ainda estão em revisão.",
+    "A Cloudflare entrega o site e processa o tráfego. O Supabase mantém o banco de dados e a autenticação. O Resend entrega e-mails de acesso. O Google participa se você escolher essa forma de entrada. Quando você escreve em uma aula ou história, o texto pode ir para a OpenAI, que devolve uma correção. Vai só o texto e o enunciado, sem seu nome, e-mail ou identificador. E-mails, telefones e CPFs reconhecidos são removidos antes, mas a remoção pode falhar: evite escrever dados pessoais nas respostas. Alguns fornecedores podem tratar dados fora do Brasil. As garantias para essas transferências ainda estão em revisão.",
   ],
   [
     "Por quanto tempo",

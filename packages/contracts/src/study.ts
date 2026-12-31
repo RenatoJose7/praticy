@@ -15,6 +15,8 @@ export type PublicLesson = {
   level: string;
   goalPt: string;
   draft: boolean;
+  /** Primeiro exercício sem resposta, se a aula parou no meio; senão, 0. */
+  resumeAt: number;
   intro: { titlePt: string; bodyPt: string; examples: { en: string; pt: string }[] }[];
   exercises: PublicExercise[];
 };
@@ -37,10 +39,15 @@ export type CourseLesson = {
   answered: number;
   total: number;
 };
+/** O que ficou no meio, se houver: o mais recente entre aula e história. */
+export type Resume =
+  | { kind: "lesson"; lessonId: string; title: string; answered: number; total: number }
+  | { kind: "story"; storyId: string; title: string };
 export type LookedUpWord = { term: string; pt: string };
 export type StudyPlan = {
   /** O que fazer, do mais importante para o menos. */
   blocks: StudyBlock[];
+  resume: Resume | null;
   completed: number;
   lessons: CourseLesson[];
   /** Momentos de estudo dos últimos dias. O dia depende do fuso, que só o aparelho sabe. */

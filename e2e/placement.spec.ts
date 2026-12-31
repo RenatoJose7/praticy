@@ -49,7 +49,7 @@ test("pula o teste, e o convite não volta", async ({ page, site }, info) => {
   await expect(page.getByRole("heading", { name: "Hoje" })).toBeVisible();
   await expect(page.getByRole("status")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Por onde você começa?" })).toHaveCount(0);
-  await page.getByRole("link", { name: "Conta" }).click();
+  await page.getByRole("link", { name: "Conta", exact: true }).click();
   await page.getByRole("link", { name: "Ver meu nível" }).click();
   await expect(page.getByRole("button", { name: "Começar o teste" })).toBeVisible();
 });

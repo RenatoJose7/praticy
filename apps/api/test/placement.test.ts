@@ -30,7 +30,9 @@ const send = (who: Person, blocks: object[], key = crypto.randomUUID()) =>
 
 it("sobe para o B1, guarda o resultado e muda a ordem das aulas", async () => {
   const ana = await t.newAccount("ana@example.test");
-  expect(await today(ana)).toMatchObject({ placement: "pending", blocks: [{ level: "A1" }, {}] });
+  const before = await today(ana);
+  expect(before).toMatchObject({ placement: "pending" });
+  expect(before.blocks[0]?.level).toBe("A1");
   const state = await json<PlacementState>(ana.send("GET", "/placement"));
   expect(state).toMatchObject({ first: { level: "A2" }, result: null });
 
@@ -54,6 +56,8 @@ it("sobe para o B1, guarda o resultado e muda a ordem das aulas", async () => {
   const plan = await today(ana);
   expect(plan).toMatchObject({ placement: "done", start: "B1", wordCount: 0 });
   expect(plan.blocks[0]).toMatchObject({ level: "B1", kind: "lesson" });
+  // O convite para começar aparece em uma aula só, e não em todas as do nível.
+  expect(plan.blocks.filter((b) => b.reasonPt?.includes("começar por aqui"))).toHaveLength(1);
   expect(plan.completed).toBe(0);
 });
 

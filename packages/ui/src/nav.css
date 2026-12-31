@@ -1,0 +1,105 @@
+/* Menu: cada ícone tem um gesto próprio, ao passar o mouse, no foco e uma vez na tela atual. */
+@layer components {
+  .nav-icon {
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nav-icon .fill {
+    fill: var(--surface);
+  }
+  a[aria-current="page"] .nav-icon .fill {
+    fill: var(--sun);
+    stroke: var(--sun-ink);
+  }
+  a[aria-current="page"] .nav-icon {
+    stroke: var(--sun-ink);
+  }
+  .nav-icon .move {
+    transform-box: view-box;
+  }
+  .nav-page {
+    transform-origin: 12px 12px;
+  }
+  .nav-lantern {
+    transform-origin: 12px 3px;
+  }
+  .nav-shirt {
+    transform-origin: 12px 3px;
+  }
+  .nav-needle {
+    transform-origin: 12px 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:is(:hover, :focus-visible, [aria-current="page"]) .nav-page {
+    animation: nav-page 0.7s ease-in-out;
+  }
+  a:is(:hover, :focus-visible, [aria-current="page"]) :is(.nav-lantern, .nav-shirt) {
+    animation: nav-swing 0.9s ease-in-out;
+  }
+  a:is(:hover, :focus-visible, [aria-current="page"]) .nav-needle {
+    animation: nav-needle 0.9s ease-in-out;
+  }
+  /* Quem já está na tela também responde ao mouse: outro nome reinicia o gesto. */
+  a[aria-current="page"]:hover .nav-page {
+    animation-name: nav-page-again;
+  }
+  a[aria-current="page"]:hover :is(.nav-lantern, .nav-shirt) {
+    animation-name: nav-swing-again;
+  }
+  a[aria-current="page"]:hover .nav-needle {
+    animation-name: nav-needle-again;
+  }
+}
+@keyframes nav-page {
+  50% {
+    transform: scaleX(-1);
+  }
+}
+@keyframes nav-page-again {
+  50% {
+    transform: scaleX(-1);
+  }
+}
+@keyframes nav-swing {
+  20% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes nav-swing-again {
+  20% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes nav-needle {
+  35% {
+    transform: rotate(-75deg);
+  }
+  70% {
+    transform: rotate(20deg);
+  }
+}
+@keyframes nav-needle-again {
+  35% {
+    transform: rotate(-75deg);
+  }
+  70% {
+    transform: rotate(20deg);
+  }
+}

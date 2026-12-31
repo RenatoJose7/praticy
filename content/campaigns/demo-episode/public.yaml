@@ -1,7 +1,7 @@
 # Episódio-teste. Não pertence a nenhuma campanha.
 id: demo-episode
 version: 0.1.0
-status: draft
+status: pilot
 title: "The Late Desk"
 premise_pt: "Primeira noite no turno da recepção de um prédio quase vazio. Alguém deixou uma caixa sem nome debaixo do balcão."
 genres: [cotidiano, mistério]

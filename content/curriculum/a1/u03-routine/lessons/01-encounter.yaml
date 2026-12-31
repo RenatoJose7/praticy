@@ -1,0 +1,181 @@
+id: lesson.a1.u03.l01
+unit: A1-03
+title: "My day"
+goal_pt: "Contar seu dia e combinar um horário."
+minutes: 10
+components: [grammar.present-simple, grammar.frequency-adverbs, lexis.time]
+intro:
+  - title_pt: "O que você faz sempre"
+    body_pt: "Para rotina, use o verbo simples. Com he e she, o verbo ganha s."
+    examples:
+      - { en: "I start work at nine.", pt: "Eu começo a trabalhar às nove." }
+      - { en: "She starts work at eight.", pt: "Ela começa a trabalhar às oito." }
+  - title_pt: "Perguntar e negar"
+    body_pt: "Use do com I, you, we e they. Use does com he e she. Aí o verbo perde o s."
+    examples:
+      - { en: "Do you work on Fridays?", pt: "Você trabalha às sextas?" }
+      - { en: "He doesn't eat breakfast.", pt: "Ele não toma café da manhã." }
+  - title_pt: "Com que frequência"
+    body_pt: "Always, usually, sometimes e never vêm antes do verbo, mas depois de am, is e are."
+    examples:
+      - { en: "I usually finish at six.", pt: "Eu geralmente termino às seis." }
+      - { en: "I never drink coffee at night.", pt: "Eu nunca tomo café à noite." }
+exercises:
+  - id: ex.a1.u03.l01.e01
+    type: choice
+    objective: obj.a1.times
+    components: [lexis.time]
+    strength: recognition
+    prompt_en: "The bus is at half past seven."
+    support_pt: "Que horas o ônibus passa?"
+    options:
+      - { id: a, text: "6h30" }
+      - { id: b, text: "7h30" }
+      - { id: c, text: "7h15" }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Half quer dizer metade. Metade de quê?"
+    explain_pt: "Half past seven é sete e meia."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u03.l01.e02
+    type: choice
+    objective: obj.a1.routine
+    components: [grammar.present-simple]
+    strength: recognition
+    prompt_en: "My sister ___ in a hospital."
+    support_pt: "Escolha a palavra que falta."
+    options:
+      - { id: a, text: "work" }
+      - { id: b, text: "working" }
+      - { id: c, text: "works" }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "É she, uma pessoa só."
+    explain_pt: "Com he, she e it, o verbo ganha s: She works."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u03.l01.e03
+    type: free_text
+    objective: obj.a1.ask-habits
+    components: [grammar.present-simple]
+    strength: guided
+    prompt_en: "What time ___ you get up?"
+    support_pt: "Escreva só a palavra que falta: a que horas você costuma levantar?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "do"
+        - "What time do you get up?"
+    hint_pt: "É a palavra de pergunta para you."
+    explain_pt: "What time do you get up? Com he ou she, seria does."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u03.l01.e04
+    type: choice
+    objective: obj.a1.routine
+    components: [grammar.frequency-adverbs]
+    strength: recognition
+    prompt_en: "Choose the correct sentence."
+    support_pt: "Você quer dizer que geralmente janta às oito."
+    options:
+      - { id: a, text: "I have usually dinner at eight." }
+      - { id: b, text: "I usually have dinner at eight." }
+      - { id: c, text: "Usually I dinner at eight." }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Usually vem antes do verbo."
+    explain_pt: "I usually have dinner at eight. O verbo é have dinner."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u03.l01.e05
+    type: free_text
+    objective: obj.a1.routine
+    components: [grammar.present-simple]
+    strength: guided
+    prompt_en: "He doesn't ___ on Sundays."
+    support_pt: "Escreva só a palavra que falta: ele não trabalha aos domingos."
+    grading:
+      mode: accepted_list
+      accept:
+        - "work"
+        - "He doesn't work on Sundays."
+    hint_pt: "Depois de doesn't, o verbo fica simples."
+    explain_pt: "He doesn't work on Sundays. O s já está em does."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u03.l01.e06
+    type: free_text
+    objective: obj.a1.ask-habits
+    components: [grammar.present-simple]
+    strength: guided
+    prompt_en: "she / does / live / where / ?"
+    support_pt: "Monte a pergunta: onde ela mora?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "Where does she live?"
+    hint_pt: "A ordem é: palavra de pergunta, does, pessoa, verbo."
+    explain_pt: "Where does she live? O verbo fica sem s."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u03.l01.e07
+    type: free_text
+    objective: obj.a1.routine
+    components: [grammar.present-simple, lexis.time]
+    strength: free
+    prompt_en: "What do you do on a normal day?"
+    support_pt: "Conte seu dia em 3 a 5 frases. Use pelo menos dois horários."
+    grading:
+      mode: rubric
+      accept:
+        - "I get up at seven. I start work at nine. I have lunch at one. I usually finish at six."
+    hint_pt: "Comece com I get up at…"
+    explain_pt: "Rotina usa o verbo simples, e a hora vem com at."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u03.l01.t01
+    type: free_text
+    objective: obj.a1.routine
+    components: [grammar.present-simple, grammar.frequency-adverbs]
+    strength: transfer
+    prompt_en: "LEO · gets up at 5:00 · starts work at 6:00 · never has lunch at home"
+    support_pt: "Compare a rotina do Leo com a sua, em 2 ou 3 frases."
+    grading:
+      mode: rubric
+      accept:
+        - "Leo gets up at five, but I get up at seven. He never has lunch at home. I usually have lunch at home."
+    hint_pt: "Use but para mostrar a diferença."
+    explain_pt: "Leo é he: gets, starts, has. Para você, o verbo fica sem s."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

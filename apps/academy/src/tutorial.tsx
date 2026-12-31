@@ -26,7 +26,7 @@ const STEPS: { pose: Pose; title: (name: string) => string; text: string }[] = [
   {
     pose: "mug",
     title: () => "Deixe do seu jeito",
-    text: "Na Conta, você muda o tempo por dia, as correções e até a minha roupa. Este tutorial também fica lá.",
+    text: "Aula e história dão XP, e o XP libera roupas para mim. Na Conta, você muda o tempo por dia e revê este tutorial.",
   },
 ];
 

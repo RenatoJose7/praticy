@@ -1,18 +1,23 @@
 import { Loading, Skeleton } from "@praticy/ui";
+import { SLIDE, TRACK } from "./carousel.tsx";
 
 export function CatalogSkeleton() {
   return (
-    <Loading
-      label="Carregando as histórias"
-      className="overflow-hidden rounded-panel border-2 border-line"
-    >
-      <Skeleton className="aspect-2/1 rounded-none!" />
-      <div className="grid gap-4 p-5 sm:p-7">
-        <Skeleton className="h-8 w-1/2" />
-        <Skeleton className="h-5" />
-        <Skeleton className="h-5 w-4/5" />
-        <Skeleton className="h-12 w-32" />
-      </div>
+    <Loading label="Carregando as histórias" className={`${TRACK} overflow-hidden`}>
+      {["a", "b"].map((key) => (
+        <div
+          key={key}
+          className={`${SLIDE} overflow-hidden rounded-panel border-2 border-line bg-surface`}
+        >
+          <Skeleton className="aspect-2/1 rounded-none!" />
+          <div className="grid gap-4 p-5">
+            <Skeleton className="h-8 w-1/2" />
+            <Skeleton className="h-5" />
+            <Skeleton className="h-5 w-4/5" />
+            <Skeleton className="h-12 w-32" />
+          </div>
+        </div>
+      ))}
     </Loading>
   );
 }

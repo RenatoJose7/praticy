@@ -6,6 +6,8 @@
 
 Catálogo → Detalhe da campanha → Jogo → Caderno → Configurações.
 
+**Catálogo como está no código (31/12/2026, `catalog.tsx`, `carousel.tsx`, `filters.tsx`):** cartões lado a lado, em páginas que deslizam na horizontal: 4 no computador (a partir de 1280 px), 2 no tablet e 1 no celular, com a próxima aparecendo na beirada. Passa no dedo ou nas setas, que somem quando cabe tudo. Filtros de tema, nível (A1 a B1) e situação ficam sempre à vista, mesmo sem história em alguma opção (pedido do Renato); tema novo em uma história entra sozinho.
+
 O detalhe mostra premissa, duração, nível, gêneros e avisos genéricos. **Não mostra** número de finais descobertos, porcentagem de segredos nem nomes de capítulos futuros.
 
 ## 2. Camadas

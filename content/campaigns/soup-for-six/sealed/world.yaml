@@ -1,0 +1,267 @@
+# Situação "Soup for Six". Área lacrada.
+start: s10
+facts: [f1]
+decisive: [f1]
+vars:
+  deal: [none, good, cheap, ugly]
+  bread: [none, fresh, old]
+  tomato: [true, false]
+  cake: [false, true]
+speakers: { rita: Rita, bruno: Bruno, nina: Nina, pip: Pip }
+secrets:
+  - { text: "big sneeze", scenes: [s91] }
+  - { text: "lemon cake", scenes: [s40, s50, s60, s92] }
+  - { text: "nine o'clock", scenes: [s94] }
+
+scenes:
+  - id: s10
+    time: "12:00 p.m."
+    lines:
+      - { text: "It's noon at the street market. The market closes at one." }
+      - { text: "Tonight, six friends are coming to your house for soup." }
+      - { text: "You have a list and ten dollars. Only ten." }
+      - { speaker: rita, text: "Carrots! Onions! Beautiful potatoes! My potatoes are famous!" }
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Read your list."
+        say:
+          - { text: "Carrots, onions, potatoes, tomatoes. And bread." }
+          - { facts: [f1], text: "At the bottom, in small letters: No tomatoes for Nina!" }
+      - id: a2
+        kind: examine
+        label: "Look at your phone."
+        say:
+          - { speaker: nina, facts: [f1], text: "See you at seven! No tomatoes for me, please." }
+          - { speaker: nina, facts: [f1], text: "Tomatoes make me sneeze. A lot." }
+      - id: a3
+        kind: choice
+        label: "Why are your potatoes famous?"
+        say:
+          - { speaker: rita, text: "Because I say it every day. Very loud!" }
+      - { id: a4, kind: choice, label: "Hello! I need vegetables for soup.", goto: s20 }
+
+  - id: s20
+    time: "12:15 p.m."
+    lines:
+      - { speaker: rita, text: "Soup! I love soup. How many people?" }
+      - { text: "You answer: Seven! Six friends and me." }
+      - { speaker: rita, text: "Look. This is the good box. It's seven dollars." }
+      - { speaker: rita, text: "This is the ugly box. It's four dollars." }
+      - { text: "In the ugly box, a carrot has two legs." }
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Look at your phone."
+        say:
+          - { speaker: nina, facts: [f1], text: "Remember, no tomatoes for me! Thank you!" }
+      - id: a2
+        kind: choice
+        label: "No tomatoes, please. My friend can't eat them."
+        when: { all: [{ exposed: f1 }, { eq: [tomato, true] }] }
+        effects: [{ set: [tomato, false] }]
+        say:
+          - { speaker: rita, text: "No problem. No tomatoes in your box." }
+          - { speaker: rita, text: "Here's a little pumpkin. Same price. She's shy." }
+      - { id: a3, kind: choice, label: "The good box, please.", effects: [{ set: [deal, good] }], goto: s30 }
+      - { id: a4, kind: choice, label: "The ugly box, please.", effects: [{ set: [deal, ugly] }], goto: s30 }
+      - id: a5
+        kind: write
+        label: "Ask for a better price for the good box."
+        hint_pt: "Peça com educação um preço melhor e diga que você não tem muito dinheiro."
+        effects: [{ set: [deal, cheap] }]
+        goto: s25
+      - { id: a6, kind: choice, label: "Make big sad eyes at the good box.", effects: [{ set: [deal, cheap] }], goto: s25 }
+
+  - id: s25
+    lines:
+      - { text: "Rita looks at you. She looks and looks." }
+      - { speaker: rita, text: "Oh, OK, OK. Six dollars for the good box." }
+      - { speaker: rita, text: "But don't tell the others. I'm a very serious woman." }
+    interactions:
+      - id: a1
+        kind: choice
+        label: "No tomatoes, please. My friend can't eat them."
+        when: { all: [{ exposed: f1 }, { eq: [tomato, true] }] }
+        effects: [{ set: [tomato, false] }]
+        say:
+          - { speaker: rita, text: "No tomatoes? Here's a little pumpkin. Same price." }
+      - { id: a2, kind: choice, label: "Thank you, Rita! Here's six dollars.", goto: s30 }
+
+  - id: s30
+    time: "12:35 p.m."
+    lines:
+      - { text: "You have a big box now. Next stop: bread." }
+      - { speaker: bruno, text: "Good afternoon. Today's bread is four dollars." }
+      - { speaker: bruno, text: "Yesterday's bread is two. He is old, but he is good." }
+      - { speaker: bruno, text: "His name is Antonio. Please be nice to him." }
+    interactions:
+      - id: a1
+        kind: choice
+        label: "Does all your bread have a name?"
+        say:
+          - { speaker: bruno, text: "Only the old bread. The new bread is too young." }
+      - id: a2
+        kind: examine
+        label: "Count your money."
+        when: { eq: [deal, good] }
+        say:
+          - { text: "You have three dollars. Today's bread is four." }
+      - id: a3
+        kind: examine
+        label: "Count your money."
+        when: { eq: [deal, cheap] }
+        say:
+          - { text: "You have four dollars." }
+      - id: a4
+        kind: examine
+        label: "Count your money."
+        when: { eq: [deal, ugly] }
+        say:
+          - { text: "You have six dollars." }
+      - id: a5
+        kind: choice
+        label: "Today's bread, please."
+        when: { any: [{ eq: [deal, cheap] }, { eq: [deal, ugly] }] }
+        effects: [{ set: [bread, fresh] }]
+        goto: s40
+      - { id: a6, kind: choice, label: "I would like Antonio, please.", effects: [{ set: [bread, old] }], goto: s40 }
+
+  - id: s40
+    time: "12:50 p.m."
+    lines:
+      - { text: "Bruno puts the bread in a bag and says goodbye to it." }
+      - { text: "It's almost one. Near the exit, there is a cake table." }
+      - { text: "A sign says: LEMON CAKE, three dollars." }
+      - { text: "Your phone rings. It's Pip." }
+      - { speaker: pip, text: "Hi! I'm bringing something tonight. It's not food!" }
+    interactions:
+      - id: a1
+        kind: choice
+        label: "Pip, what is it?"
+        say:
+          - { speaker: pip, text: "It's very big and very loud. Bye!" }
+      - id: a2
+        kind: choice
+        label: "Buy the lemon cake."
+        when: { all: [{ eq: [deal, ugly] }, { eq: [bread, old] }, { eq: [cake, false] }] }
+        effects: [{ set: [cake, true] }]
+        say:
+          - { text: "Three dollars for the cake. You have one dollar now." }
+          - { text: "The cake is small, but it smells like summer." }
+      - { id: a3, kind: choice, label: "Go home and make the soup.", goto: s50 }
+
+  - id: s50
+    time: "6:00 p.m."
+    lines:
+      - { text: "You are in your kitchen. The big pot is ready." }
+      - { text: "You wash, you cut, and you cry a little. Onions!" }
+      - { text: "Your friends arrive in one hour." }
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Look at your ugly vegetables."
+        when: { eq: [deal, ugly] }
+        say:
+          - { text: "The carrot with two legs looks funny. It tastes good." }
+      - id: a2
+        kind: examine
+        label: "Look at your good vegetables."
+        when: { not: { eq: [deal, ugly] } }
+        say:
+          - { text: "They are fat and shiny. Rita was right." }
+      - id: a3
+        kind: examine
+        label: "Touch the bread."
+        when: { eq: [bread, old] }
+        say:
+          - { text: "Antonio is very hard. You make hot toast with him." }
+          - { text: "Sorry, Antonio. You smell great." }
+      - id: a4
+        kind: examine
+        label: "Smell the bread."
+        when: { eq: [bread, fresh] }
+        say:
+          - { text: "Mmm. You eat one piece. Then one more." }
+      - id: a5
+        kind: write
+        label: "Send your friends a message about dinner."
+        hint_pt: "Diga aos amigos que a sopa está quase pronta e a que horas você espera por eles."
+        goto: s60
+      - { id: a6, kind: choice, label: "Put the bowls on the table.", goto: s60 }
+      - { id: a7, kind: choice, label: "Stop cooking. Friends can cut vegetables too!", goto: s94 }
+
+  - id: s60
+    time: "7:00 p.m."
+    lines:
+      - { text: "Ding dong! Six friends come in. They are all talking." }
+      - { speaker: pip, text: "Look! I have a drum! A really big drum!" }
+      - { speaker: nina, text: "Mmm, it smells good. I'm so hungry!" }
+    interactions:
+      - id: a1
+        kind: choice
+        label: "Why a drum, Pip?"
+        say:
+          - { speaker: pip, text: "Why not? Soup is quiet. Somebody needs to help it." }
+      - { id: a2, kind: choice, label: "Sit down, everyone. Soup time!", when: { eq: [tomato, true] }, goto: s91 }
+      - id: a3
+        kind: choice
+        label: "Sit down, everyone. Soup time!"
+        when: { all: [{ eq: [tomato, false] }, { eq: [cake, true] }] }
+        goto: s92
+      - id: a4
+        kind: choice
+        label: "Sit down, everyone. Soup time!"
+        when: { all: [{ eq: [tomato, false] }, { eq: [cake, false] }] }
+        goto: s93
+
+  - id: s91
+    time: "7:15 p.m."
+    ending: true
+    lines:
+      - { text: "Nina eats a little soup. Then her nose moves." }
+      - { speaker: nina, text: "Is there tomato in this... AH... AH..." }
+      - { text: "It is a big sneeze. The napkins fly. Pip hits the drum." }
+      - { speaker: nina, text: "It's OK! I can eat bread. A lot of bread." }
+      - { text: "The others love the soup. Nina loves it from far away." }
+
+  - id: s92
+    time: "9:00 p.m."
+    ending: true
+    lines:
+      - { text: "The pot is empty. Nina has three bowls, and no sneezes." }
+      - { text: "Then you bring the lemon cake to the table. Everyone is quiet." }
+      - { text: "It's small, so you cut seven very thin slices." }
+      - { speaker: nina, text: "This is the best dinner of the year." }
+      - { text: "Pip plays the drum for the cake. The neighbors are not happy." }
+
+  - id: s93
+    time: "9:00 p.m."
+    ending: true
+    lines:
+      - { text: "The pot is empty. Nina has three bowls, and no sneezes." }
+      - { speaker: nina, text: "No tomatoes! You're a good friend." }
+      - { speaker: pip, text: "Is there cake? No? Then it's music time!" }
+      - { text: "Everyone dances around the table. Even the soup spoons move." }
+
+  - id: s94
+    time: "9:30 p.m."
+    ending: true
+    lines:
+      - { text: "Six friends arrive at seven. Now they are all in your small kitchen." }
+      - { text: "It is a big mess. There are carrots on the floor and onion tears everywhere." }
+      - { speaker: nina, text: "I'm cutting! Don't talk to me! I'm very serious!" }
+      - { text: "At nine o'clock, there is still no soup. Everyone eats bread." }
+      - { text: "Nobody wants to go home. Pip plays a very big drum." }
+
+glossary:
+  - { id: g1, forms: [street market], pt: "feira de rua", en: "a market outside, on a street" }
+  - { id: g2, forms: [At the bottom], pt: "no fim (da folha)", en: "in the lowest part" }
+  - { id: g4, forms: [How many people], pt: "quantas pessoas", en: "a question about the number of people" }
+  - { id: g5, forms: [No problem], pt: "sem problema", en: "that's OK" }
+  - { id: g8, forms: [Next stop], pt: "próxima parada", en: "the next place to go" }
+  - { id: g9, forms: [from far away], pt: "de bem longe", en: "not near" }
+  - { id: g10, forms: [Even the], pt: "até os, até as", en: "also the, surprisingly" }
+  - { id: g11, forms: [go home], pt: "ir para casa", en: "return to your house" }
+  - { id: g12, forms: [a lot of], pt: "muito, um monte de", en: "a large amount of" }
+  - { id: g13, forms: [A lot], pt: "muito", en: "very much" }

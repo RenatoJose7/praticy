@@ -1,6 +1,6 @@
 # Tradução de cada palavra solta das histórias. Expressões inteiras ficam no glossário
 # de cada história e têm prioridade. `content:check` recusa história com palavra fora daqui.
-names: [priya]
+names: [priya, duarte, hale, antonio, lima, nico, "nico's"]
 words:
   a: um, uma
   about: sobre; cerca de
@@ -9,47 +9,75 @@ words:
   after: depois (de)
   again: de novo
   ago: atrás (no tempo)
+  ah: ah
   all: todo, tudo
   along: ao longo de; junto
   already: já
+  also: também
   an: um, uma
   and: e
   angry: bravo, com raiva
+  answers: "responde; respostas"
   any: algum, qualquer; nenhum (na negação)
   anybody: alguém; ninguém (na negação)
   anyone: alguém; ninguém (na negação)
   anything: algo; nada (na negação)
+  apple: maçã
+  apples: maçãs
   are: são, estão (verbo be)
   arm: braço
   arms: braços
+  around: "em volta (de)"
   arrive: chegar
   as: como, tão
   at: em, a (lugar ou hora)
   away: embora; longe
   back: de volta; costas
   badge: crachá
+  bag: mala, sacola
+  bags: malas, sacolas
   be: ser, estar
+  beak: bico
+  beautiful: bonito, lindo
+  because: porque
   been: sido, estado (particípio de be)
   before: antes (de)
   behind: atrás (de)
   belongs: pertence
+  best: melhor, o melhor
   big: grande
+  birthday: aniversário
   book: livro
   both: ambos, os dois
+  bowls: tigelas
   box: caixa
+  bread: pão
+  breads: pães
   break: quebrar
+  breakfast: café da manhã
+  bring: trazer
+  bringing: trazendo
   brown: marrom
   building: prédio
   but: mas
   button: botão
+  buy: comprar
   by: por, perto de
+  bye: tchau
   cake: bolo
+  call: ligar, telefonar
   can: poder, conseguir
   can't: não pode, não consegue
   card: cartão
+  cards: cartões
+  carrot: cenoura
+  carrots: cenouras
+  cars: carros
   cart: carrinho
   ceiling: teto
   check: verificar
+  chicken: galinha, frango
+  children: crianças
   clean: limpo; limpar
   cleaning: limpeza; limpando
   cleans: limpa (verbo)
@@ -57,31 +85,53 @@ words:
   close: fechar; perto
   closed: fechado; fechou
   closes: fecha
+  cluck: "cocó (som de galinha)"
   coat: casaco
   coffee: café
   come: vir
   comes: vem
   companies: empresas
   company: empresa
+  cookies: biscoitos
+  cooking: cozinhando
+  costume: fantasia
   could: podia, poderia
   couldn't: não conseguia, não podia
+  count: contar
   course: "“of course” = claro; sozinho, curso"
+  cry: chorar
+  cut: "cortar; corte"
+  cutting: cortando
+  dance: dançar
+  dances: dança
+  dancing: dançando
   days: dias
   desk: balcão, mesa de trabalho
   desks: mesas de trabalho
   did: fez; marca pergunta no passado
   didn't: não (no passado)
+  ding: "dim (som de campainha)"
+  dinner: jantar
   disappears: desaparece
   do: fazer; marca pergunta no presente
   does: faz; marca pergunta com he, she, it
   doesn't: não (presente, com he, she, it)
   doing: fazendo
+  dollar: dólar
+  dollars: dólares
   don't: não (presente)
+  dong: "dom (som de campainha)"
   doors: portas
   down: para baixo
   dozen: dúzia
+  draw: desenhar
   drawn: desenhado (particípio de draw)
+  driver: motorista
+  drum: tambor
   easy: fácil
+  eat: comer
+  eating: comendo
+  eats: come
   eight: oito
   empty: vazio
   even: até, mesmo
@@ -89,28 +139,45 @@ words:
   everyone: todos, todo mundo
   everything: tudo
   excuse: desculpa, pretexto
+  exit: saída
   expect: esperar, imaginar que vá acontecer
   explain: explicar
+  eyes: olhos
   face: rosto
+  family: família
+  famous: famoso
+  fast: rápido
+  fat: gordo
   favour: favor
   feels: sente; parece
   few: poucos; “a few” = alguns
+  fifty: cinquenta
   figure: número, figura
   finds: encontra
+  fine: "bom; tudo bem"
+  fingers: dedos
   finish: terminar
   finishes: termina
   first: primeiro
   five: cinco
   floor: andar; chão
+  fly: voam, voar
+  food: comida
   for: por, para; durante
+  free: "de graça; livre"
   friday: sexta-feira
+  friend: amigo, amiga
+  friends: amigos
   from: de (origem), a partir de
+  full: cheio
   funny: engraçado; curioso
+  garden: jardim
   get: conseguir, ficar, chegar
   gets: consegue, fica, chega
   getting: ficando
   give: dar
   given: dado (particípio de give)
+  gives: dá
   glasses: óculos
   go: ir
   goes: vai
@@ -119,25 +186,36 @@ words:
   goodness: bondade; “thank goodness” = ainda bem
   got: conseguiu, pegou (passado de get)
   grabs: pega depressa
+  grandpa: vovô
+  ground: chão
   hand: mão
   happened: aconteceu
   happens: acontece
+  hard: "duro; difícil"
   has: tem; auxiliar com he, she, it
   have: ter; auxiliar de tempo composto
   haven't: não (com particípio)
   he: ele
   hear: ouvir
+  heavy: pesado
   help: ajudar
   helped: ajudou
   her: dela; ela
   here: aqui
+  hers: dela
   hi: oi
   him: ele, a ele
   his: dele
+  hits: bate em
   hm: hum
   holds: segura
   home: casa, lar
+  honk: buzinar
+  hot: quente
+  hours: horas
+  house: casa
   how: como; quão
+  hungry: com fome
   hurries: se apressa
   i: eu
   i'll: eu vou (I will)
@@ -160,6 +238,7 @@ words:
   keep: manter, guardar
   keeping: mantendo, guardando
   key: chave
+  kitchen: cozinha
   knew: sabia, conhecia (passado de know)
   know: saber, conhecer
   label: etiqueta
@@ -172,6 +251,9 @@ words:
   leave: sair, deixar
   leaves: sai, deixa
   left: saiu, deixou (passado de leave); esquerda
+  legs: pernas
+  lemon: limão
+  let's: vamos
   lifesaver: salva-vidas
   lift: elevador (inglês britânico)
   light: luz; leve
@@ -188,41 +270,62 @@ words:
   looked: olhou; pareceu
   looking: olhando; “looking for” = procurando
   looks: olha; parece
+  loud: "alto (som)"
+  love: amar, adorar
   lovely: adorável
+  loves: ama, adora
+  lunch: almoço
+  make: fazer
   man: homem
   march: março
+  market: feira, mercado
   maybe: talvez
   me: me, mim
+  means: quer dizer
+  mess: bagunça
+  messages: mensagens
   met: conheceu, encontrou (particípio de meet)
   midnight: meia-noite
   mine: meu, minha (sozinho)
   minute: minuto
   minutes: minutos
   miss: perder; sentir falta
+  mistake: erro, engano
+  mmm: "hum (que delícia)"
   moment: momento
   mondays: segundas-feiras
+  money: dinheiro
   months: meses
   more: mais
   morning: manhã
   most: a maioria; o mais
   mouth: boca
+  move: mexer, se mexer
   moved: mudou-se; moveu
+  moves: se mexe
   much: muito
   music: música
   must: dever (certeza ou obrigação)
   my: meu, minha
   name: nome
   name's: nome é (name is)
+  napkins: guardanapos
   near: perto (de)
   need: precisar
+  needs: precisa
+  neighbors: vizinhos
+  neighbours: vizinhos
   never: nunca
   new: novo
   next: próximo; “next to” = ao lado de
   night: noite
   nights: noites
+  names: nomes
+  nine: nove
   "no": não; nenhum
   nobody: ninguém
   normal: normal
+  nose: nariz
   not: não
   note: bilhete
   nothing: nada
@@ -234,14 +337,20 @@ words:
   "off": fora, desligado
   offices: escritórios
   oh: ah
+  ok: certo, tudo bem
   old: velho, antigo
   older: mais velho
   "on": em, sobre; ligado
   once: uma vez; assim que
   one: um; aquele
+  ones: "(os) que; uns"
+  onion: cebola
+  onions: cebolas
   open: abrir; aberto
   opens: abre
+  orange: laranja
   other: outro
+  others: os outros
   out: fora, para fora
   own: próprio
   page: página
@@ -252,16 +361,23 @@ words:
   person: pessoa
   personal: pessoal
   photos: fotos
+  piece: pedaço
   plain: simples, liso
   planned: planejado; planejou
   planning: planejando
   plants: plantas
+  plays: "toca; brinca"
   please: por favor
+  pot: panela
+  potatoes: batatas
   present: presente
   presses: aperta
+  price: preço
   private: particular
   problem: problema
+  pumpkin: abóbora
   pushing: empurrando
+  put: colocar
   puts: põe, coloca
   quiet: silencioso
   quietly: em silêncio
@@ -270,12 +386,22 @@ words:
   read: ler; lido (particípio, pronúncia “red”)
   reading: leitura; lendo
   reads: lê
+  ready: pronto
   really: mesmo, de verdade
+  red: vermelho
+  remember: lembrar
   rented: alugado; alugou
+  ribbon: fita
   right: certo; direita
+  ring: "trim (som de telefone)"
   roll: rolo
+  run: correr
   running: correndo
+  runs: corre
+  sad: triste
+  safe: a salvo, seguro
   said: disse; dito
+  same: mesmo, igual
   samuel's: do Samuel; o Samuel é
   saw: viu (passado de see)
   say: dizer
@@ -288,43 +414,68 @@ words:
   seems: parece
   seen: visto (particípio de see)
   sees: vê
+  send: enviar, mandar
   sent: mandou, enviou
+  serious: sério
+  seven: sete
   she: ela
   she's: ela é, ela está (she is)
   shift: turno
+  shiny: brilhante
   should: deveria
   shout: gritar
   shouting: gritando
+  show: mostrar
+  shy: tímido
   side: lado
+  sign: placa
   silence: silêncio
   since: desde
   six: seis
   size: tamanho
   slice: fatia
+  slices: fatias
   small: pequeno
+  smell: "cheirar; cheiro"
+  smells: cheira
   smiling: sorrindo; sorridente
+  sneeze: "espirrar; espirro"
+  sneezes: espirros
   so: então; tão
   some: algum, alguns; um pouco de
+  somebody: alguém
   someone: alguém
   something: alguma coisa
   sorry: desculpe
   sounds: soa, parece (pelo som)
+  soup: sopa
   spilled: derramou
+  spoon: colher
+  spoons: colheres
+  squeak: "quic (som de brinquedo)"
   stairs: escada
   starts: começa
   stay: ficar
   stays: fica
   steps: passos; dá passos
   still: ainda
+  stop: "parar; parada"
   stops: para (verbo parar)
   strange: estranho
+  summer: verão
   sunrise: nascer do sol
   surprise: surpresa
+  table: "mesa; banca"
   take: pegar, levar
   takes: pega, leva
+  talking: falando, conversando
+  tall: alto
   tape: fita adesiva
   taped: colado com fita
+  tastes: tem gosto
+  tears: lágrimas
   tell: contar, dizer a alguém
+  ten: dez
   terrible: terrível, péssimo
   than: do que
   thank: agradecer
@@ -348,18 +499,28 @@ words:
   three: três
   threes: grupos de três
   time: hora, tempo; vez
+  times: vezes
   to: para, a; marca o infinitivo
+  toast: torrada
   toaster: torradeira
+  today: hoje
+  today's: de hoje
   told: contou, disse (passado de tell)
+  tomato: tomate
+  tomatoes: tomates
   too: também; demais
   took: pegou, levou (passado de take)
   top: topo, parte de cima
+  touch: tocar, encostar
+  town: cidade
+  trip: viagem
   turns: vira
   twelve: doze
   twenty: vinte
   twice: duas vezes
   two: dois, duas
   twos: grupos de dois, pares
+  ugly: feio
   um: hum, é… (hesitação)
   under: debaixo de
   up: para cima
@@ -367,10 +528,16 @@ words:
   us: nós, nos
   use: usar
   used: usou; “used to” = costumava
+  vegetables: legumes
   voices: vozes
   wait: esperar
+  waiting: esperando
+  walks: anda
   wall: parede
+  wants: quer
   was: era, estava
+  wash: lavar
+  wave: acenar
   waves: acena
   way: caminho; jeito
   we: nós
@@ -396,8 +563,224 @@ words:
   would: marca o condicional (-ria)
   write: escrever
   written: escrito (particípio de write)
+  year: ano
   years: anos
+  yellow: amarelo
+  yesterday's: de ontem
   yet: ainda (na negação)
   you: você, vocês
   you're: você é, você está (you are)
+  young: jovem
   your: seu, sua
+  address: endereço
+  afternoon: tarde
+  air: ar; “in the air” = voando
+  airport: aeroporto
+  almost: quase
+  aloud: em voz alta
+  am: sou, estou; “a.m.” = da manhã
+  another: outro
+  answer: responder; resposta
+  arrives: chega
+  ask: perguntar; pedir
+  asked: pediu; perguntou
+  asking: pedindo; perguntando
+  asks: pede; pergunta
+  august: agosto
+  balcony: varanda
+  bangs: bate com força
+  begins: começa
+  bent: torto, dobrado
+  better: melhor
+  bit: pouco, pedaço; “a bit” = um pouco
+  blue: azul
+  board: quadro; embarcar (“on board” = a bordo)
+  booked: reservou, comprou (passagem)
+  borrows: pega emprestado
+  bottle: garrafa
+  bright: iluminado, brilhante
+  bus: ônibus
+  buzzes: vibra
+  c: "C (número do apartamento: 5C)"
+  calling: ligando, chamando
+  calls: liga, telefona
+  came: veio
+  car: carro
+  checked: conferiu
+  clothes: roupas
+  coffees: cafés
+  coming: vindo, chegando
+  counter: balcão
+  covers: cobre
+  day: dia
+  dead: morto; sem bateria
+  door: porta
+  drive: dirigir; levar de carro
+  dry: seco
+  enough: o bastante; “long enough” = tempo suficiente
+  entry: anotação, registro
+  ever: alguma vez, algum dia; nunca (na negação)
+  every: cada, todo
+  everywhere: em todo lugar
+  feet: pés
+  flight: voo
+  four: quatro
+  girl: menina, garota
+  giving: dando
+  going: indo; “going to” marca o futuro
+  goodbye: adeus, despedida
+  great: ótimo
+  grey: cinza
+  gym: academia
+  had: tinha, teve; auxiliar do passado
+  half: metade; meia
+  hands: mãos
+  happy: feliz
+  hasn't: não (com particípio, he, she, it)
+  he's: ele é, ele está; ele tem + particípio
+  hello: olá, oi
+  here's: aqui está
+  hid: escondeu
+  holding: segurando
+  hour: hora
+  however: por mais que; porém
+  hurry: pressa; apressar-se
+  hurt: machucar, doer
+  i'd: eu iria, eu faria (I would); eu tinha (I had)
+  id: documento de identidade
+  initial: inicial (letra)
+  instead: em vez disso
+  june: junho
+  kept: continuou; guardou (passado de keep)
+  keys: chaves
+  known: sabido, conhecido (particípio de know)
+  knows: sabe, conhece
+  laughs: ri
+  least: menos; “at least” = pelo menos
+  legally: legalmente
+  let: deixar
+  letters: letras; cartas
+  likes: gosta
+  list: lista
+  live: morar, viver
+  lived: morou
+  m: "“m” de a.m./p.m.; inicial M."
+  made: fez (passado de make)
+  manager: gerente, síndico
+  may: pode ser que; talvez
+  message: mensagem
+  missed: perdeu
+  mobile: celular
+  month: mês
+  mother: mãe
+  mr: senhor (Sr.)
+  "n": inicial N.
+  nearly: quase
+  nice: legal, gentil
+  noon: meio-dia
+  o'clock: horas (em ponto)
+  offers: se oferece
+  only: só, apenas; único
+  opened: abriu
+  or: ou
+  p: "“p.m.” = da tarde/noite"
+  pack: fazer as malas; empacotar
+  paid: pago; pagou
+  passport: passaporte
+  past: depois de, passando por; “half past twelve” = meio-dia e meia / meia-noite e meia
+  pay: pagar
+  pen: caneta
+  pencil: lápis
+  phone: telefone, celular
+  phone's: o celular está; do celular
+  photo: foto
+  picks: pega; “picks up” = levanta, pega
+  pieces: pedaços, trechos
+  plane: avião
+  plant: planta
+  polite: educado
+  printed: impresso
+  proper: de verdade, como deve ser
+  pulls: puxa
+  rent: aluguel
+  residents: moradores
+  rest: descansar
+  rings: toca (telefone)
+  room: quarto, cômodo
+  rule: regra
+  rush: correr, apressar-se
+  screen: tela
+  seat: assento
+  seem: parecer
+  shakes: sacode; aperta (a mão)
+  shaking: sacudindo
+  she'd: ela iria, ela faria (she would)
+  she'll: ela vai (she will)
+  shoebox: caixa de sapato
+  short: curto
+  shows: mostra
+  sings: canta
+  sit: sentar
+  sits: senta
+  sitting: sentado
+  sleep: dormir
+  slept: dormiu; dormido
+  slowly: devagar
+  sofa: sofá
+  sound: som; soar
+  spare: reserva, extra
+  stands: fica de pé, levanta-se
+  stares: olha fixamente
+  stopped: parou
+  straight: direto
+  street: rua
+  string: barbante
+  suddenly: de repente
+  suitcase: mala
+  sunday: domingo
+  sundays: domingos
+  talk: conversar
+  talks: conversam; conversa
+  taxi: táxi
+  thin: fino
+  things: coisas
+  thinking: pensando
+  thinks: pensa, acha
+  through: através de; por
+  thursday: quinta-feira
+  ticket: passagem, bilhete
+  together: juntos
+  tomorrow: amanhã
+  tonight: hoje à noite
+  turn: virar
+  turned: virou
+  umbrella: guarda-chuva
+  understand: entender
+  until: até (um momento)
+  usually: geralmente
+  very: muito
+  visitors: visitantes
+  want: querer
+  wanted: quis, queria
+  water: água; regar
+  watered: reguei, regado
+  we'll: nós vamos (we will)
+  weeks: semanas
+  weighs: pesa
+  were: eram, estavam
+  wet: molhado
+  where: onde
+  which: qual, que
+  whole: inteiro; “the whole point” = justamente a questão
+  window: janela
+  windows: janelas
+  winter: inverno
+  woman: mulher
+  won't: não vai (will not)
+  wonder: ficar se perguntando
+  writes: escreve
+  wrote: escreveu
+  "yes": sim
+  you've: você tem (+ particípio)
+  yours: seu, sua (sozinho)
+  else: mais (“anything else” = mais alguma coisa)

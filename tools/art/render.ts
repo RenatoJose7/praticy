@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { FLOOR_W, NEAR, PERSON, PROPS, STAGE } from "../../apps/stories/src/map/layout.ts";
+import { COVERS } from "./covers.ts";
 import { drawLandscape, type LandscapeOptions } from "./landscape.ts";
 import { drawCity, toPixelArt } from "./pixels.ts";
 
@@ -246,6 +247,7 @@ for (const [part, name, tint] of extras)
     })(),
   );
 if (!only || only === "stage" || only === "people") jobs.push(...stageJobs(only === "people"));
+const COVER = { w: 1280, h: 640, dot: 3.4, blur: 0, quality: 0.6 };
 const TRAIL = { w: 960, h: 1600, dot: 4.4, blur: 0, quality: 0.5 };
 if (!only || only === "landscape")
   for (const [name, options] of Object.entries<LandscapeOptions>({
@@ -256,13 +258,16 @@ if (!only || only === "landscape")
     "trail-b1.webp": { ...TRAIL, scene: "mountains" },
     "trail-b2.webp": { ...TRAIL, scene: "city" },
     "backdrop.webp": { w: 1280, h: 800, dot: 5, blur: 18, quality: 0.5 },
-    "lobby.webp": { w: 1280, h: 640, dot: 3.4, blur: 0, quality: 0.6, scene: "lobby" },
+    "lobby.webp": { ...COVER, scene: "lobby" },
+    ...Object.fromEntries(
+      Object.entries(COVERS).map(([id, shapes]) => [`cover-${id}.webp`, { ...COVER, shapes }]),
+    ),
   }))
     if (!one || one.startsWith("--") || name.startsWith(one))
       jobs.push(
         (async () =>
           save(
-            name === "lobby.webp" ? storyFolder : landscapeFolder,
+            /^(lobby|cover-)/.test(name) ? storyFolder : landscapeFolder,
             name,
             await (await page()).evaluate(drawLandscape, options),
           ))(),

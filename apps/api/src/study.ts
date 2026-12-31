@@ -2,9 +2,11 @@ import { type Exercise, isDraftLesson, type Lesson } from "@praticy/content";
 import {
   AttemptRequest,
   type AttemptResult,
+  type CourseLesson,
   type LearningEvent,
   type PublicExercise,
   type PublicLesson,
+  type Resume,
   type StudyPlan,
 } from "@praticy/contracts";
 import { experience, grade, recommend } from "@praticy/learning-engine";
@@ -64,6 +66,40 @@ export function studyRoutes(
     return { words: words.slice(0, WORDS_SHOWN), wordCount: words.length };
   };
 
+  type Events = Awaited<ReturnType<typeof store.readOwnEvents>>;
+  const resumeOf = (
+    lessons: CourseLesson[],
+    events: Events,
+    plays: Awaited<ReturnType<typeof store.listPlaythroughs>>,
+  ): Resume | null => {
+    const lastAt = (mine: (e: Events[number]) => boolean) =>
+      events
+        .filter(mine)
+        .map((e) => e.occurredAt)
+        .sort()
+        .at(-1) ?? "";
+    const open = [
+      ...lessons
+        .filter((l) => l.answered > 0 && l.answered < l.total)
+        .map((l) => {
+          const ids = content.lessons.find((x) => x.id === l.id)?.exercises.map((e) => e.id) ?? [];
+          const { id: lessonId, title, answered, total } = l;
+          return {
+            at: lastAt((e) => ids.includes(e.source.refId)),
+            what: { kind: "lesson" as const, lessonId, title, answered, total },
+          };
+        }),
+      // História só deixa evento quando a pessoa escreve ou consulta; sem isso, a aula vem antes.
+      ...content.campaigns
+        .filter((s) => plays.some((p) => p.campaignId === s.id && p.status === "playing"))
+        .map((s) => ({
+          at: lastAt((e) => e.source.refId.startsWith(`ctx_${s.id}_`)),
+          what: { kind: "story" as const, storyId: s.id, title: s.title },
+        })),
+    ];
+    return open.sort((a, b) => b.at.localeCompare(a.at))[0]?.what ?? null;
+  };
+
   api.get("/study/today", account, async (c) => {
     const userId = c.get("account").id;
     const [events, onboarding, plays] = await Promise.all([
@@ -77,8 +113,10 @@ export function studyRoutes(
     // Com o teste fora do ar, um resultado antigo não muda a ordem das aulas.
     const start = content.placement.length ? onboarding.placement?.start : undefined;
     const skipped = onboarding.steps.includes("placement_skipped");
+    const plan = recommend(infos, events, new Date(), start);
     return c.json({
-      ...recommend(infos, events, new Date(), start),
+      ...plan,
+      resume: resumeOf(plan.lessons, events, plays),
       ...wordsOf(events),
       start: start ?? null,
       placement: !content.placement.length
@@ -99,16 +137,29 @@ export function studyRoutes(
     return c.body(null, 204);
   });
 
-  api.get("/lessons/:id", account, (c) => {
+  api.get("/lessons/:id", account, async (c) => {
     const lesson = content.lessons.find((l) => l.id === c.req.param("id"));
     if (!lesson) throw new ApiError("NOT_FOUND");
     const transfer = c.req.query("parte") === "outra-situacao";
+    const shown = transfer ? lesson.transfer : lesson.exercises;
+    const events = await store.readOwnEvents({
+      userId: c.get("account").id,
+      accessToken: c.get("accessToken"),
+    });
+    const done = new Set(
+      events.filter((e) => e.type === "answer.submitted").map((e) => e.source.refId),
+    );
     return c.json({
       id: lesson.id,
       title: lesson.title,
       level: levelOf(lesson),
       goalPt: lesson.goal_pt,
       draft: isDraftLesson(lesson),
+      // Aula já terminada (-1) recomeça do início.
+      resumeAt: Math.max(
+        0,
+        shown.findIndex((e) => !done.has(e.id)),
+      ),
       intro: transfer
         ? []
         : lesson.intro.map((i) => ({
@@ -116,7 +167,7 @@ export function studyRoutes(
             bodyPt: i.body_pt,
             examples: i.examples,
           })),
-      exercises: (transfer ? lesson.transfer : lesson.exercises).map(toPublic),
+      exercises: shown.map(toPublic),
     } satisfies PublicLesson);
   });
 

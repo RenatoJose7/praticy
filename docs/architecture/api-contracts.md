@@ -30,7 +30,7 @@
 | `POST /attempts` | Envia resposta e recebe correção |
 | `POST /attempts/:id/dispute` | Contestação |
 | `GET /placement`, `POST /placement`, `POST /placement/skip` | Teste de nível: primeiro bloco e resultado; próximo bloco ou resultado final; dispensar o convite |
-| `POST /tutorial/seen` | Tutorial visto ou pulado; `GET /study/today` devolve `tutorialSeen`, além de `experience` (etapa e XP) e `stories` (terminadas e total) |
+| `POST /tutorial/seen` | Tutorial visto ou pulado; `GET /study/today` devolve `tutorialSeen`, além de `experience` (etapa e XP) e `stories` (terminadas e total) e `resume` (aula ou história no meio, a mais recente). `GET /lessons/:id` traz `resumeAt`, o primeiro exercício sem resposta |
 | `POST /assessments`, `POST /assessments/:id/submit` | Avaliações |
 | `GET /reviews/due`, `POST /reviews` | Revisão espaçada |
 | `GET /vocabulary`, `POST /vocabulary`, `PATCH /vocabulary/:id` | Dicionário pessoal |

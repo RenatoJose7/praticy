@@ -101,6 +101,4 @@ export async function enter(page: Page, site: Site, email: string) {
   const token = new URL(site.links.at(-1) as string).hash.match(/token=([^&]+)/)?.[1];
   expect((await post("/auth/confirm", { token })).status()).toBe(204);
   await skipTutorial(site, email);
-  // Sem isto, só a primeira conta de cada servidor teria IA, e a ordem dos testes varia.
-  await site.db.query("update public.profile set ai_access = 'paid'");
 }

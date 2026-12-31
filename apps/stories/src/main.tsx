@@ -14,9 +14,9 @@ mountApp(
           <SceneSkeleton />
         </Route>
         <Route>
-          <AppFrame app="stories">
-            <div className="mx-auto grid max-w-2xl gap-6">
-              <h1 className="text-3xl">Histórias</h1>
+          <AppFrame app="stories" wide>
+            <div className="grid grid-cols-1 gap-6">
+              <h1 className="text-center text-4xl">Histórias</h1>
               <CatalogSkeleton />
             </div>
           </AppFrame>
@@ -38,7 +38,7 @@ mountApp(
           )}
         </Route>
         <Route>
-          <AppFrame app="stories" me={me}>
+          <AppFrame app="stories" me={me} wide>
             <Catalog />
           </AppFrame>
         </Route>

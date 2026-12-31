@@ -22,7 +22,7 @@ import {
 } from "@praticy/ui";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import lobby from "./art/lobby.webp";
+import { coverOf } from "./covers.ts";
 import { Lines, WordList } from "./lines.tsx";
 import { StoryMap } from "./map/story-map.tsx";
 import { useMusic } from "./music.ts";
@@ -193,7 +193,11 @@ export function Player({
               }}
             />
           ) : (
-            <img src={lobby} alt="" className="h-[38dvh] w-full object-cover lg:h-[48dvh]" />
+            <img
+              src={coverOf(view.campaignId)}
+              alt=""
+              className="h-[38dvh] w-full object-cover lg:h-[48dvh]"
+            />
           )}
           {view.time && (
             <p
@@ -289,9 +293,11 @@ export function Player({
                   />
                 ),
               )}
-              <p className="hidden text-secondary pointer-fine:block">
-                Ande com WASD ou as setas. Perto de um aviso amarelo, aperte E para interagir.
-              </p>
+              {view.map && (
+                <p className="hidden text-secondary pointer-fine:block">
+                  Ande com WASD ou as setas. Perto de um aviso amarelo, aperte E para interagir.
+                </p>
+              )}
             </div>
           )}
         </div>

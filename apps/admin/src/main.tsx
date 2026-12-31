@@ -35,7 +35,7 @@ const FLAGS: {
   {
     key: "ai_enabled",
     name: "IA",
-    on: "Ligada para as contas com acesso.",
+    on: "Ligada para todas as contas: 10 correções por pessoa e 300 no site, por dia.",
     off: "Desligada para todos. As alternativas escritas assumem.",
     turnOn: "Ligar IA",
     turnOff: "Desligar IA",
