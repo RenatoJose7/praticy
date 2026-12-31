@@ -44,6 +44,8 @@ Ficam em Workers Secrets e GitHub Secrets, nunca no repositório nem no pacote d
 
 ## 4. Backup
 
+[Configuração, limites e ensaio de restauração](../../tools/backup/README.md). O envio depende da ativação explícita no GitHub Actions.
+
 O plano grátis do Supabase **não tem backup automático**.
 
 - Diário: `pg_dump` por tarefa agendada → criptografado → R2 (outro provedor).
