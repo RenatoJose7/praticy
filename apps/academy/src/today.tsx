@@ -1,12 +1,13 @@
 import type { LookedUpWord, Me, StoryCard, StudyBlock, StudyPlan } from "@praticy/contracts";
-import { Button, Character, Loading, Notice, Skeleton, useResource } from "@praticy/ui";
+import { Button, Character, Loading, Notice, ReportLink, Skeleton, useResource } from "@praticy/ui";
 import { useState } from "react";
 import { Link, Redirect } from "wouter";
 import panorama from "./art/panorama.webp";
 import { isCourseLevel } from "./course.ts";
-import { NEWS } from "./news.ts";
+import { Icon, LOCK } from "./icon.tsx";
+import { NEWS, NEWS_ICONS } from "./news.ts";
 import { PlacementInvite } from "./placement.tsx";
-import { COLUMNS, TodaySkeleton } from "./skeletons.tsx";
+import { CENTER, COLUMNS, LEFT, RIGHT, TITLE, TodaySkeleton } from "./skeletons.tsx";
 import { Trail } from "./trail.tsx";
 
 const KIND: Record<StudyBlock["kind"], string> = {
@@ -63,7 +64,16 @@ function Week({ recent }: { recent: string[] }) {
   );
 }
 
-function Next({ block, completed }: { block: StudyBlock | undefined; completed: number }) {
+function Next({
+  block,
+  completed,
+  stories,
+}: {
+  block: StudyBlock | undefined;
+  completed: number;
+  /** Histórias publicadas: sem nenhuma, o botão levaria a uma tela vazia. */
+  stories: number;
+}) {
   return (
     <section
       aria-label="Próximo passo"
@@ -101,13 +111,17 @@ function Next({ block, completed }: { block: StudyBlock | undefined; completed: 
             <p className="text-lg">
               {completed
                 ? "Daqui a uns dias, o que você estudou volta em outra situação."
-                : "As primeiras ainda estão em revisão. Enquanto isso, dá para praticar com uma história."}
+                : stories
+                  ? "As primeiras ainda estão em revisão. Enquanto isso, dá para praticar com uma história."
+                  : "As primeiras aulas e histórias ainda estão em revisão. Enquanto isso, veja o que vem no seu caminho."}
             </p>
-            <p>
-              <a href="/stories/" className={BUTTON}>
-                Jogar uma história
-              </a>
-            </p>
+            {stories > 0 && (
+              <p>
+                <a href="/stories/" className={BUTTON}>
+                  Jogar uma história
+                </a>
+              </p>
+            )}
           </>
         )}
       </div>
@@ -221,7 +235,7 @@ function Story() {
 /** O mascote dentro da roda, que enche até a próxima etapa. O número está no texto ao lado. */
 function Ring({ current, needed }: { current: number; needed: number }) {
   return (
-    <div className="relative aspect-square w-28 sm:w-36 lg:w-full lg:max-w-48">
+    <div className="relative aspect-square w-28 sm:w-36 lg:w-full lg:max-w-48 2xl:max-w-60">
       <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full -rotate-90">
         <circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" strokeWidth="7" />
         {current > 0 && (
@@ -242,24 +256,6 @@ function Ring({ current, needed }: { current: number; needed: number }) {
         <Character pose="teacher" className="w-[68%]" />
       </div>
     </div>
-  );
-}
-
-function Lock() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="size-5 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="5" y="11" width="14" height="9" rx="2.5" />
-      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-    </svg>
   );
 }
 
@@ -314,7 +310,7 @@ function Profile({ me, plan }: { me: Me; plan: StudyPlan }) {
           <p>
             Amigos <span className="block text-sm">Ainda não disponível</span>
           </p>
-          <Lock />
+          <Icon path={LOCK} />
         </div>
       </div>
     </section>
@@ -326,17 +322,30 @@ function News({ placement }: { placement: StudyPlan["placement"] }) {
     (n) => !n.needsPlacement || placement === "skipped" || placement === "done",
   ).slice(0, 3);
   return (
-    <section aria-labelledby="novidades" className="grid gap-3">
-      <h2 id="novidades" className="text-2xl">
+    <section
+      aria-labelledby="novidades"
+      className="overflow-hidden rounded-panel border-2 border-line bg-surface"
+    >
+      <h2 id="novidades" className="px-5 pt-5 pb-3 text-2xl">
         Novidades
       </h2>
-      <ul className="grid gap-4">
-        {shown.map(({ title, text, href, link }) => (
-          <li key={title}>
-            <h3 className="font-extrabold">{title}</h3>
-            <p className="text-secondary">{text}</p>
-            <Link href={href} className="inline-flex min-h-11 items-center">
-              {link}
+      <ul>
+        {shown.map(({ title, text, href, icon }) => (
+          <li key={title} className="border-t-2 border-line">
+            <Link
+              href={href}
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 py-4 font-medium text-text no-underline -outline-offset-4 hover:bg-tint"
+            >
+              <span className="grid size-11 place-items-center rounded-control bg-tint text-primary">
+                <Icon path={NEWS_ICONS[icon]} />
+              </span>
+              <span>
+                <span className="block font-extrabold">{title}</span>
+                <span className="block text-sm text-secondary">{text}</span>
+              </span>
+              <span className="text-secondary">
+                <Icon path="m9 6 6 6-6 6" />
+              </span>
             </Link>
           </li>
         ))}
@@ -350,38 +359,43 @@ export function Today({ me }: { me: Me }) {
   if (!data && !error) return <TodaySkeleton />;
   if (data && !data.tutorialSeen) return <Redirect to="/tutorial" replace />;
   const [first, ...others] = data?.blocks ?? [];
-  const level = first?.level ?? data?.start ?? data?.lessons.at(-1)?.unit.slice(0, 2);
+  const started = first?.level ?? data?.start ?? data?.lessons.at(-1)?.unit.slice(0, 2);
   return (
-    <div className="grid gap-8">
-      <div>
+    <div className={COLUMNS}>
+      <div className={TITLE}>
         <h1 className="text-4xl">Hoje</h1>
         <p className="text-secondary">
           Seu tempo diário é de {me.preferences.dailyMinutes} minutos.{" "}
           <Link href="/conta">Mudar</Link>
         </p>
-      </div>
-      {error && (
-        <div className="grid justify-items-start gap-4">
-          <Notice tone="error">{error}</Notice>
-          <Button onClick={reload}>Tentar de novo</Button>
-        </div>
-      )}
-      {data && (
-        <div className={COLUMNS}>
-          <Profile me={me} plan={data} />
-          <div className="grid min-w-0 content-start gap-8">
-            {data.placement === "pending" && <PlacementInvite onSkip={reload} />}
-            <Next block={first} completed={data.completed} />
-            <Others blocks={others} />
-            <Trail level={isCourseLevel(level) ? level : "A1"} lessons={data.lessons} />
+        {error && (
+          <div className="mt-6 grid justify-items-start gap-4">
+            <Notice tone="error">{error}</Notice>
+            <Button onClick={reload}>Tentar de novo</Button>
           </div>
-          <div className="grid min-w-0 content-start gap-10">
+        )}
+      </div>
+      {data && (
+        <>
+          <div className={LEFT}>
+            <Profile me={me} plan={data} />
+          </div>
+          <div className={CENTER}>
+            {data.placement === "pending" && <PlacementInvite onSkip={reload} />}
+            <Next block={first} completed={data.completed} stories={data.stories.total} />
+            <Others blocks={others} />
+            <Trail level={isCourseLevel(started) ? started : "A1"} lessons={data.lessons} />
+          </div>
+          <div className={RIGHT}>
             <Story />
             <Words words={data.words} />
             <News placement={data.placement} />
           </div>
-        </div>
+        </>
       )}
+      <p className="text-center lg:col-start-2">
+        <ReportLink>Achou um erro? Avise a gente</ReportLink>
+      </p>
     </div>
   );
 }

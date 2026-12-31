@@ -4,7 +4,7 @@ export type LandscapeOptions = {
   dot: number;
   blur: number;
   quality: number;
-  scene?: "fields" | "lobby" | "trail";
+  scene?: "fields" | "lobby" | "trail" | "beach" | "mountains" | "city";
 };
 
 /** Paisagem própria em pontilhismo. Roda no navegador, por isso não usa nada de fora. */
@@ -201,6 +201,161 @@ export function drawLandscape({
         bush(right ? 0.03 : 0.42, y + turn + 0.08, 0.06, "#4d8df4", "#0d2f74");
       });
   };
+  /** Mesma regra da trilha: faixas de cima a baixo, e o fim encaixa no começo. */
+  const paintBands = (
+    bands: [height: number, phase: number, waves: number, ...tones: string[]][],
+    decorate: (y: number, i: number) => void,
+  ) => {
+    for (const turn of [-1, 0, 1])
+      bands.forEach(([height, phase, waves, ...tones], i) => {
+        const y = i / bands.length + turn;
+        hill(y, height, phase, waves, ...tones);
+        decorate(y, i);
+      });
+  };
+  const shape = (color: string, ...points: [number, number][]) => {
+    g.fillStyle = color;
+    g.beginPath();
+    for (const [x, y] of points) g.lineTo(x * w, y * h);
+    g.fill();
+  };
+  const ratio = w / h;
+  /** Praia: areia, mar, guarda-sóis e barcos. */
+  const paintBeach = () => {
+    const parasol = (x: number, y: number, r: number, a: string, b: string) => {
+      shape("#8a5a2b", [x - 0.004, y], [x + 0.004, y], [x + 0.004, y + r], [x - 0.004, y + r]);
+      for (let k = 0; k < 6; k++) {
+        g.fillStyle = k % 2 ? a : b;
+        g.beginPath();
+        g.moveTo(x * w, y * h);
+        g.arc(x * w, y * h, r * w, Math.PI * (1 + k / 6), Math.PI * (1 + (k + 1) / 6));
+        g.fill();
+      }
+    };
+    const boat = (x: number, y: number, r: number) => {
+      const t = r * ratio;
+      shape("#ffffff", [x, y - t * 1.5], [x, y], [x + r * 0.9, y]);
+      shape("#ff8a5c", [x - r * 0.1, y - t * 1.2], [x - r * 0.1, y], [x - r * 0.7, y]);
+      shape(
+        "#a8452a",
+        [x - r, y + t * 0.1],
+        [x + r, y + t * 0.1],
+        [x + r * 0.6, y + t * 0.5],
+        [x - r * 0.6, y + t * 0.5],
+      );
+    };
+    paintBands(
+      [
+        [0.03, 0.6, 5.2, "#ffeec2", "#f7d48a"],
+        [0.02, 2.6, 6.4, "#d9fbf4", "#7fe0d4"],
+        [0.03, 4.1, 5.0, "#4cc9c4", "#17989f"],
+        [0.03, 0.9, 4.2, "#ffe7ad", "#f2c56c"],
+        [0.02, 3.2, 5.6, "#c9f6ef", "#5fd3cb"],
+        [0.03, 1.4, 4.6, "#2fb3b8", "#0f7f8c"],
+      ],
+      (y, i) => {
+        if (i % 3 === 0) {
+          parasol(i ? 0.6 : 0.8, y + 0.075, 0.1, "#ff7f5c", "#fff6e6");
+          parasol(i ? 0.92 : 0.48, y + 0.1, 0.065, "#17989f", "#fff6e6");
+          bush(i ? 0.04 : 0.98, y + 0.09, 0.05, "#7ddc9a", "#1f8a5b");
+        }
+        if (i % 3 === 2) {
+          boat(i === 2 ? 0.86 : 0.55, y + 0.09, 0.075);
+          boat(i === 2 ? 0.45 : 0.93, y + 0.115, 0.045);
+        }
+      },
+    );
+  };
+  /** Serra: pinheiros, prados e picos com neve. */
+  const paintMountains = () => {
+    const peak = (x: number, y: number, r: number) => {
+      const t = r * ratio;
+      shape("#6f8fa8", [x - r, y], [x, y - t * 1.5], [x + r, y]);
+      shape("#4c6c86", [x, y - t * 1.5], [x + r, y], [x + r * 0.15, y]);
+      shape(
+        "#ffffff",
+        [x - r * 0.33, y - t],
+        [x, y - t * 1.5],
+        [x + r * 0.33, y - t],
+        [x + r * 0.1, y - t * 1.1],
+        [x - r * 0.08, y - t * 0.9],
+      );
+    };
+    const pine = (x: number, y: number, r: number) => {
+      const t = r * ratio;
+      shape(
+        "#5b3a1e",
+        [x - r * 0.08, y - t * 0.2],
+        [x + r * 0.08, y - t * 0.2],
+        [x + r * 0.08, y + t * 0.2],
+        [x - r * 0.08, y + t * 0.2],
+      );
+      for (const [k, tone] of [
+        [0, "#124d3a"],
+        [1, "#1b6a4d"],
+        [2, "#2b8a62"],
+      ] as const) {
+        const base = y - t * (0.1 + k * 0.5);
+        const half = r * (0.55 - k * 0.12);
+        shape(tone, [x - half, base], [x, base - t * 0.95], [x + half, base]);
+      }
+    };
+    paintBands(
+      [
+        [0.03, 0.6, 5.2, "#eef6f4", "#c7dfe0"],
+        [0.03, 2.6, 4.4, "#8fcf8f", "#58a868"],
+        [0.03, 4.1, 5.0, "#d6e88a", "#a9cc55"],
+        [0.03, 0.9, 4.2, "#4fa277", "#2a7a5a"],
+        [0.03, 3.2, 3.6, "#e4f1ee", "#b5d3d6"],
+        [0.03, 1.4, 4.6, "#a5d98f", "#69b36b"],
+      ],
+      (y, i) => {
+        if (i % 4 === 0) {
+          peak(0.62, y + 0.15, 0.17);
+          peak(0.88, y + 0.155, 0.22);
+        } else {
+          pine(0.9, y + 0.09, 0.12);
+          pine(0.74, y + 0.115, 0.085);
+          pine(i % 2 ? 0.5 : 0.03, y + 0.1, 0.075);
+        }
+      },
+    );
+  };
+  /** Cidade ao entardecer, com janelas acesas. */
+  const paintCity = () => {
+    // Sorteio fixo por prédio: as três voltas precisam sair iguais.
+    const lit = (n: number) => (Math.sin(n * 127.1) * 43758.5453) % 1 > -0.1;
+    paintBands(
+      [
+        [0.015, 0.6, 5.2, "#ffd9a8", "#ff9f7a"],
+        [0.02, 2.6, 4.4, "#f58ba0", "#c65a9a"],
+        [0.02, 4.1, 5.0, "#9a5fc0", "#5d3a9c"],
+        [0.015, 0.9, 4.2, "#ffcf9a", "#fb8f7c"],
+        [0.02, 3.2, 3.6, "#e079a8", "#a94f9f"],
+        [0.02, 1.4, 4.6, "#7d52b5", "#46308a"],
+      ],
+      (y, i) => {
+        for (let k = 0; k < 6; k++) {
+          const n = i * 6 + k;
+          const x = 0.44 + k * 0.098;
+          const tall = 0.045 + 0.05 * Math.abs(Math.sin(n * 2.3));
+          const foot = y + 0.13;
+          const tone = ["#3a2a78", "#4d3591", "#2c2162"][n % 3] as string;
+          shape(tone, [x, foot], [x, foot - tall], [x + 0.085, foot - tall], [x + 0.085, foot]);
+          for (let row = 0; row * 0.013 < tall - 0.015; row++)
+            for (let col = 0; col < 3; col++)
+              if (lit(n * 31 + row * 7 + col)) {
+                const [a, b] = [x + 0.012 + col * 0.024, foot - tall + 0.008 + row * 0.013];
+                shape("#ffd65a", [a, b], [a + 0.013, b], [a + 0.013, b + 0.007], [a, b + 0.007]);
+              }
+        }
+        bush(0.04, y + 0.12, 0.05, "#ffb38a", "#c65a7a");
+      },
+    );
+  };
+  if (scene === "beach") paintBeach();
+  if (scene === "mountains") paintMountains();
+  if (scene === "city") paintCity();
   if (scene === "lobby") paintLobby();
   if (scene === "trail") paintTrail();
 
