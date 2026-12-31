@@ -1,0 +1,197 @@
+{
+ "s10": {
+  "people": [
+   {
+    "speaker": "joyce",
+    "look": 4,
+    "at": "desk"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "desk",
+   "a2": "desk",
+   "a3": "box",
+   "a4": "board",
+   "a5": "desk"
+  }
+ },
+ "s20": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "lift"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "lift",
+   "a2": "lift",
+   "a3": "board",
+   "a4": "desk",
+   "a5": "box",
+   "a6": "box",
+   "a7": "lift",
+   "a8": "lift"
+  }
+ },
+ "s30": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "lift"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "desk",
+   "a2": "desk",
+   "a3": "desk",
+   "a4": "board",
+   "a5": "lift",
+   "a6": "box",
+   "a7": "desk"
+  }
+ },
+ "s40": {
+  "people": [],
+  "box": true,
+  "actions": {
+   "a1": "box",
+   "a2": "desk"
+  }
+ },
+ "s45": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "lift"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "lift",
+   "a2": "box",
+   "a3": "box",
+   "a4": "lift"
+  }
+ },
+ "s50": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "board"
+   },
+   {
+    "speaker": "martin",
+    "look": 5,
+    "at": "lift"
+   }
+  ],
+  "box": false,
+  "actions": {
+   "a1": "lift",
+   "a2": "board",
+   "a3": "board"
+  }
+ },
+ "s55": {
+  "people": [
+   {
+    "speaker": "martin",
+    "look": 5,
+    "at": "lift"
+   }
+  ],
+  "box": false,
+  "actions": {
+   "a1": "desk"
+  }
+ },
+ "s70": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "board"
+   },
+   {
+    "speaker": "martin",
+    "look": 5,
+    "at": "lift"
+   }
+  ],
+  "box": false,
+  "actions": {
+   "a1": "board",
+   "a2": "board"
+  }
+ },
+ "s75": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "board"
+   },
+   {
+    "speaker": "martin",
+    "look": 5,
+    "at": "lift"
+   }
+  ],
+  "box": false,
+  "actions": {
+   "a1": "board"
+  }
+ },
+ "s60": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "board"
+   },
+   {
+    "speaker": "martin",
+    "look": 5,
+    "at": "lift"
+   }
+  ],
+  "box": true,
+  "actions": {
+   "a1": "box",
+   "a2": "box",
+   "a3": "lift"
+  }
+ },
+ "s80": {
+  "people": [
+   {
+    "speaker": "nora",
+    "look": 6,
+    "at": "board"
+   },
+   {
+    "speaker": "martin",
+    "look": 5,
+    "at": "lift"
+   }
+  ],
+  "box": false,
+  "actions": {
+   "a1": "board"
+  }
+ },
+ "s65": {
+  "people": [],
+  "box": true,
+  "actions": {
+   "a1": "desk"
+  }
+ }
+}

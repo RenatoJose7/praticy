@@ -1,0 +1,186 @@
+id: lesson.a1.u04.l01
+unit: A1-04
+title: "Where are my keys?"
+goal_pt: "Dizer o que tem em um lugar e onde as coisas estão."
+minutes: 10
+components: [grammar.there-is, grammar.place-prepositions, lexis.home]
+intro:
+  - title_pt: "O que tem no lugar"
+    body_pt: "There is é para uma coisa. There are é para duas ou mais. Os dois querem dizer tem ou há."
+    examples:
+      - { en: "There's a table in the kitchen.", pt: "Tem uma mesa na cozinha." }
+      - { en: "There are two chairs.", pt: "Tem duas cadeiras." }
+  - title_pt: "Onde está"
+    body_pt: "In é dentro, on é em cima, under é embaixo, next to é ao lado."
+    examples:
+      - { en: "The keys are on the table.", pt: "As chaves estão em cima da mesa." }
+      - { en: "The bag is under the chair.", pt: "A bolsa está embaixo da cadeira." }
+  - title_pt: "Perguntar"
+    body_pt: "Troque a ordem: is there ou are there."
+    examples:
+      - { en: "Is there a bathroom here?", pt: "Tem um banheiro aqui?" }
+      - { en: "No, there isn't.", pt: "Não, não tem." }
+exercises:
+  - id: ex.a1.u04.l01.e01
+    type: choice
+    objective: obj.a1.follow-location
+    components: [grammar.place-prepositions]
+    strength: recognition
+    prompt_en: "Your phone is under the pillow."
+    support_pt: "Onde está o celular?"
+    options:
+      - { id: a, text: "Embaixo do travesseiro" }
+      - { id: b, text: "Em cima do travesseiro" }
+      - { id: c, text: "Ao lado do travesseiro" }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Releia a palavra que vem antes de the pillow."
+    explain_pt: "Under the pillow é embaixo do travesseiro."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u04.l01.e02
+    type: choice
+    objective: obj.a1.describe-place
+    components: [grammar.there-is]
+    strength: recognition
+    prompt_en: "___ three windows in the living room."
+    support_pt: "Escolha as palavras que faltam."
+    options:
+      - { id: a, text: "There is" }
+      - { id: b, text: "Have" }
+      - { id: c, text: "There are" }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "São três janelas."
+    explain_pt: "Mais de uma coisa: There are three windows. Have não serve para dizer que existe."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u04.l01.e03
+    type: free_text
+    objective: obj.a1.describe-place
+    components: [grammar.there-is]
+    strength: guided
+    prompt_en: "___ there a supermarket near here?"
+    support_pt: "Escreva só a palavra que falta: tem um supermercado aqui perto?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "Is"
+        - "Isn't"
+        - "Is there a supermarket near here?"
+        - "Isn't there a supermarket near here?"
+    hint_pt: "É pergunta, sobre uma coisa só."
+    explain_pt: "Is there a supermarket near here? Na pergunta, is vem antes de there."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u04.l01.e04
+    type: choice
+    objective: obj.a1.follow-location
+    components: [lexis.home]
+    strength: recognition
+    prompt_en: "The milk is in the fridge."
+    support_pt: "Em que lugar da casa você procura?"
+    options:
+      - { id: a, text: "No quarto" }
+      - { id: b, text: "Na cozinha" }
+      - { id: c, text: "No banheiro" }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Fridge é a geladeira."
+    explain_pt: "A geladeira, the fridge, fica na cozinha, the kitchen."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u04.l01.e05
+    type: free_text
+    objective: obj.a1.follow-location
+    components: [grammar.place-prepositions]
+    strength: guided
+    prompt_en: "The lamp is next ___ the bed."
+    support_pt: "Escreva só a palavra que falta: ao lado da cama."
+    grading:
+      mode: accepted_list
+      accept:
+        - "to"
+        - "The lamp is next to the bed."
+    hint_pt: "Next nunca vem sozinho aqui."
+    explain_pt: "Next to the bed é ao lado da cama."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u04.l01.e06
+    type: free_text
+    objective: obj.a1.describe-place
+    components: [grammar.there-is]
+    strength: guided
+    prompt_en: "isn't / a / there / TV / bedroom / in / the"
+    support_pt: "Monte a frase: não tem TV no quarto."
+    grading:
+      mode: accepted_list
+      accept:
+        - "There isn't a TV in the bedroom."
+        - "In the bedroom there isn't a TV."
+        - "There is not a TV in the bedroom."
+        - "In the bedroom there is not a TV."
+    hint_pt: "Comece com There isn't."
+    explain_pt: "There isn't a TV in the bedroom."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u04.l01.e07
+    type: free_text
+    objective: obj.a1.describe-place
+    components: [grammar.there-is, grammar.place-prepositions]
+    strength: free
+    prompt_en: "What's in your kitchen?"
+    support_pt: "Descreva sua cozinha em 3 frases. Diga onde está pelo menos uma coisa."
+    grading:
+      mode: rubric
+      accept:
+        - "There's a small table. There are four chairs. The fridge is next to the door."
+    hint_pt: "Comece com There's a…"
+    explain_pt: "Use there is e there are, e uma palavra de lugar: in, on, under, next to."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u04.l01.t01
+    type: free_text
+    objective: obj.a1.describe-place
+    components: [grammar.place-prepositions, lexis.home]
+    strength: transfer
+    prompt_en: "Hi! I'm at your house. Where are the cups and the coffee?"
+    support_pt: "Um amigo está na sua casa. Responda por mensagem onde estão as duas coisas."
+    grading:
+      mode: rubric
+      accept:
+        - "The cups are on the shelf, next to the fridge. The coffee is in the box on the table."
+    hint_pt: "Xícaras são várias: are. Coffee não se conta: is."
+    explain_pt: "The cups are…, The coffee is… e o lugar de cada um."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

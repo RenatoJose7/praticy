@@ -122,3 +122,9 @@ Cada campanha declara temas sensíveis **sem revelar o enredo** (ex.: "luto", "t
 As Situações são baratas, úteis no dia a dia e podem ser repetidas com variações. São escritas por IA, pois não há obra para adaptar: funcionam como simulação, não como história. Uma História só começa quando a anterior estiver validada, para conter o escopo. Terror segue T-19.
 
 **Fatia vertical:** um episódio autônomo de ~15 min, que **não** pertence à campanha, para você testar tudo sem spoiler. Será uma **Situação** com pequeno mistério.
+
+## Variedade entre histórias
+
+Pedido do Renato em 31/12/2026: as próximas histórias mudam de **cenário**, de **situação** e de **assunto**. As duas primeiras usam o mesmo saguão à noite; a terceira não pode repetir recepção, portaria, turno da noite nem objeto guardado no balcão. Isso exige desenhar um mapa novo antes de escrever.
+
+**Capa:** toda história tem a sua, em `tools/art/covers.ts` (`node tools/art/render.ts landscape cover-<id>`). O mesmo desenho é o cenário de quem joga sem mapa. Pedido do Renato em 31/12/2026.

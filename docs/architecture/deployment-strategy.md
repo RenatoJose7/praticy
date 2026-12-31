@@ -32,7 +32,7 @@ Cada branch do repositório tem uma prévia. O Pages comenta o link no PR. As pr
 - Build na raiz com Node 22, `SKIP_DEPENDENCY_INSTALL=true`, `corepack pnpm install --frozen-lockfile && corepack pnpm build:pages`. Saída em `dist`, com as três aplicações e a API em `_worker.js`.
 - Só em produção, configurar `APP_ORIGIN` e `MAIL_FROM`, além dos segredos `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `RATE_LIMIT_SECRET` e `RESEND_API_KEY`.
 - Conferir `/api/v1/config`, `/academy/criar-conta`, `/academy/confirmar` e o recebimento do código antes de liberar o cadastro a terceiros. Separar o banco definitivo antes do lançamento.
-- O Pages atende HTTP. A manutenção diária do Worker ainda precisa de agendamento separado.
+- O Pages só atende HTTP. A manutenção diária roda pelo GitHub Actions (`maintenance.yml`, 06:53 UTC). Para ativar: criar os GitHub Secrets `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` e `SUPABASE_SECRET_KEY`, definir a variável `MAINTENANCE_ENABLED` como `true` e executar uma vez à mão. Em repositório público, o GitHub desliga agendamentos após 60 dias sem atividade.
 
 ### Repositório público
 

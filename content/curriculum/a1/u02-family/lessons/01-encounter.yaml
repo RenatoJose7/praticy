@@ -1,0 +1,183 @@
+id: lesson.a1.u02.l01
+unit: A1-02
+title: "This is my family"
+goal_pt: "Falar de quem é da sua família e como cada pessoa é."
+minutes: 10
+components: [grammar.possessives, grammar.have, lexis.family]
+intro:
+  - title_pt: "De quem é"
+    body_pt: "My é meu ou minha. His é dele, her é dela. A palavra não muda no plural."
+    examples:
+      - { en: "My brother is tall.", pt: "Meu irmão é alto." }
+      - { en: "Her parents are from Chile.", pt: "Os pais dela são do Chile." }
+  - title_pt: "O que você tem"
+    body_pt: "Use have com I, you, we e they. Com he e she, use has."
+    examples:
+      - { en: "I have two sisters.", pt: "Eu tenho duas irmãs." }
+      - { en: "He has a son.", pt: "Ele tem um filho." }
+  - title_pt: "Como a pessoa é"
+    body_pt: "A característica vem depois de am, is ou are, ou antes da pessoa. Ela nunca vai para o plural."
+    examples:
+      - { en: "My mother is funny.", pt: "Minha mãe é engraçada." }
+      - { en: "They're good friends.", pt: "Eles são bons amigos." }
+exercises:
+  - id: ex.a1.u02.l01.e01
+    type: choice
+    objective: obj.a1.describe-people
+    components: [grammar.possessives]
+    strength: recognition
+    prompt_en: "This is Ana and this is ___ husband, Leo."
+    support_pt: "O marido é da Ana. Escolha a palavra que falta."
+    options:
+      - { id: a, text: "his" }
+      - { id: b, text: "her" }
+      - { id: c, text: "she" }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Olhe quem tem o marido: a Ana."
+    explain_pt: "O marido é dela: her husband. His seria dele."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u02.l01.e02
+    type: choice
+    objective: obj.a1.describe-people
+    components: [lexis.family]
+    strength: recognition
+    prompt_en: "Tom is my mother's brother."
+    support_pt: "O que o Tom é seu?"
+    options:
+      - { id: a, text: "Meu primo" }
+      - { id: b, text: "Meu avô" }
+      - { id: c, text: "Meu tio" }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "É o irmão da sua mãe."
+    explain_pt: "O irmão da mãe é o tio: Tom is my uncle."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u02.l01.e03
+    type: free_text
+    objective: obj.a1.describe-people
+    components: [grammar.have]
+    strength: guided
+    prompt_en: "My sister ___ two children."
+    support_pt: "Escreva só a palavra que falta: ela tem dois filhos."
+    grading:
+      mode: accepted_list
+      accept:
+        - "has"
+        - "has got"
+        - "My sister has two children."
+        - "My sister has got two children."
+    hint_pt: "Com she, have muda de forma."
+    explain_pt: "My sister has two children. Com he, she e it, use has."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u02.l01.e04
+    type: choice
+    objective: obj.a1.ask-personal
+    components: [grammar.have]
+    strength: recognition
+    prompt_en: "Do you have any brothers or sisters?"
+    support_pt: "Escolha a melhor resposta."
+    options:
+      - { id: a, text: "Yes, I have one brother." }
+      - { id: b, text: "Yes, I am one brother." }
+      - { id: c, text: "Yes, he is my brother has." }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "A pergunta usa have. A resposta também."
+    explain_pt: "Para dizer que tem irmãos, use have: I have one brother."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u02.l01.e05
+    type: free_text
+    objective: obj.a1.ask-personal
+    components: [lexis.family]
+    strength: guided
+    prompt_en: "old / how / is / your / son / ?"
+    support_pt: "Monte a pergunta: quantos anos seu filho tem?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "How old is your son?"
+    hint_pt: "Comece com How old."
+    explain_pt: "How old is your son? Em inglês, a idade usa o verbo be, não have."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u02.l01.e06
+    type: free_text
+    objective: obj.a1.describe-people
+    components: [grammar.possessives]
+    strength: guided
+    prompt_en: "They have a dog. ___ dog is very big."
+    support_pt: "Escreva só a palavra que falta: o cachorro é deles."
+    grading:
+      mode: accepted_list
+      accept:
+        - "Their"
+        - "They have a dog. Their dog is very big."
+    hint_pt: "É a palavra para deles ou delas."
+    explain_pt: "Their dog is very big. Their quer dizer deles ou delas."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u02.l01.e07
+    type: free_text
+    objective: obj.a1.describe-people
+    components: [grammar.have, lexis.family]
+    strength: free
+    prompt_en: "Who is in your family?"
+    support_pt: "Escreva 2 ou 3 frases sobre alguém da sua família: quem é e como a pessoa é."
+    grading:
+      mode: rubric
+      accept:
+        - "This is my brother, Leo. He's tall and funny. He has two children."
+    hint_pt: "Comece com My brother is… ou My mother is…"
+    explain_pt: "Diga quem é, como é e, se quiser, o que a pessoa tem."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u02.l01.t01
+    type: free_text
+    objective: obj.a1.describe-people
+    components: [grammar.possessives, lexis.family]
+    strength: transfer
+    prompt_en: "MAYA · 30 · friend from work · very funny · two cats"
+    support_pt: "Você mostra esta foto a um amigo. Apresente a Maya com 2 ou 3 frases."
+    grading:
+      mode: rubric
+      accept:
+        - "This is my friend Maya. She's 30 and she's very funny. She has two cats."
+    hint_pt: "Fale dela: She's… She has…"
+    explain_pt: "Idade e jeito usam is. O que ela tem usa has."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

@@ -8,9 +8,16 @@ import { ConfirmEmail, Login, NewPassword, Recover, Signup } from "./auth-pages.
 import { LessonPage } from "./lesson.tsx";
 import { PlacementPage } from "./placement.tsx";
 import { Report } from "./report.tsx";
-import { AccountSkeleton, LessonSkeleton, ReportSkeleton, TodaySkeleton } from "./skeletons.tsx";
+import {
+  AccountSkeleton,
+  LessonSkeleton,
+  ReportSkeleton,
+  TodaySkeleton,
+  WardrobeSkeleton,
+} from "./skeletons.tsx";
 import { Today } from "./today.tsx";
 import { Tutorial } from "./tutorial.tsx";
+import { Wardrobe } from "./wardrobe.tsx";
 
 const inside = (page: (me: Me) => ReactNode, skeleton: ReactNode, wide = false) => (
   <SessionGate
@@ -42,6 +49,14 @@ mountApp(
           <Account me={me} />
         ),
         <AccountSkeleton />,
+      )}
+    </Route>
+    <Route path="/guarda-roupa">
+      {inside(
+        () => (
+          <Wardrobe />
+        ),
+        <WardrobeSkeleton />,
       )}
     </Route>
     <Route path="/tutorial">

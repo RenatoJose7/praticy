@@ -12,7 +12,14 @@ export { Button, Card, Choice, Notice, SelectField, TextArea, TextField } from "
 export { AppFrame, ReportLink } from "./frame.tsx";
 export { GlossedSentence } from "./glossed-sentence.tsx";
 export { mountApp } from "./mount.tsx";
-export { OUTFITS, type Outfit, readOutfit, writeOutfit } from "./outfits.ts";
+export {
+  dropLockedOutfit,
+  OUTFITS,
+  type Outfit,
+  readOutfit,
+  totalXp,
+  writeOutfit,
+} from "./outfits.ts";
 export { SessionGate, useSession } from "./session.tsx";
 export { Loading, Skeleton } from "./skeleton.tsx";
 export { audio, drawSound, noise, playSound, SOUNDS, type Sound, setSound } from "./sound.ts";

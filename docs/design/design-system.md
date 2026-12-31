@@ -39,6 +39,9 @@ São princípios, não estilo a copiar.
 | `error` | `#C42B2B` | `#FF9C94` | Erro |
 | `border` | `#7F8D9A` | `#7B8C9D` | Contorno de campo |
 | `line` | `#DDE5EC` | `#34465A` | Contorno de cartão e botão secundário (decorativo) |
+| `sun` | `#F7BE2E` | `#F7BE2E` | Amarelo da paisagem: XP, etapa, dia com estudo e ícone da tela atual. Nunca em texto |
+| `sun-ink` | `#4A3200` | `#4A3200` | Texto e traço sobre `sun` |
+| `page` | `#F3F7FD` | `#131C26` | Fundo da tela Hoje, para os cartões aparecerem |
 
 **Contraste calculado** nos dois temas, sobre `bg`, `surface` e `tint`: texto com no mínimo 4,7:1; contorno de campo, 3,3:1 sobre `bg` e `surface`. Texto do botão principal: no mínimo 5,3:1. Limites da WCAG AA: 4,5:1 e 3:1.
 

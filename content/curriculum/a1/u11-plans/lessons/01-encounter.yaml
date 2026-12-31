@@ -1,0 +1,187 @@
+id: lesson.a1.u11.l01
+unit: A1-11
+title: "Let's go!"
+goal_pt: "Convidar, aceitar e recusar com educação."
+minutes: 10
+components: [grammar.going-to, grammar.want-to, lexis.invitations]
+intro:
+  - title_pt: "Seus planos"
+    body_pt: "Use am, is ou are, going to e o verbo simples."
+    examples:
+      - { en: "I'm going to visit my aunt.", pt: "Vou visitar minha tia." }
+      - { en: "We're going to stay home.", pt: "Vamos ficar em casa." }
+  - title_pt: "Convidar"
+    body_pt: "Let's propõe fazer algo junto. Do you want to pergunta se a pessoa quer."
+    examples:
+      - { en: "Let's have dinner together.", pt: "Vamos jantar juntos." }
+      - { en: "Do you want to come?", pt: "Quer vir?" }
+  - title_pt: "Recusar com educação"
+    body_pt: "Agradeça, peça desculpa e dê um motivo curto."
+    examples:
+      - { en: "Sorry, I can't. I have to work.", pt: "Desculpe, não posso. Tenho que trabalhar." }
+      - { en: "Maybe next week?", pt: "Quem sabe na semana que vem?" }
+exercises:
+  - id: ex.a1.u11.l01.e01
+    type: choice
+    objective: obj.a1.state-plans
+    components: [grammar.going-to]
+    strength: recognition
+    prompt_en: "Tomorrow we're ___ a new car."
+    support_pt: "Escolha as palavras que faltam."
+    options:
+      - { id: a, text: "going buy" }
+      - { id: b, text: "going to buy" }
+      - { id: c, text: "go to buying" }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "São duas palavras e depois o verbo simples."
+    explain_pt: "We're going to buy a new car. O to não pode faltar."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u11.l01.e02
+    type: choice
+    objective: obj.a1.invite
+    components: [lexis.invitations]
+    strength: recognition
+    prompt_en: "Do you want to go to the movies tonight?"
+    support_pt: "Você não pode. Qual resposta é mais educada?"
+    options:
+      - { id: a, text: "No." }
+      - { id: b, text: "I don't want." }
+      - { id: c, text: "I'd love to, but I can't tonight." }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "Ela mostra vontade e depois recusa."
+    explain_pt: "I'd love to, but I can't tonight: gostaria, mas hoje não posso."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u11.l01.e03
+    type: free_text
+    objective: obj.a1.invite
+    components: [lexis.invitations]
+    strength: guided
+    prompt_en: "___ go to the park!"
+    support_pt: "Escreva só a palavra que falta: vamos ao parque!"
+    grading:
+      mode: accepted_list
+      accept:
+        - "Let's"
+        - "Let us"
+        - "Let's go to the park!"
+        - "Let us go to the park!"
+    hint_pt: "É uma palavra com apóstrofo."
+    explain_pt: "Let's go to the park! Let's é o vamos de convite."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u11.l01.e04
+    type: free_text
+    objective: obj.a1.state-plans
+    components: [grammar.going-to]
+    strength: guided
+    prompt_en: "What are you ___ to do on Sunday?"
+    support_pt: "Escreva só a palavra que falta."
+    grading:
+      mode: accepted_list
+      accept:
+        - "going"
+        - "planning"
+        - "hoping"
+        - "What are you going to do on Sunday?"
+        - "What are you planning to do on Sunday?"
+        - "What are you hoping to do on Sunday?"
+    hint_pt: "Vem antes de to, para falar de planos."
+    explain_pt: "What are you going to do on Sunday? É a pergunta sobre planos."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u11.l01.e05
+    type: choice
+    objective: obj.a1.invite
+    components: [lexis.invitations]
+    strength: recognition
+    prompt_en: "Let's meet at seven. Is that OK?"
+    support_pt: "Você aceita. O que responde?"
+    options:
+      - { id: a, text: "Sure! See you at seven." }
+      - { id: b, text: "Yes, I am seven." }
+      - { id: c, text: "I'm sorry, yes." }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Para aceitar, confirme o horário."
+    explain_pt: "Sure! See you at seven. Aceite e repita a hora."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u11.l01.e06
+    type: free_text
+    objective: obj.a1.invite
+    components: [grammar.want-to]
+    strength: guided
+    prompt_en: "you / want / do / come / to / us / with / ?"
+    support_pt: "Monte a pergunta: você quer vir com a gente?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "Do you want to come with us?"
+    hint_pt: "Comece com Do you want to."
+    explain_pt: "Do you want to come with us?"
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u11.l01.e07
+    type: free_text
+    objective: obj.a1.state-plans
+    components: [grammar.going-to]
+    strength: free
+    prompt_en: "What are your plans for next weekend?"
+    support_pt: "Conte 2 ou 3 planos: o quê, quando e com quem."
+    grading:
+      mode: rubric
+      accept:
+        - "On Saturday I'm going to visit my parents. On Sunday I'm going to cook with my friends."
+    hint_pt: "On Saturday I'm going to…"
+    explain_pt: "I'm going to e o verbo simples. O dia vem com on."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u11.l01.t01
+    type: free_text
+    objective: obj.a1.invite
+    components: [grammar.want-to, lexis.invitations]
+    strength: transfer
+    prompt_en: "Bad news: the restaurant is closed today!"
+    support_pt: "Você ia jantar lá com um amigo. Proponha outro lugar ou outro dia."
+    grading:
+      mode: rubric
+      accept:
+        - "Oh no! Let's go to the pizza place. Or do you want to go tomorrow?"
+    hint_pt: "Use Let's… ou Do you want to…"
+    explain_pt: "Let's propõe algo novo. Do you want to pergunta o que a pessoa acha."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

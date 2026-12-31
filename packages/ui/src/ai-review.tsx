@@ -38,7 +38,7 @@ export function AiReview({ request }: { request: ReviewRequest }) {
       {reply && !review && (
         <p className="text-secondary">
           {reply.reason === "quota_exhausted"
-            ? "As correções por IA de hoje acabaram. Voltam amanhã."
+            ? "As correções por IA de hoje acabaram. Voltam em até 24 horas."
             : "A IA não conseguiu corrigir agora. O resto continua funcionando."}
         </p>
       )}
@@ -61,7 +61,9 @@ export function AiReview({ request }: { request: ReviewRequest }) {
               . <span className="text-secondary">{n.explanationPt}</span>
             </p>
           ))}
-          <p className="text-sm text-secondary">A IA pode errar. Ela não muda seu progresso.</p>
+          <p className="text-sm text-secondary">
+            Feita pela OpenAI, que recebe só o texto. A IA pode errar e não muda seu progresso.
+          </p>
         </>
       )}
     </section>

@@ -1,0 +1,364 @@
+# Situação "The Spare Key". Área lacrada.
+start: s10
+facts: [held_box, both_names]
+decisive: [held_box, both_names]
+speakers: { joyce: Joyce, nora: Nora, martin: Martin }
+secrets:
+  - { text: "say goodbye", scenes: [s50, s70, s75, s80, s92, s93, s94, s95] }
+  - { text: "your passport is in", scenes: [s50, s80, s93] }
+  - { text: "hid it", scenes: [s50, s55, s70, s75, s80, s91, s92, s94, s95] }
+
+scenes:
+  - id: s10
+    time: "11:20 p.m."
+    lines:
+      - { speaker: joyce, text: "You're here. Great. I've been on this desk since three o'clock, and my feet are killing me." }
+      - speaker: joyce
+        text: "It's only one night. The spare keys are in the top drawer. Residents can have them. Visitors can't, however nice they are."
+        simple: "It's only one night. The spare keys are in the top drawer. You can give them to people who live here. Not to visitors."
+    interactions:
+      - id: a1
+        kind: choice
+        label: "Anything I should know about tonight?"
+        say:
+          - speaker: joyce
+            facts: [held_box]
+            text: "Mr Hale from 5C dropped off a box this afternoon. He asked us to hold on to it until Friday."
+            simple: "Mr Hale from 5C left a box here this afternoon. He asked us to keep it until Friday."
+          - { speaker: joyce, text: "He checked twice that I'd written it down. He isn't usually like that." }
+      - id: a2
+        kind: choice
+        label: "How long have you worked here?"
+        say:
+          - speaker: joyce
+            text: "For eight years. Long enough to know who sings in the lift and who never says hello."
+            simple: "For eight years. I know the people here very well."
+      - id: a3
+        kind: examine
+        label: "Look at the box under the desk."
+        say:
+          - { text: "It's a shoebox, tied with string. It weighs almost nothing." }
+          - { facts: [held_box], text: "Someone has written on the lid: N. Friday. Not before." }
+      - id: a4
+        kind: examine
+        label: "Read the list of residents."
+        say:
+          - { facts: [both_names], text: "5C: M. Hale and N. Duarte. Someone has drawn a thin line through the second name." }
+          - { text: "It's in pencil. Nobody has printed a new list." }
+      - { id: a5, kind: choice, label: "Go home and rest, Joyce. I've got this.", goto: s20 }
+
+  - id: s20
+    time: "11:40 p.m."
+    lines:
+      - { text: "The street door bangs. A woman comes in out of the rain with a suitcase and no umbrella. She goes straight to the lift and presses the button." }
+      - speaker: nora
+        text: "Hi. I need the spare key to 5C, please. I live there. My phone's dead and I'm in a real hurry."
+        simple: "Hi. Can I have the spare key for 5C? I live there. My phone doesn't work and I have very little time."
+      - speaker: nora
+        text: "My flight leaves at six, and the last airport bus goes at half past twelve. My passport is upstairs."
+        simple: "My plane leaves at six. The last bus to the airport is at half past twelve. My passport is upstairs."
+    interactions:
+      - id: a1
+        kind: choice
+        label: "How long have you lived in 5C?"
+        say:
+          - speaker: nora
+            text: "For four years." 
+          - speaker: nora
+            text: "All right, I haven't slept here since August. But I've paid half the rent every month. It's still my home on paper."
+            simple: "I don't sleep here now. I stopped in August. But I still pay half the rent. Legally, it is my home too."
+      - id: a2
+        kind: choice
+        label: "Do you have any ID?"
+        say:
+          - speaker: nora
+            text: "The good one is upstairs. That's the whole point. All I've got is my gym card."
+            simple: "My passport is upstairs. That is the problem. I only have my gym card."
+          - { text: "The card is bent and wet. The name on it says Nora Duarte." }
+      - id: a3
+        kind: examine
+        label: "Check the list of residents."
+        say:
+          - { facts: [both_names], text: "5C: M. Hale and N. Duarte. There's a pencil line through Duarte, but the name is easy to read." }
+      - id: a4
+        kind: examine
+        label: "Open the log book."
+        say:
+          - { facts: [held_box], text: "3:10 p.m. Box from Mr Hale, 5C. Give it to N. on Friday. Not before." }
+      - id: a5
+        kind: examine
+        label: "Look at the box again."
+        say:
+          - { facts: [held_box], text: "A shoebox tied with string. On the lid: N. Friday. Not before." }
+      - { id: a6, kind: choice, label: "Nora, there's a box here that may be for you.", when: { exposed: held_box }, goto: s50 }
+      - { id: a7, kind: choice, label: "Your name is on the list. Here's the key.", when: { exposed: both_names }, goto: s40 }
+      - { id: a8, kind: choice, label: "I'm sorry. I can't give you a key just like that.", goto: s30 }
+
+  - id: s30
+    time: "11:48 p.m."
+    lines:
+      - { text: "Before she can answer, the desk phone rings. The screen says: 5C, mobile." }
+      - speaker: martin
+        text: "Evening. It's Martin Hale. If a woman asks for my key, please don't hand it over. She moved out."
+        simple: "This is Martin Hale. A woman may ask for my key. Please don't give it to her. She doesn't live there now."
+      - speaker: martin
+        text: "I'm on my way. Just keep her there until I get back."
+        simple: "I am coming. Please keep her there until I arrive."
+      - speaker: nora
+        text: "Keep me here? He's known about this flight for weeks."
+        simple: "Keep me here? He has known about my flight for weeks."
+    interactions:
+      - id: a1
+        kind: choice
+        label: "How long will you be, Mr Hale?"
+        say:
+          - speaker: martin
+            text: "I can't say. Half an hour, maybe more. There's no need to rush, is there?"
+            simple: "I don't know. Maybe thirty minutes, maybe more. We don't need to hurry."
+          - { text: "Nora looks at the clock and then at you. She doesn't say anything." }
+      - id: a2
+        kind: choice
+        label: "Is the box at the desk for her?"
+        when: { exposed: held_box }
+        say:
+          - { speaker: martin, text: "What box? Oh. That one. It's for Friday. Please leave it where it is." }
+      - id: a3
+        kind: examine
+        label: "Look in the log book while he talks."
+        say:
+          - { facts: [held_box], text: "3:10 p.m. Box from Mr Hale, 5C. Give it to N. on Friday. Not before." }
+      - id: a4
+        kind: examine
+        label: "Check the list of residents."
+        say:
+          - { facts: [both_names], text: "5C: M. Hale and N. Duarte. The pencil line doesn't take her off the list." }
+      - { id: a5, kind: choice, label: "Her name is on the list. I'm giving her the key.", when: { exposed: both_names }, goto: s40 }
+      - { id: a6, kind: choice, label: "Nora, I think you should see this box.", when: { exposed: held_box }, goto: s50 }
+      - { id: a7, kind: choice, label: "All right, Mr Hale. We'll wait for you.", goto: s60 }
+
+  - id: s40
+    time: "11:52 p.m."
+    lines:
+      - { text: "Nora grabs the key and takes the lift. The doors close, and the lobby is quiet except for the rain." }
+      - { text: "The log book is open. The rule says you have to write down every key that leaves the desk." }
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Look at the box while you wait."
+        say:
+          - { facts: [held_box], text: "A shoebox tied with string. On the lid: N. Friday. Not before." }
+      - id: a2
+        kind: write
+        rule: duration
+        label: "Write a short entry about the key."
+        hint_pt: "Registre quem pegou a chave e desde quando a pessoa está lá em cima (desde 11:52)."
+        goto: s45
+
+  - id: s45
+    time: "12:05 a.m."
+    lines:
+      - { text: "The lift opens. Nora comes out with empty hands." }
+      - speaker: nora
+        text: "It's gone. It was in the blue drawer, under my old letters. I've turned the whole room upside down."
+        simple: "It is not there. It was in the blue drawer. I looked everywhere in the room."
+    interactions:
+      - id: a1
+        kind: choice
+        label: "When did you last see it?"
+        say:
+          - speaker: nora
+            text: "On Sunday. I came to pack my winter things, and he made me a coffee. It was all very polite."
+            simple: "On Sunday. I came to take my winter clothes. He made me a coffee. He was very polite."
+      - id: a2
+        kind: examine
+        label: "Look at the box under the desk."
+        say:
+          - { facts: [held_box], text: "A shoebox tied with string. On the lid: N. Friday. Not before." }
+      - { id: a3, kind: choice, label: "There's a box under the desk with your initial on it.", when: { exposed: held_box }, goto: s50 }
+      - { id: a4, kind: choice, label: "I'm sorry. Maybe he knows where it is.", goto: s60 }
+
+  - id: s50
+    lines:
+      - { speaker: nora, text: "It says Friday. I can't wait any longer." }
+      - { text: "Nora pulls the string. Inside there's a passport, a printed ticket and a folded note." }
+      - { text: "She reads the note aloud, very slowly: If you're reading this on Friday, you've already missed it. I couldn't say goodbye, so I didn't let you go." }
+      - { speaker: nora, text: "He took it on Sunday. He made me a coffee, and then he hid it." }
+      - { text: "The lift opens. A man steps out, still holding his car keys. He has come up from the car park. He sees the open box and stops." }
+      - speaker: martin
+        text: "Nora. I was going to give it back."
+    interactions:
+      - id: a1
+        kind: choice
+        label: "How long have you known about this flight?"
+        say:
+          - speaker: martin
+            text: "Since June, when she got the job. I kept thinking she'd change her mind. Then it was Thursday."
+            simple: "Since June, when she got the job. I thought she would not go. Then suddenly it was Thursday."
+          - { speaker: nora, text: "I've wanted that job for three years. You know that better than anyone." }
+      - { id: a2, kind: choice, label: "Go, Nora. Your bus won't wait.", goto: s55 }
+      - { id: a3, kind: choice, label: "You've got a few minutes, if you want to talk.", goto: s70 }
+
+  - id: s55
+    lines:
+      - { text: "Nora puts the passport inside her coat and leaves the note on the counter. She doesn't look at him." }
+      - { speaker: nora, text: "Thank you. I mean it." }
+      - { text: "The street door closes. Martin sits down on the sofa and stares at the empty box." }
+      - speaker: martin
+        text: "Are you going to report this? I'd understand."
+        simple: "Will you tell the manager? I can understand that."
+    interactions:
+      - id: a1
+        kind: write
+        rule: duration
+        label: "Write down what happened, for Joyce."
+        hint_pt: "Conte o que aconteceu e desde quando a caixa estava na portaria (desde as três da tarde)."
+        goto: s91
+
+  - id: s70
+    lines:
+      - { speaker: martin, text: "I'm not asking you to stay. Well. I was. I know how that sounds." }
+      - speaker: nora
+        text: "It sounds like you hid my passport, Martin."
+        simple: "You hid my passport, Martin. That is what it sounds like."
+      - { speaker: martin, text: "Yes. It was a rotten thing to do. I'm sorry." }
+      - { text: "For a while, the only sound is the rain. It's the first time tonight that nobody is in a hurry." }
+    interactions:
+      - { id: a1, kind: choice, label: "Nora, what about your bus?", goto: s75 }
+      - { id: a2, kind: choice, label: "Maybe you two need more than a few minutes.", goto: s95 }
+
+  - id: s75
+    lines:
+      - { text: "Nora picks up her suitcase. At the door, she turns round." }
+      - { speaker: nora, text: "Water the plant on the balcony. It's been dry since August, hasn't it?" }
+      - { speaker: martin, text: "No. I've watered it every Sunday." }
+      - { text: "She looks at him for a long moment. Then she borrows your pen and writes her new address on the back of his note." }
+    interactions:
+      - id: a1
+        kind: write
+        rule: duration
+        label: "She asks about you while she writes. Answer her."
+        hint_pt: "Nora pergunta há quanto tempo você faz esse tipo de trabalho, ou estuda inglês. Responda do seu jeito."
+        goto: s92
+
+  - id: s60
+    time: "12:25 a.m."
+    lines:
+      - { text: "Martin comes up from the car park, shaking the water off his jacket. He doesn't seem to be in any hurry." }
+      - speaker: martin
+        text: "It's late, Nora. Stay tonight. We can look for your passport in the morning."
+        simple: "It is very late, Nora. Sleep here. We can look for your passport tomorrow."
+      - speaker: nora
+        text: "In the morning I'm supposed to be in the air."
+        simple: "Tomorrow morning I need to be on the plane."
+    interactions:
+      - id: a1
+        kind: examine
+        label: "Look at the box under the desk."
+        say:
+          - { facts: [held_box], text: "A shoebox tied with string. On the lid: N. Friday. Not before." }
+      - { id: a2, kind: choice, label: "Nora, open this box before you do anything else.", when: { exposed: held_box }, goto: s80 }
+      - { id: a3, kind: choice, label: "It's not my business. Good night to you both.", goto: s65 }
+
+  - id: s80
+    time: "12:31 a.m."
+    lines:
+      - { speaker: martin, text: "Leave that, please. It isn't time yet." }
+      - { speaker: nora, text: "It's got my initial on it." }
+      - { text: "She opens it. Her passport is inside, with her ticket and a note that begins: I couldn't say goodbye." }
+      - { speaker: nora, text: "You hid it. You were going to sit here and help me look for it." }
+      - { text: "Through the window, the airport bus goes past, bright and almost empty." }
+    interactions:
+      - { id: a1, kind: choice, label: "I'm calling you a taxi right now.", goto: s94 }
+
+  - id: s65
+    time: "12:40 a.m."
+    lines:
+      - { text: "They take the lift together. Nora doesn't look happy, but she has nowhere else to go." }
+      - { text: "The box is still under the desk. It's Friday now, and there's nobody here to give it to." }
+    interactions:
+      - id: a1
+        kind: write
+        rule: duration
+        label: "Leave a note about the night for Joyce."
+        hint_pt: "Conte quem chegou e há quanto tempo a chuva cai ou a caixa está no balcão (desde as três da tarde)."
+        goto: s93
+
+  - id: s91
+    time: "6:00 a.m."
+    ending: true
+    lines:
+      - { text: "Joyce arrives with two coffees and reads your entry without sitting down." }
+      - { speaker: joyce, text: "He hid it? And I wrote Friday in my own book, like a good girl." }
+      - { text: "She rubs the pencil line off the list of residents. Then she thinks about it, and crosses out the other name instead." }
+
+  - id: s92
+    time: "6:00 a.m."
+    ending: true
+    lines:
+      - { text: "The desk phone buzzes. It's a message from a number you don't know." }
+      - { text: "On board. Window seat. Tell him the plant likes water on Sundays, not the whole bottle." }
+      - { text: "You pass it on. Martin, who has been on the sofa all night, laughs and then covers his face. It was a proper goodbye, at least." }
+
+  - id: s93
+    time: "3:00 p.m."
+    ending: true
+    lines:
+      - { text: "Joyce calls you in the afternoon. Nora came down at noon, asked for the box, and opened it at the desk." }
+      - { speaker: joyce, text: "Her passport was in there. Her flight left at six." }
+      - { text: "Joyce says there was no shouting. Nora read the note, asked for a taxi, and left the key to 5C on the counter." }
+      - { speaker: joyce, text: "She's booked another flight. No idea if the job will wait." }
+
+  - id: s94
+    time: "5:40 a.m."
+    ending: true
+    lines:
+      - { text: "The taxi cost her a fortune. Your phone shows a photo of a boarding gate and one word: Made it." }
+      - { text: "Martin is still in the lobby. He asks if you think she'll ever answer him." }
+      - { text: "You look at the empty box, and you let him wonder." }
+
+  - id: s95
+    time: "6:00 a.m."
+    ending: true
+    lines:
+      - { text: "They talk on the sofa for half the night. You hear only pieces: August, the job, her mother, the plant." }
+      - { text: "The bus is long gone. At four, Nora stands up and asks you for a taxi. Martin offers to drive. She thinks about it." }
+      - { speaker: nora, text: "No. You've had my passport since Sunday. You don't get the last hour as well." }
+      - { text: "She shakes his hand, which seems to hurt him more than anything, and goes out to wait in the rain." }
+
+glossary:
+  - { id: g1, forms: [killing me], pt: "me matando (doendo muito)", en: "hurting a lot" }
+  - { id: g2, forms: [dropped off], pt: "deixou (algo) em um lugar", en: "brought something and left it" }
+  - { id: g3, forms: [hold on to], pt: "guardar, ficar com", en: "to keep something for some time" }
+  - { id: g4, forms: [written it down, write down], pt: "anotado, anotar", en: "to put information on paper" }
+  - { id: g5, forms: [tied with string], pt: "amarrada com barbante", en: "closed with a thin cord" }
+  - { id: g6, forms: [I've got this], pt: "deixa comigo", en: "I can take care of it" }
+  - { id: g7, forms: [in a real hurry, in any hurry, in a hurry], pt: "com pressa", en: "needing to move or act quickly" }
+  - { id: g8, forms: [on paper], pt: "no papel, oficialmente", en: "officially, according to documents" }
+  - { id: g9, forms: [the whole point], pt: "justamente a questão", en: "the main reason or problem" }
+  - { id: g10, forms: [just like that], pt: "assim, sem mais nem menos", en: "without any check or reason" }
+  - { id: g11, forms: [hand it over, hand over], pt: "entregar", en: "to give something to someone" }
+  - { id: g12, forms: [moved out], pt: "mudou-se, saiu de casa", en: "left a home for good" }
+  - { id: g13, forms: [on my way], pt: "a caminho", en: "already coming" }
+  - { id: g14, forms: [no need to], pt: "não precisa", en: "it isn't necessary to" }
+  - { id: g15, forms: [except for], pt: "a não ser por", en: "apart from" }
+  - { id: g16, forms: [upside down], pt: "de cabeça para baixo, revirado", en: "searched completely, in a mess" }
+  - { id: g17, forms: [folded note], pt: "bilhete dobrado", en: "a short message on folded paper" }
+  - { id: g18, forms: [change her mind], pt: "mudar de ideia", en: "to decide something different" }
+  - { id: g19, forms: [I mean it], pt: "é de verdade", en: "I'm being sincere" }
+  - { id: g20, forms: [report this], pt: "denunciar, registrar isso", en: "to tell someone in charge" }
+  - { id: g21, forms: [rotten thing to do], pt: "coisa muito errada de se fazer", en: "a very unkind action" }
+  - { id: g22, forms: [turns round], pt: "se vira", en: "moves to face the other way" }
+  - { id: g23, forms: [supposed to], pt: "deveria (era o esperado)", en: "expected to" }
+  - { id: g24, forms: [not my business], pt: "não é da minha conta", en: "not something I should decide" }
+  - { id: g25, forms: [nowhere else to go], pt: "nenhum outro lugar para ir", en: "no other place to stay" }
+  - { id: g26, forms: [rubs the pencil line off], pt: "apaga o risco de lápis", en: "removes the pencil line" }
+  - { id: g27, forms: [crosses out], pt: "risca", en: "draws a line through something" }
+  - { id: g28, forms: [pass it on], pt: "repassa o recado", en: "to give a message to someone else" }
+  - { id: g29, forms: [cost her a fortune], pt: "custou uma fortuna", en: "was very expensive for her" }
+  - { id: g30, forms: [boarding gate], pt: "portão de embarque", en: "the door where passengers get on a plane" }
+  - { id: g31, forms: [Made it], pt: "Consegui (cheguei a tempo)", en: "arrived in time" }
+  - { id: g32, forms: [long gone], pt: "já foi há muito tempo", en: "left a long time ago" }
+  - { id: g33, forms: [as well], pt: "também", en: "too" }
+  - { id: g34, forms: [drawer], pt: "gaveta", en: "a box that slides out of furniture" }
+  - { id: g35, forms: [lid], pt: "tampa", en: "the top of a box" }
+  - { id: g36, forms: [car park], pt: "estacionamento (inglês britânico)", en: "a place for cars" }

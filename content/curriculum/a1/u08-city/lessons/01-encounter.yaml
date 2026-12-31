@@ -1,0 +1,186 @@
+id: lesson.a1.u08.l01
+unit: A1-08
+title: "Turn left"
+goal_pt: "Explicar um caminho e pedir para repetir."
+minutes: 10
+components: [grammar.imperatives, grammar.movement-prepositions, lexis.city]
+intro:
+  - title_pt: "Dar instruções"
+    body_pt: "Use só o verbo, sem you. Para negar, comece com don't."
+    examples:
+      - { en: "Turn left at the bank.", pt: "Vire à esquerda no banco." }
+      - { en: "Don't cross the street.", pt: "Não atravesse a rua." }
+  - title_pt: "O caminho"
+    body_pt: "Go straight é seguir em frente. Past é passar por. Across from é em frente a."
+    examples:
+      - { en: "Go straight for two blocks.", pt: "Siga em frente por duas quadras." }
+      - { en: "Go past the school.", pt: "Passe pela escola." }
+  - title_pt: "Não entendi"
+    body_pt: "Peça de novo sem vergonha."
+    examples:
+      - { en: "Sorry, can you say that again?", pt: "Desculpe, pode repetir?" }
+      - { en: "So, I turn right here?", pt: "Então eu viro à direita aqui?" }
+exercises:
+  - id: ex.a1.u08.l01.e01
+    type: choice
+    objective: obj.a1.follow-directions
+    components: [lexis.city]
+    strength: recognition
+    prompt_en: "Go straight and take the second street on the right."
+    support_pt: "O que você faz?"
+    options:
+      - { id: a, text: "Entra na primeira rua à direita" }
+      - { id: b, text: "Entra na segunda rua à esquerda" }
+      - { id: c, text: "Entra na segunda rua à direita" }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "Preste atenção no número da rua e no lado."
+    explain_pt: "The second street on the right é a segunda rua à direita."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u08.l01.e02
+    type: choice
+    objective: obj.a1.give-directions
+    components: [grammar.imperatives]
+    strength: recognition
+    prompt_en: "Choose the correct instruction."
+    support_pt: "Você quer dizer: vire à esquerda."
+    options:
+      - { id: a, text: "You turning left." }
+      - { id: b, text: "Turn left." }
+      - { id: c, text: "To turn left." }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Instrução é só o verbo."
+    explain_pt: "Turn left. Sem you, sem to e sem -ing."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u08.l01.e03
+    type: free_text
+    objective: obj.a1.give-directions
+    components: [grammar.movement-prepositions]
+    strength: guided
+    prompt_en: "Go ___ the bridge. The museum is on the other side."
+    support_pt: "Escreva só a palavra que falta: atravesse a ponte."
+    grading:
+      mode: accepted_list
+      accept:
+        - "across"
+        - "over"
+        - "Go across the bridge. The museum is on the other side."
+        - "Go over the bridge. The museum is on the other side."
+    hint_pt: "Você vai de um lado ao outro."
+    explain_pt: "Go across the bridge ou over the bridge."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u08.l01.e04
+    type: choice
+    objective: obj.a1.ask-repeat
+    components: [lexis.city]
+    strength: recognition
+    prompt_en: "The station is on Green Street, next to the park."
+    support_pt: "Você não ouviu o nome da rua. O que diz?"
+    options:
+      - { id: a, text: "Sorry, which street?" }
+      - { id: b, text: "Sorry, I'm a street." }
+      - { id: c, text: "Sorry, where are you from?" }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Você quer saber qual rua."
+    explain_pt: "Sorry, which street? pergunta só a parte que faltou."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u08.l01.e05
+    type: free_text
+    objective: obj.a1.give-directions
+    components: [grammar.imperatives]
+    strength: guided
+    prompt_en: "___ take the bus on Sunday. It's very slow."
+    support_pt: "Escreva só a palavra que falta: não pegue."
+    grading:
+      mode: accepted_list
+      accept:
+        - "Don't"
+        - "Do not"
+        - "Don't take the bus on Sunday. It's very slow."
+        - "Do not take the bus on Sunday. It's very slow."
+    hint_pt: "É a negação de uma instrução."
+    explain_pt: "Don't take the bus. Para negar uma instrução, comece com don't."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u08.l01.e06
+    type: free_text
+    objective: obj.a1.follow-directions
+    components: [grammar.movement-prepositions]
+    strength: guided
+    prompt_en: "Get ___ the bus at Central Station."
+    support_pt: "Escreva só a palavra que falta: desça do ônibus."
+    grading:
+      mode: accepted_list
+      accept:
+        - "off"
+        - "Get off the bus at Central Station."
+    hint_pt: "É o contrário de get on."
+    explain_pt: "Get on é subir no ônibus, e get off é descer."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u08.l01.e07
+    type: free_text
+    objective: obj.a1.give-directions
+    components: [grammar.imperatives, lexis.city]
+    strength: free
+    prompt_en: "How do I get to your house from the bus stop?"
+    support_pt: "Explique um caminho de 3 passos."
+    grading:
+      mode: rubric
+      accept:
+        - "Go straight for one block. Turn left at the pharmacy. My house is next to the bakery."
+    hint_pt: "Go straight… Turn… It's next to…"
+    explain_pt: "Um verbo por passo, e um ponto fácil de achar no fim."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u08.l01.t01
+    type: free_text
+    objective: obj.a1.give-directions
+    components: [grammar.movement-prepositions, lexis.city]
+    strength: transfer
+    prompt_en: "Help! Main Street is closed. I'm at the park and I need to get to the station."
+    support_pt: "A rua principal está fechada. Invente um caminho que não passe por ela."
+    grading:
+      mode: rubric
+      accept:
+        - "Don't take Main Street. Go past the park and turn right on Lake Street. The station is on the left."
+    hint_pt: "Comece com Don't take Main Street."
+    explain_pt: "Diga o que evitar com don't e dê os passos novos."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

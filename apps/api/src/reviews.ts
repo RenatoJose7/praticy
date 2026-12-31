@@ -7,8 +7,10 @@ import { ApiError } from "./errors.ts";
 import { hashKey, readBody } from "./http.ts";
 import type { SessionEnv } from "./session.ts";
 
-/** Teto do site inteiro. Com os textos no tamanho máximo, fica abaixo de US$ 0,05 por dia. */
-const PER_DAY = 40;
+/** Por pessoa, para ninguém gastar sozinho a cota de todos. */
+const PER_PERSON = 10;
+/** Teto do site inteiro. Com os textos no tamanho máximo, fica abaixo de US$ 0,40 por dia. */
+const PER_DAY = 300;
 const DAY = 24 * 60 * 60;
 
 export function reviewRoutes(
@@ -18,14 +20,17 @@ export function reviewRoutes(
 ): void {
   const { store, content, ai } = deps;
   const access = new Map<string, "none" | "free_tier" | "paid">();
+  const take = async (key: string, limit: number) =>
+    store.takeRateLimit(await hashKey(deps.rateLimitSecret, key), limit, DAY);
   const gateway =
     ai &&
     createGateway({
       provider: ai,
       isEnabled: async () => (await store.readFlags()).ai_enabled,
       accessOf: async (userId) => access.get(userId) ?? "none",
-      reserve: async () =>
-        store.takeRateLimit(await hashKey(deps.rateLimitSecret, "ai:day"), PER_DAY, DAY),
+      // A pessoa primeiro: quem já passou do seu limite não consome o do site.
+      reserve: async (userId) =>
+        (await take(`ai:day:${userId}`, PER_PERSON)) && (await take("ai:day", PER_DAY)),
       record: (userId, usage) => store.recordAiUsage(userId, usage),
     });
 

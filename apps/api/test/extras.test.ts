@@ -22,8 +22,8 @@ beforeAll(async () => {
 afterAll(() => t.db.close());
 
 const json = async <T>(res: Response | Promise<Response>) => (await (await res).json()) as T;
-const allow = (who: Person) =>
-  t.db.query("update public.profile set ai_access = 'paid' where id = $1", [who.id]);
+const setAccess = (who: Person, access: "none" | "paid") =>
+  t.db.query("update public.profile set ai_access = $2 where id = $1", [who.id, access]);
 const play = (who: Person, view: SceneView, id: string, text?: string) =>
   json<{ view: SceneView }>(
     who.send(
@@ -59,7 +59,6 @@ describe("correção por IA", () => {
 
   it("corrige a aula sem mandar quem escreveu nem mexer no progresso", async () => {
     const who = await t.newAccount("ia@example.test");
-    await allow(who);
     const freeText = t.deps.content.lessons
       .flatMap((l) => [...l.exercises, ...l.transfer])
       .find((e) => e.grading.mode === "rubric");
@@ -76,7 +75,6 @@ describe("correção por IA", () => {
 
   it("na história, só corrige cena já vista e não manda segredo", async () => {
     const who = await t.newAccount("ia-historia@example.test");
-    await allow(who);
     const start = await open(who);
     const target = await advance(who, start, (v) => v.interactions.some((a) => a.kind === "write"));
     const write = target.interactions.find((a) => a.kind === "write")?.id;
@@ -109,6 +107,7 @@ describe("correção por IA", () => {
       .find((e) => e.type === "free_text")?.id;
     const body = { ...EXERCISE, exerciseId: id };
     const guest = await t.newAccount("sem-ia@example.test");
+    await setAccess(guest, "none");
     generate.mockClear();
     expect(await json(guest.send("POST", "/writing/feedback", body))).toEqual({
       review: null,
@@ -116,11 +115,18 @@ describe("correção por IA", () => {
     });
     expect((await t.browser().send("POST", "/writing/feedback", body)).status).toBe(401);
     expect(generate).not.toHaveBeenCalled();
-    await allow(guest);
-    let last: ReviewReply = { review: null };
-    for (let i = 0; i < 41; i++) last = await json(guest.send("POST", "/writing/feedback", body));
-    expect(last).toEqual({ review: null, reason: "quota_exhausted" });
-    expect(generate.mock.calls.length).toBeLessThanOrEqual(40);
+    await setAccess(guest, "paid");
+    const send = (who: Person) => json<ReviewReply>(who.send("POST", "/writing/feedback", body));
+    const spent = { review: null, reason: "quota_exhausted" };
+    for (let i = 0; i < 10; i++) expect(await send(guest)).toEqual({ review: REVIEW });
+    expect(await send(guest)).toEqual(spent);
+    expect(generate).toHaveBeenCalledTimes(10);
+    // O limite é de cada um: outra pessoa continua, até o teto do site.
+    const next = await t.newAccount("ia-vizinha@example.test");
+    expect(await send(next)).toEqual({ review: REVIEW });
+    await t.db.query("update public.rate_limit set hits = 300 where hits > 10");
+    expect(await send(next)).toEqual(spent);
+    expect(generate).toHaveBeenCalledTimes(11);
   });
 });
 

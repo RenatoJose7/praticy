@@ -1,0 +1,182 @@
+id: lesson.a1.u09.l01
+unit: A1-09
+title: "I'm on my way"
+goal_pt: "Dizer o que está acontecendo agora."
+minutes: 10
+components: [grammar.present-continuous, grammar.now-vs-usually, lexis.right-now]
+intro:
+  - title_pt: "Agora, neste momento"
+    body_pt: "Use am, is ou are, e o verbo com -ing."
+    examples:
+      - { en: "I'm waiting for the bus.", pt: "Estou esperando o ônibus." }
+      - { en: "They're having lunch.", pt: "Eles estão almoçando." }
+  - title_pt: "Agora ou sempre"
+    body_pt: "Com -ing, é agora. Com o verbo simples, é costume."
+    examples:
+      - { en: "I'm working today.", pt: "Estou trabalhando hoje." }
+      - { en: "I work on Mondays.", pt: "Eu trabalho às segundas." }
+  - title_pt: "Estou chegando"
+    body_pt: "Quando você está no caminho, diga I'm on my way."
+    examples:
+      - { en: "I'm on my way.", pt: "Estou a caminho." }
+      - { en: "I'm running late.", pt: "Estou atrasado(a)." }
+exercises:
+  - id: ex.a1.u09.l01.e01
+    type: choice
+    objective: obj.a1.say-now
+    components: [grammar.present-continuous]
+    strength: recognition
+    prompt_en: "Where's Ana? She ___ to her mother."
+    support_pt: "Escolha as palavras que faltam: ela está falando agora."
+    options:
+      - { id: a, text: "is talking" }
+      - { id: b, text: "talking" }
+      - { id: c, text: "talks is" }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "São duas partes: is e o verbo com -ing."
+    explain_pt: "She is talking to her mother. Sem is, a frase fica incompleta."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u09.l01.e02
+    type: choice
+    objective: obj.a1.now-vs-usually
+    components: [grammar.now-vs-usually]
+    strength: recognition
+    prompt_en: "I usually drive, but today I'm taking the bus."
+    support_pt: "O que a pessoa faz normalmente?"
+    options:
+      - { id: a, text: "Pega ônibus" }
+      - { id: b, text: "Vai a pé" }
+      - { id: c, text: "Vai de carro" }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "Usually mostra o costume."
+    explain_pt: "I usually drive: o costume é ir de carro. Hoje é diferente."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u09.l01.e03
+    type: free_text
+    objective: obj.a1.say-now
+    components: [grammar.present-continuous]
+    strength: guided
+    prompt_en: "What ___ you doing?"
+    support_pt: "Escreva só a palavra que falta: o que você está fazendo?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "are"
+        - "What are you doing?"
+    hint_pt: "É a forma de be para you."
+    explain_pt: "What are you doing? É a pergunta para agora."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u09.l01.e04
+    type: free_text
+    objective: obj.a1.say-now
+    components: [lexis.right-now]
+    strength: guided
+    prompt_en: "I'm ___ my way."
+    support_pt: "Escreva só a palavra que falta: estou a caminho."
+    grading:
+      mode: accepted_list
+      accept:
+        - "on"
+        - "I'm on my way."
+    hint_pt: "É uma palavra de duas letras."
+    explain_pt: "I'm on my way quer dizer que você já saiu e está indo."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u09.l01.e05
+    type: choice
+    objective: obj.a1.now-vs-usually
+    components: [grammar.now-vs-usually]
+    strength: recognition
+    prompt_en: "Look! It ___."
+    support_pt: "Você está na janela e vê a chuva. Escolha."
+    options:
+      - { id: a, text: "rains" }
+      - { id: b, text: "is raining" }
+      - { id: c, text: "rain" }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Look! mostra que é agora."
+    explain_pt: "It's raining: está chovendo agora. It rains fala do que costuma acontecer."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u09.l01.e06
+    type: free_text
+    objective: obj.a1.now-vs-usually
+    components: [grammar.now-vs-usually]
+    strength: guided
+    prompt_en: "He ___ (work) from home every Friday."
+    support_pt: "Escreva o verbo na forma certa. É um costume."
+    grading:
+      mode: accepted_list
+      accept:
+        - "works"
+        - "He works from home every Friday."
+    hint_pt: "Every Friday é costume. E é he."
+    explain_pt: "He works from home every Friday. Costume usa o verbo simples, com s para he."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u09.l01.e07
+    type: free_text
+    objective: obj.a1.say-now
+    components: [grammar.present-continuous]
+    strength: free
+    prompt_en: "Hi! What are you doing right now?"
+    support_pt: "Escreva 2 ou 3 frases: o que você está fazendo e o que outra pessoa está fazendo."
+    grading:
+      mode: rubric
+      accept:
+        - "I'm studying English. My son is watching TV. We're waiting for dinner."
+    hint_pt: "I'm …ing. My… is …ing."
+    explain_pt: "Use am, is ou are e o verbo com -ing."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u09.l01.t01
+    type: free_text
+    objective: obj.a1.say-now
+    components: [grammar.present-continuous, lexis.right-now]
+    strength: transfer
+    prompt_en: "Where are you? The movie starts in ten minutes!"
+    support_pt: "Você está atrasado(a). Responda dizendo onde está e o que está fazendo."
+    grading:
+      mode: rubric
+      accept:
+        - "Sorry! I'm on my way. I'm getting off the bus now."
+    hint_pt: "Peça desculpa e use I'm on my way."
+    explain_pt: "I'm on my way, e o que você está fazendo com -ing."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

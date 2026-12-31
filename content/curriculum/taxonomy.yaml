@@ -1,5 +1,5 @@
 # IDs são permanentes: renomear é criar outro com `replaces`.
-# Só as duas unidades da fatia vertical. As demais entram com seus lotes
+# As unidades entram por lotes, uma aula por unidade primeiro
 # (docs/requirements/curriculum-a1-b1.md).
 components:
   - { id: grammar.be-present, level: A1 }
@@ -9,6 +9,39 @@ components:
   - { id: grammar.present-perfect-duration, level: B1 }
   - { id: grammar.for-since, level: B1 }
   - { id: sound.weak-been, level: B1 }
+  # lote a1 c
+  - { id: grammar.possessives, level: A1 }
+  - { id: grammar.have, level: A1 }
+  - { id: lexis.family, level: A1 }
+  - { id: grammar.present-simple, level: A1 }
+  - { id: grammar.frequency-adverbs, level: A1 }
+  - { id: lexis.time, level: A1 }
+  - { id: grammar.there-is, level: A1 }
+  - { id: grammar.place-prepositions, level: A1 }
+  - { id: lexis.home, level: A1 }
+  - { id: grammar.demonstratives, level: A1 }
+  - { id: grammar.how-much-many, level: A1 }
+  - { id: lexis.shopping, level: A1 }
+  - { id: grammar.would-like, level: A1 }
+  - { id: grammar.some-any, level: A1 }
+  - { id: lexis.food, level: A1 }
+  - { id: grammar.can-ability, level: A1 }
+  - { id: lexis.work, level: A1 }
+  - { id: grammar.imperatives, level: A1 }
+  - { id: grammar.movement-prepositions, level: A1 }
+  - { id: lexis.city, level: A1 }
+  - { id: grammar.present-continuous, level: A1 }
+  - { id: grammar.now-vs-usually, level: A1 }
+  - { id: lexis.right-now, level: A1 }
+  - { id: grammar.past-simple, level: A1 }
+  - { id: grammar.was-were, level: A1 }
+  - { id: lexis.past-time, level: A1 }
+  - { id: grammar.going-to, level: A1 }
+  - { id: grammar.want-to, level: A1 }
+  - { id: lexis.invitations, level: A1 }
+  - { id: lexis.hosting, level: A1 }
+  - { id: lexis.repair-phrases, level: A1 }
+  # lote a1 fim
 
 objectives:
   - id: obj.a1.introduce
@@ -31,3 +64,117 @@ objectives:
     unit: B1-02
     skills: [listening]
     components: [grammar.for-since]
+  # lote a1 o
+  - id: obj.a1.describe-people
+    unit: A1-02
+    skills: [speaking, writing]
+    components: [grammar.possessives, lexis.family, grammar.have]
+  - id: obj.a1.ask-personal
+    unit: A1-02
+    skills: [speaking, listening]
+    components: [grammar.have, lexis.family]
+  - id: obj.a1.routine
+    unit: A1-03
+    skills: [speaking, writing]
+    components: [grammar.present-simple, grammar.frequency-adverbs, lexis.time]
+  - id: obj.a1.times
+    unit: A1-03
+    skills: [listening]
+    components: [lexis.time]
+  - id: obj.a1.ask-habits
+    unit: A1-03
+    skills: [speaking]
+    components: [grammar.present-simple]
+  - id: obj.a1.describe-place
+    unit: A1-04
+    skills: [speaking, writing]
+    components: [grammar.there-is, grammar.place-prepositions, lexis.home]
+  - id: obj.a1.follow-location
+    unit: A1-04
+    skills: [listening, reading]
+    components: [grammar.place-prepositions, lexis.home]
+  - id: obj.a1.ask-price
+    unit: A1-05
+    skills: [speaking, listening]
+    components: [lexis.shopping, grammar.demonstratives, grammar.how-much-many]
+  - id: obj.a1.choose-item
+    unit: A1-05
+    skills: [speaking]
+    components: [lexis.shopping, grammar.how-much-many, grammar.demonstratives]
+  - id: obj.a1.read-prices
+    unit: A1-05
+    skills: [reading]
+    components: [lexis.shopping]
+  - id: obj.a1.order-food
+    unit: A1-06
+    skills: [speaking]
+    components: [grammar.would-like, grammar.some-any, lexis.food]
+  - id: obj.a1.read-menu
+    unit: A1-06
+    skills: [reading]
+    components: [lexis.food]
+  - id: obj.a1.state-restriction
+    unit: A1-06
+    skills: [speaking, writing]
+    components: [lexis.food, grammar.would-like]
+  - id: obj.a1.say-job
+    unit: A1-07
+    skills: [speaking, writing]
+    components: [lexis.work, grammar.can-ability]
+  - id: obj.a1.say-ability
+    unit: A1-07
+    skills: [speaking]
+    components: [grammar.can-ability, lexis.work]
+  - id: obj.a1.job-note
+    unit: A1-07
+    skills: [reading]
+    components: [lexis.work]
+  - id: obj.a1.follow-directions
+    unit: A1-08
+    skills: [listening, reading]
+    components: [lexis.city, grammar.movement-prepositions]
+  - id: obj.a1.give-directions
+    unit: A1-08
+    skills: [speaking, writing]
+    components: [grammar.imperatives, grammar.movement-prepositions, lexis.city]
+  - id: obj.a1.ask-repeat
+    unit: A1-08
+    skills: [speaking]
+    components: [lexis.city]
+  - id: obj.a1.say-now
+    unit: A1-09
+    skills: [speaking, writing]
+    components: [grammar.present-continuous, lexis.right-now]
+  - id: obj.a1.now-vs-usually
+    unit: A1-09
+    skills: [writing]
+    components: [grammar.now-vs-usually]
+  - id: obj.a1.past-events
+    unit: A1-10
+    skills: [speaking, writing]
+    components: [grammar.past-simple, grammar.was-were, lexis.past-time]
+  - id: obj.a1.ask-past
+    unit: A1-10
+    skills: [speaking]
+    components: [grammar.past-simple]
+  - id: obj.a1.understand-past
+    unit: A1-10
+    skills: [listening, reading]
+    components: [lexis.past-time]
+  - id: obj.a1.state-plans
+    unit: A1-11
+    skills: [speaking, writing]
+    components: [grammar.going-to]
+  - id: obj.a1.invite
+    unit: A1-11
+    skills: [speaking, writing]
+    components: [lexis.invitations, grammar.want-to]
+  - id: obj.a1.host-visitor
+    unit: A1-12
+    skills: [speaking, writing, listening, reading]
+    components: [lexis.hosting, lexis.repair-phrases]
+  - id: obj.a1.repair
+    unit: A1-12
+    skills: [speaking]
+    components: [lexis.repair-phrases]
+  # lote a1 fim

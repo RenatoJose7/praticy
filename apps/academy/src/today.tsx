@@ -1,10 +1,30 @@
-import type { LookedUpWord, Me, StoryCard, StudyBlock, StudyPlan } from "@praticy/contracts";
-import { Button, Character, Loading, Notice, ReportLink, Skeleton, useResource } from "@praticy/ui";
-import { useState } from "react";
+import type {
+  LookedUpWord,
+  Me,
+  Resume,
+  StoryCard,
+  StudyBlock,
+  StudyPlan,
+} from "@praticy/contracts";
+import {
+  Button,
+  Card,
+  Character,
+  dropLockedOutfit,
+  Loading,
+  Notice,
+  OUTFITS,
+  ReportLink,
+  Skeleton,
+  totalXp,
+  useResource,
+} from "@praticy/ui";
+import { type ReactNode, useState } from "react";
 import { Link, Redirect } from "wouter";
+import landscape from "./art/landscape.webp";
 import panorama from "./art/panorama.webp";
 import { isCourseLevel } from "./course.ts";
-import { Icon, LOCK } from "./icon.tsx";
+import { Icon } from "./icon.tsx";
 import { NEWS, NEWS_ICONS } from "./news.ts";
 import { PlacementInvite } from "./placement.tsx";
 import { CENTER, COLUMNS, LEFT, RIGHT, TITLE, TodaySkeleton } from "./skeletons.tsx";
@@ -39,13 +59,13 @@ function Week({ recent }: { recent: string[] }) {
   const count = days.filter((d) => d.done).length;
   return (
     <div>
-      <ul aria-hidden="true" className="grid max-w-72 grid-cols-7 gap-1.5 lg:gap-1">
+      <ul aria-hidden="true" className="grid max-w-72 grid-cols-7 gap-1.5 lg:gap-0.5 2xl:gap-1.5">
         {days.map((day) => (
           <li
             key={day.name}
             className={`grid aspect-square place-items-center rounded-full border-2 text-sm font-extrabold ${
               day.done
-                ? "border-primary bg-primary text-on-primary"
+                ? "border-sun bg-sun text-sun-ink"
                 : day.today
                   ? "border-primary text-primary"
                   : "border-line text-secondary"
@@ -64,16 +84,8 @@ function Week({ recent }: { recent: string[] }) {
   );
 }
 
-function Next({
-  block,
-  completed,
-  stories,
-}: {
-  block: StudyBlock | undefined;
-  completed: number;
-  /** Histórias publicadas: sem nenhuma, o botão levaria a uma tela vazia. */
-  stories: number;
-}) {
+/** Uma coisa só em destaque: o que ficou no meio, o teste de nível ou a próxima aula. */
+function Hero({ children }: { children: ReactNode }) {
   return (
     <section
       aria-label="Próximo passo"
@@ -84,57 +96,99 @@ function Next({
         style={{ backgroundImage: `url(${panorama})`, filter: "var(--art)" }}
         className="absolute inset-0 -z-10 bg-cover bg-bottom"
       />
-      <div className="grid gap-3 rounded-panel bg-surface p-5 sm:p-7">
-        {block ? (
-          <>
-            <h2 lang="en" className="text-4xl">
-              {block.title}
-            </h2>
-            <p className="text-lg">{block.goalPt}</p>
-            {block.reasonPt && <p className="font-bold text-primary">{block.reasonPt}</p>}
-            <p className="text-secondary">{detailsOf(block)}</p>
-            <p>
-              <Link
-                href={lessonPath(block)}
-                aria-label={`Começar: ${block.title}`}
-                className={BUTTON}
-              >
-                Começar
-              </Link>
-            </p>
-          </>
-        ) : (
-          <>
-            <h2 className="text-3xl">
-              {completed ? "Nada vencido hoje" : "As aulas estão a caminho"}
-            </h2>
-            <p className="text-lg">
-              {completed
-                ? "Daqui a uns dias, o que você estudou volta em outra situação."
-                : stories
-                  ? "As primeiras ainda estão em revisão. Enquanto isso, dá para praticar com uma história."
-                  : "As primeiras aulas e histórias ainda estão em revisão. Enquanto isso, veja o que vem no seu caminho."}
-            </p>
-            {stories > 0 && (
-              <p>
-                <a href="/stories/" className={BUTTON}>
-                  Jogar uma história
-                </a>
-              </p>
-            )}
-          </>
-        )}
-      </div>
+      <div className="rounded-panel bg-surface p-5 sm:p-7">{children}</div>
     </section>
   );
 }
 
-function Others({ blocks }: { blocks: StudyBlock[] }) {
+function Continue({ resume }: { resume: Resume }) {
+  const lesson = resume.kind === "lesson" ? resume : null;
+  const props = { "aria-label": `Continuar: ${resume.title}`, className: BUTTON };
+  return (
+    <div className="grid gap-3">
+      <h2 className="text-2xl">Continue de onde parou</h2>
+      <p lang="en" className="text-4xl leading-tight font-extrabold">
+        {resume.title}
+      </p>
+      {lesson ? (
+        <>
+          <p className="text-secondary">
+            Aula, {lesson.answered} de {lesson.total} exercícios feitos
+          </p>
+          <Bar value={lesson.answered} max={lesson.total} />
+          <p>
+            <Link href={`/aula/${lesson.lessonId}`} {...props}>
+              Continuar
+            </Link>
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="text-secondary">História. Ela continua na mesma cena.</p>
+          <p>
+            <a href="/stories/" {...props}>
+              Continuar
+            </a>
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Next({
+  block,
+  completed,
+  stories,
+}: {
+  block: StudyBlock | undefined;
+  completed: number;
+  /** Histórias publicadas: sem nenhuma, o botão levaria a uma tela vazia. */
+  stories: number;
+}) {
+  if (block)
+    return (
+      <div className="grid gap-3">
+        <h2 lang="en" className="text-4xl">
+          {block.title}
+        </h2>
+        <p className="text-lg">{block.goalPt}</p>
+        {block.reasonPt && <p className="font-bold text-primary">{block.reasonPt}</p>}
+        <p className="text-secondary">{detailsOf(block)}</p>
+        <p>
+          <Link href={lessonPath(block)} aria-label={`Começar: ${block.title}`} className={BUTTON}>
+            Começar
+          </Link>
+        </p>
+      </div>
+    );
+  return (
+    <div className="grid gap-3">
+      <h2 className="text-3xl">{completed ? "Nada vencido hoje" : "As aulas estão a caminho"}</h2>
+      <p className="text-lg">
+        {completed
+          ? "Daqui a uns dias, o que você estudou volta em outra situação."
+          : stories
+            ? "As primeiras ainda estão em revisão. Enquanto isso, dá para praticar com uma história."
+            : "As primeiras aulas e histórias ainda estão em revisão. Enquanto isso, veja o que vem no seu caminho."}
+      </p>
+      {stories > 0 && (
+        <p>
+          <a href="/stories/" className={BUTTON}>
+            Jogar uma história
+          </a>
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Others({ blocks, title }: { blocks: StudyBlock[]; title: string }) {
   if (!blocks.length) return null;
   return (
     <section aria-labelledby="depois" className="grid gap-3">
       <h2 id="depois" className="text-2xl">
-        Se sobrar tempo
+        {title}
       </h2>
       <ul className={`grid gap-3 ${blocks.length > 1 ? "sm:grid-cols-2" : ""}`}>
         {blocks.slice(0, 4).map((block) => (
@@ -161,7 +215,10 @@ function Words({ words }: { words: LookedUpWord[] }) {
   const [open, setOpen] = useState<string[]>([]);
   if (!words.length) return null;
   return (
-    <section aria-labelledby="palavras" className="grid gap-3">
+    <section
+      aria-labelledby="palavras"
+      className="grid gap-3 rounded-panel border-2 border-line bg-surface p-5"
+    >
       <div>
         <h2 id="palavras" className="text-2xl">
           Você lembra?
@@ -201,9 +258,15 @@ const STORY: Record<StoryCard["progress"], string> = {
   finished: "Você já terminou. Dá para voltar e escolher diferente.",
 };
 
-function Story() {
+/** `shown`: a história que já está em destaque no centro. `level`: o do teste, se houver. */
+function Story({ shown, level }: { shown?: string | undefined; level?: string | undefined }) {
   const { data, error } = useResource<StoryCard[]>("/stories");
-  const story = data?.find((s) => s.progress === "playing") ?? data?.[0];
+  const others = data?.filter((s) => s.id !== shown);
+  const story =
+    others?.find((s) => s.progress === "playing") ??
+    others?.find((s) => s.progress === "new" && s.level === level) ??
+    others?.find((s) => s.progress === "new") ??
+    others?.[0];
   if (!data && !error)
     return (
       <Loading label="Carregando a história">
@@ -232,55 +295,88 @@ function Story() {
   );
 }
 
-/** O mascote dentro da roda, que enche até a próxima etapa. O número está no texto ao lado. */
-function Ring({ current, needed }: { current: number; needed: number }) {
+/** Barra de avanço. O número sempre está em texto, ao lado. */
+function Bar({ value, max }: { value: number; max: number }) {
   return (
-    <div className="relative aspect-square w-28 sm:w-36 lg:w-full lg:max-w-48 2xl:max-w-60">
-      <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full -rotate-90">
-        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" strokeWidth="7" />
-        {current > 0 && (
-          <circle
-            cx="50"
-            cy="50"
-            r="46"
-            fill="none"
-            stroke="var(--primary)"
-            strokeWidth="7"
-            strokeLinecap="round"
-            pathLength={needed}
-            strokeDasharray={`${current} ${needed}`}
-          />
-        )}
-      </svg>
-      <div className="absolute inset-0 grid place-items-center">
-        <Character pose="teacher" className="w-[68%]" />
-      </div>
+    <div aria-hidden="true" className="h-4 overflow-hidden rounded-full bg-tint">
+      {value > 0 && (
+        <div style={{ width: `${(100 * value) / max}%` }} className="h-full rounded-full bg-sun" />
+      )}
     </div>
   );
 }
 
-/** Quem estuda: o mascote na roda de XP, o ponto de partida, a semana e o que já foi feito. */
+/** O que o XP libera em seguida. */
+function NextOutfit({ xp }: { xp: number }) {
+  const next = OUTFITS.find((o) => o.xp > xp);
+  return (
+    <Link
+      href="/guarda-roupa"
+      className="flex items-center gap-2 rounded-control bg-tint p-2 font-medium text-text no-underline hover:underline"
+    >
+      {next && (
+        <Character
+          pose="mug"
+          outfit={next.name}
+          className="w-14 shrink-0 opacity-60 grayscale 2xl:w-16"
+        />
+      )}
+      <span className="min-w-0 leading-tight">
+        <span className="block font-extrabold">{next ? next.label : "Guarda-roupa completo"}</span>
+        <span className="block text-sm">
+          {next ? `Faltam ${next.xp - xp} XP para esta roupa` : "Você liberou todas as roupas"}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+const STATS = {
+  lessons:
+    "M12 7v13M12 7C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 2 2-2 5-2.5 8.5-2V5C17 4.5 14 5 12 7Z",
+  stories: "M8.5 7.500a3.5 3.5 0 0 1 7 0M7 7.500h10l1 11H6ZM5.5 20.500h13",
+  words: "M4 5.500h16v11h-8l-4.5 4v-4H4ZM8 9.500h8M8 12.500h5",
+  friends:
+    "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.500a3.5 3.5 0 0 1 0 6.300M18 14.500c2.2.8 3.5 2.7 3.5 5.5",
+};
+
+/** Quem estuda: o mascote no cenário, o XP e o que ele libera, a semana e o que já foi feito. */
 function Profile({ me, plan }: { me: Me; plan: StudyPlan }) {
   const { start, placement, wordCount, experience, stories, completed, lessons } = plan;
   const done = [
-    { name: "Aulas", value: `${completed} de ${lessons.length}`, shown: lessons.length > 0 },
+    {
+      name: "Aulas",
+      icon: STATS.lessons,
+      value: `${completed} de ${lessons.length}`,
+      shown: lessons.length > 0,
+    },
     {
       name: "Histórias",
+      icon: STATS.stories,
       value: `${stories.finished} de ${stories.total}`,
       shown: stories.total > 0,
     },
-    { name: "Palavras consultadas", value: wordCount, shown: true },
+    { name: "Palavras", icon: STATS.words, value: wordCount, shown: true },
   ].filter((item) => item.shown);
   return (
-    <section aria-label="Seu perfil" className="grid min-w-0 grid-cols-1 content-start gap-5">
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 lg:grid-cols-1 lg:gap-3">
-        <Ring current={experience.current} needed={experience.needed} />
+    <section
+      aria-label="Seu perfil"
+      className="grid min-w-0 grid-cols-[8.5rem_minmax(0,1fr)] overflow-hidden rounded-panel border-2 border-line bg-surface sm:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-1"
+    >
+      <div className="relative isolate grid content-end justify-items-center overflow-hidden pt-12 lg:pt-10">
+        <div
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${landscape})`, filter: "var(--art)" }}
+          className="absolute inset-0 -z-10 bg-cover bg-bottom"
+        />
+        <p className="absolute top-3 left-3 rounded-full bg-sun px-3 py-0.5 font-extrabold text-sun-ink">
+          Etapa {experience.stage}
+        </p>
+        <Character pose="bubble" className="w-full max-w-52 lg:w-36 2xl:w-52" />
+      </div>
+      <div className="grid min-w-0 content-start gap-3 p-4">
         <div>
           <h2 className="text-2xl wrap-anywhere">{me.displayName}</h2>
-          <p className="font-bold">
-            <span className="text-primary">Etapa {experience.stage}</span> · {experience.current} de{" "}
-            {experience.needed} XP
-          </p>
           <p className="text-secondary">
             {start ? `Aulas a partir do ${start}` : "Nível: ainda não sabemos"}
           </p>
@@ -291,26 +387,42 @@ function Profile({ me, plan }: { me: Me; plan: StudyPlan }) {
             </Link>
           )}
         </div>
-      </div>
-      <Week recent={plan.recent} />
-      {/* Duas colunas no celular: a próxima aula não pode ficar longe. */}
-      <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-1">
-        <dl className="contents">
-          {done.map(({ name, value }) => (
-            <div
-              key={name}
-              className="flex items-center justify-between gap-3 border-t-2 border-line py-2"
-            >
-              <dt>{name}</dt>
-              <dd className="shrink-0 font-extrabold">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="flex items-center justify-between gap-3 border-t-2 border-line py-2 text-secondary">
-          <p>
-            Amigos <span className="block text-sm">Ainda não disponível</span>
+        <div className="grid gap-1">
+          <p className="font-extrabold">
+            {experience.current} de {experience.needed} XP
           </p>
-          <Icon path={LOCK} />
+          <Bar value={experience.current} max={experience.needed} />
+        </div>
+        <div className="hidden lg:block">
+          <NextOutfit xp={totalXp(experience)} />
+        </div>
+      </div>
+      <div className="col-span-full grid gap-4 border-t-2 border-line p-4">
+        <div className="lg:hidden">
+          <NextOutfit xp={totalXp(experience)} />
+        </div>
+        <Week recent={plan.recent} />
+        {/* Duas colunas no celular: a próxima aula não pode ficar longe. */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-1">
+          <dl className="contents">
+            {done.map(({ name, icon, value }) => (
+              <div key={name} className="items-center justify-between lg:flex">
+                <dt className="flex items-center gap-2">
+                  <span className="text-primary">
+                    <Icon path={icon} />
+                  </span>
+                  {name}
+                </dt>
+                <dd className="pl-7 font-extrabold lg:pl-0">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex items-start gap-2 text-secondary">
+            <Icon path={STATS.friends} />
+            <p className="leading-tight">
+              Amigos <span className="block text-sm">Ainda não disponível</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -358,7 +470,18 @@ export function Today({ me }: { me: Me }) {
   const { data, error, reload } = useResource<StudyPlan>("/study/today");
   if (!data && !error) return <TodaySkeleton />;
   if (data && !data.tutorialSeen) return <Redirect to="/tutorial" replace />;
-  const [first, ...others] = data?.blocks ?? [];
+  // Antes de desenhar o mascote, que lê a roupa guardada no aparelho.
+  if (data) dropLockedOutfit(totalXp(data.experience));
+  const resume = data?.resume;
+  const invite = data?.placement === "pending";
+  const blocks = data?.blocks ?? [];
+  const [first] = blocks;
+  // O que está em destaque não se repete na lista.
+  const others = resume
+    ? blocks.filter((b) => resume.kind === "story" || b.lessonId !== resume.lessonId)
+    : invite
+      ? blocks
+      : blocks.slice(1);
   const started = first?.level ?? data?.start ?? data?.lessons.at(-1)?.unit.slice(0, 2);
   return (
     <div className={COLUMNS}>
@@ -381,13 +504,31 @@ export function Today({ me }: { me: Me }) {
             <Profile me={me} plan={data} />
           </div>
           <div className={CENTER}>
-            {data.placement === "pending" && <PlacementInvite onSkip={reload} />}
-            <Next block={first} completed={data.completed} stories={data.stories.total} />
-            <Others blocks={others} />
+            <Hero>
+              {resume ? (
+                <Continue resume={resume} />
+              ) : invite ? (
+                <PlacementInvite onSkip={reload} />
+              ) : (
+                <Next block={first} completed={data.completed} stories={data.stories.total} />
+              )}
+            </Hero>
+            {resume && invite && (
+              <Card>
+                <PlacementInvite onSkip={reload} />
+              </Card>
+            )}
+            <Others
+              blocks={others}
+              title={invite && !resume ? "Ou comece por uma aula" : "Se sobrar tempo"}
+            />
             <Trail level={isCourseLevel(started) ? started : "A1"} lessons={data.lessons} />
           </div>
           <div className={RIGHT}>
-            <Story />
+            <Story
+              level={data?.start ?? undefined}
+              shown={resume?.kind === "story" ? resume.storyId : undefined}
+            />
             <Words words={data.words} />
             <News placement={data.placement} />
           </div>

@@ -27,7 +27,10 @@ export function LessonPage({ id, ai, sound }: { id: string; ai: boolean; sound: 
     `/lessons/${id}${elsewhere ? "?parte=outra-situacao" : ""}`,
   );
   // -1 é a explicação; depois, um exercício por vez.
-  const [step, setStep] = useState(elsewhere ? 0 : -1);
+  const [chosen, setStep] = useState<number | null>(null);
+  const resumeAt = data?.resumeAt ?? 0;
+  // Quem parou no meio volta ao exercício em que estava, sem passar pela explicação.
+  const step = chosen ?? (elsewhere ? resumeAt : resumeAt || -1);
   const top = useRef<HTMLHeadingElement>(null);
   const shown = useRef(step);
   useEffect(() => {
@@ -87,11 +90,16 @@ export function LessonPage({ id, ai, sound }: { id: string; ai: boolean; sound: 
               </ul>
             </Card>
           ))}
-          <Button onClick={() => setStep(0)}>Praticar</Button>
+          <Button onClick={() => setStep(resumeAt)}>Praticar</Button>
         </>
       )}
       {exercise && (
         <Exercise key={exercise.id} exercise={exercise} ai={ai} onDone={() => setStep(step + 1)} />
+      )}
+      {!elsewhere && chosen === null && step > 0 && (
+        <Button tone="plain" onClick={() => setStep(-1)} className="justify-self-center">
+          Rever a explicação
+        </Button>
       )}
       {step >= total && (
         <Card className="grid justify-items-center gap-4 text-center">

@@ -1,0 +1,189 @@
+id: lesson.a1.u07.l01
+unit: A1-07
+title: "What can you do?"
+goal_pt: "Explicar seu trabalho e dizer o que você sabe fazer."
+minutes: 10
+components: [grammar.can-ability, lexis.work]
+intro:
+  - title_pt: "Saber fazer"
+    body_pt: "Can serve para todas as pessoas e nunca muda. Depois dele, o verbo vem sem to."
+    examples:
+      - { en: "I can drive.", pt: "Eu sei dirigir." }
+      - { en: "She can speak Spanish.", pt: "Ela fala espanhol." }
+  - title_pt: "Não saber"
+    body_pt: "A negação é can't. Na pergunta, can vem primeiro."
+    examples:
+      - { en: "I can't cook.", pt: "Eu não sei cozinhar." }
+      - { en: "Can you use this program?", pt: "Você sabe usar este programa?" }
+  - title_pt: "Seu trabalho"
+    body_pt: "Diga onde trabalha com in ou for, e o que faz com o verbo simples."
+    examples:
+      - { en: "I work in an office.", pt: "Eu trabalho em um escritório." }
+      - { en: "I help customers.", pt: "Eu atendo clientes." }
+exercises:
+  - id: ex.a1.u07.l01.e01
+    type: choice
+    objective: obj.a1.say-ability
+    components: [grammar.can-ability]
+    strength: recognition
+    prompt_en: "She ___ three languages."
+    support_pt: "Escolha as palavras que faltam."
+    options:
+      - { id: a, text: "can speaks" }
+      - { id: b, text: "can speak" }
+      - { id: c, text: "cans speak" }
+    grading: { mode: key, accept: [b] }
+    hint_pt: "Depois de can, o verbo não muda."
+    explain_pt: "She can speak three languages. Nem can nem o verbo ganham s."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u07.l01.e02
+    type: choice
+    objective: obj.a1.job-note
+    components: [lexis.work]
+    strength: recognition
+    prompt_en: "Hi Sam, the meeting is at 3, not 2. Please bring your computer. Kate"
+    support_pt: "O que mudou?"
+    options:
+      - { id: a, text: "O horário" }
+      - { id: b, text: "O lugar" }
+      - { id: c, text: "A pessoa" }
+    grading: { mode: key, accept: [a] }
+    hint_pt: "Veja a parte com not."
+    explain_pt: "At 3, not 2: a reunião passou das 2 para as 3."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u07.l01.e03
+    type: free_text
+    objective: obj.a1.say-ability
+    components: [grammar.can-ability]
+    strength: guided
+    prompt_en: "I'm sorry, I ___ swim."
+    support_pt: "Escreva só a palavra que falta: não sei nadar."
+    grading:
+      mode: accepted_list
+      accept:
+        - "can't"
+        - "cannot"
+        - "can not"
+        - "I'm sorry, I can't swim."
+        - "I'm sorry, I cannot swim."
+        - "I'm sorry, I can not swim."
+    hint_pt: "É a negação de can."
+    explain_pt: "I can't swim. A forma inteira é cannot."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u07.l01.e04
+    type: choice
+    objective: obj.a1.say-job
+    components: [lexis.work]
+    strength: recognition
+    prompt_en: "What does your brother do?"
+    support_pt: "Escolha a melhor resposta."
+    options:
+      - { id: a, text: "He's doing fine." }
+      - { id: b, text: "He can do." }
+      - { id: c, text: "He's a driver. He works for a hotel." }
+    grading: { mode: key, accept: [c] }
+    hint_pt: "A pergunta é sobre a profissão."
+    explain_pt: "What does he do? pergunta a profissão. He's doing fine responde a How is he?"
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u07.l01.e05
+    type: free_text
+    objective: obj.a1.say-ability
+    components: [grammar.can-ability]
+    strength: guided
+    prompt_en: "you / can / me / help / ?"
+    support_pt: "Monte a pergunta: você pode me ajudar?"
+    grading:
+      mode: accepted_list
+      accept:
+        - "Can you help me?"
+    hint_pt: "Na pergunta, can vem primeiro."
+    explain_pt: "Can you help me? Serve para capacidade e para pedir ajuda."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u07.l01.e06
+    type: free_text
+    objective: obj.a1.say-job
+    components: [lexis.work]
+    strength: guided
+    prompt_en: "I work ___ a school."
+    support_pt: "Escreva só a palavra que falta."
+    grading:
+      mode: accepted_list
+      accept:
+        - "in"
+        - "at"
+        - "for"
+        - "I work in a school."
+        - "I work at a school."
+        - "I work for a school."
+    hint_pt: "É uma palavra de lugar, bem curta."
+    explain_pt: "I work in a school ou at a school. As duas formas servem."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+  - id: ex.a1.u07.l01.e07
+    type: free_text
+    objective: obj.a1.say-job
+    components: [grammar.can-ability, lexis.work]
+    strength: free
+    prompt_en: "Tell me about your job."
+    support_pt: "Escreva 3 frases: onde trabalha ou estuda, o que faz e uma coisa que sabe fazer."
+    grading:
+      mode: rubric
+      accept:
+        - "I work in a shop. I help customers every day. I can speak Spanish."
+    hint_pt: "I work in… I… I can…"
+    explain_pt: "Rotina usa o verbo simples. O que você sabe fazer usa can."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null
+transfer:
+  - id: ex.a1.u07.l01.t01
+    type: free_text
+    objective: obj.a1.say-ability
+    components: [grammar.can-ability, lexis.work]
+    strength: transfer
+    prompt_en: "Hi! We need someone for our team. Can you use a computer? Can you work on Saturdays?"
+    support_pt: "Responda ao recrutador: diga uma coisa que pode e uma que não pode fazer."
+    grading:
+      mode: rubric
+      accept:
+        - "Hi! Yes, I can use a computer. I can't work on Saturdays, but I can work on Fridays."
+    hint_pt: "Yes, I can… e I can't…"
+    explain_pt: "Responda com can e can't, e use but para ligar as duas."
+    status: pilot
+    review:
+      grammar: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      naturalness: "Claude Sonnet, às cegas, 2026-12-31: aprovada"
+      level: "Claude Sonnet, às cegas, 2026-12-31: adequado a A1"
+      human: null

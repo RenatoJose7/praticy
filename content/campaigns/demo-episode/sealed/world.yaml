@@ -16,8 +16,8 @@ scenes:
         text: "It's an easy job. The building closes at six. After that, nobody gets in without a badge."
         simple: "It's an easy job. The building closes at six. After six, people need a badge to come in."
       - speaker: dana
-        text: "Just one odd thing. Someone left a box under the desk. There's no name on it, and I couldn't figure out who it's for."
-        simple: "One strange thing. There is a box under the desk. It has no name. I don't know who it is for."
+        text: "Just one odd thing. Someone left a box under the desk this afternoon. There's no name on it, and I couldn't figure out who it's for."
+        simple: "One strange thing. Someone left a box under the desk this afternoon. It has no name. I don't know who it is for."
     interactions:
       - id: a1
         kind: choice
@@ -116,7 +116,7 @@ scenes:
       - { speaker: samuel, text: "Can you hear that? It sounds like music." }
     interactions:
       - { id: a1, kind: choice, label: "A man took a box upstairs. Maybe you should check.", goto: s55 }
-      - { id: a2, kind: choice, label: "I didn't hear anything.", goto: s56 }
+      - { id: a2, kind: choice, label: "I can't hear anything.", goto: s56 }
 
   - id: s55
     time: "9:40 p.m."
@@ -148,13 +148,13 @@ scenes:
         goto: s93
 
   - id: s60
-    time: "9:12 p.m."
+    time: "9:15 p.m."
     lines:
       - { text: "The man opens his mouth, closes it again, and starts to laugh." }
       - { speaker: man, text: "All right, you got me. I'm terrible at this. My name's Theo. I used to work up there, before we moved out." }
       - speaker: theo
         text: "Samuel looked after us for years. We never even said thank you. So twelve of us have been planning a surprise since January. The present is for him."
-        simple: "Samuel helped us for years. We never said thank you. So twelve of us have planned a surprise since January. The present is for him."
+        simple: "Samuel helped us for years. We never said thank you. So twelve of us have been planning a surprise since January. The present is for him."
     interactions:
       - id: a1
         kind: choice
@@ -199,7 +199,7 @@ scenes:
       - { text: "Theo disappears with the box. A minute later, you hear the wheels of the cart." }
       - { speaker: samuel, text: "Everything all right? You look like someone with a problem." }
     interactions:
-      - { id: a1, kind: choice, label: "There's a light on upstairs. Could you come with me?", goto: s85 }
+      - { id: a1, kind: choice, label: "There's a light on the third floor. Could you come with me?", goto: s85 }
       - { id: a2, kind: choice, label: "Someone spilled coffee on the third floor.", goto: s85 }
 
   - id: s85

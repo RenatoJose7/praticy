@@ -1,13 +1,17 @@
 import type { Campaign, Stage } from "@praticy/narrative-engine";
 import stage from "../sealed/demo-episode.stage.json" with { type: "json" };
 import pack from "../sealed/pack.json" with { type: "json" };
+import spareKey from "../sealed/spare-key.stage.json" with { type: "json" };
 import type { Exercise, Lesson, Placement } from "./schema.ts";
 
 export type { Exercise, Lesson, Placement } from "./schema.ts";
 /** `placement` vem completo ou vazio: o teste precisa dos três blocos. */
 export type Content = { lessons: Lesson[]; campaigns: Campaign[]; placement: Placement[] };
 
-const stages: Record<string, unknown> = { "demo-episode": stage };
+const stages: Record<string, unknown> = {
+  "demo-episode": stage,
+  "spare-key": spareKey,
+};
 
 const published = (status: string) => status === "pilot" || status === "human_validated";
 export const isDraftLesson = (lesson: Lesson) =>

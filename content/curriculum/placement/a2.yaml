@@ -119,5 +119,11 @@ items:
       - { id: b, text: "Happy with how it went." }
       - { id: c, text: "Sorry that she went." }
     answer: b
-status: draft
-review: { grammar: null, naturalness: null, level: null, human: null }
+status: pilot
+review:
+  {
+    grammar: "Claude (Opus 5.6), 2026-12-30: aprovada",
+    naturalness: "Claude (Opus 5.6), 2026-12-30: aprovada",
+    level: "Claude (Opus 5.6), 2026-12-30: adequado a A2",
+    human: null,
+  }

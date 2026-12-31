@@ -40,7 +40,7 @@ exercises:
     grading: { mode: key, accept: [a] }
     hint_pt: "Have + particípio liga o passado ao agora."
     explain_pt: "Com have lived, a situação continua. Se já tivesse acabado, seria “I lived”."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -59,7 +59,7 @@ exercises:
     grading: { mode: key, accept: [b] }
     hint_pt: "Monday é uma quantidade de tempo ou o começo?"
     explain_pt: "Segunda-feira é quando começou: since Monday."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -77,7 +77,7 @@ exercises:
     grading: { mode: accepted_list, accept: ["for", "I've known her for ten years"] }
     hint_pt: "Ten years é uma quantidade."
     explain_pt: "Quantidade de tempo pede for: for ten years."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -98,7 +98,7 @@ exercises:
       accept: ["I've worked here for two years.", "I've been working here for two years."]
     hint_pt: "São duas mudanças: o verbo e a palavra antes de two years."
     explain_pt: "A ação continua, então I've worked. Two years é quantidade, então for."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -120,12 +120,20 @@ exercises:
         - "How long have you played the piano?"
         - "How long have you been playing?"
         - "How long have you been playing the piano?"
+        - "How long have you played piano?"
+        - "How long have you been playing piano?"
         - "How long have you played it?"
         - "How long have you been playing it?"
     hint_pt: "Comece com How long have you…"
     explain_pt: "How long + have you + particípio. Com been playing, você destaca a atividade; as duas formas servem."
-    status: draft
-    review: { grammar: null, naturalness: null, level: null, human: null }
+    status: pilot
+    review:
+      {
+        grammar: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        naturalness: "Claude (Opus 5.6), 2026-12-30: aprovada",
+        level: "Claude (Opus 5.6), 2026-12-30: adequado a B1",
+        human: null,
+      }
   - id: ex.b1.u02.l01.e06
     type: free_text
     objective: obj.b1.duration-to-present
@@ -139,7 +147,7 @@ exercises:
       accept: ["I'm a designer. I've worked in this area for six years."]
     hint_pt: "Diga o que faz e, depois, I've … for ou since …"
     explain_pt: "Qualquer resposta serve, desde que a duração chegue até hoje."
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",
@@ -161,7 +169,7 @@ transfer:
       accept: ["My back has hurt for three days.", "It has hurt since Monday."]
     hint_pt: "A dor começou antes e continua agora."
     explain_pt: "A mesma ideia da aula, em outro assunto: has hurt for…, ou I've had this pain since…"
-    status: ai_reviewed
+    status: pilot
     review:
       {
         grammar: "GPT-6, 2026-12-29: aprovada",

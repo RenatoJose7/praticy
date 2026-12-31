@@ -1,3 +1,10 @@
+/** Forma de uma capa, em medidas de 0 a 1. Duas ou mais cores viram degradê de cima para baixo. */
+export type Shape = {
+  fill: string[];
+  points?: [number, number][];
+  oval?: [x: number, y: number, rx: number, ry: number];
+  glow?: [x: number, y: number, r: number];
+};
 export type LandscapeOptions = {
   w: number;
   h: number;
@@ -5,6 +12,8 @@ export type LandscapeOptions = {
   blur: number;
   quality: number;
   scene?: "fields" | "lobby" | "trail" | "beach" | "mountains" | "city";
+  /** No lugar de `scene`: a cena pronta, vinda de `covers.ts`. */
+  shapes?: Shape[];
 };
 
 /** Paisagem própria em pontilhismo. Roda no navegador, por isso não usa nada de fora. */
@@ -15,6 +24,7 @@ export function drawLandscape({
   blur,
   quality,
   scene = "fields",
+  shapes = [],
 }: LandscapeOptions): string {
   let seed = 20261229;
   const random = () => {
@@ -353,6 +363,25 @@ export function drawLandscape({
       },
     );
   };
+  for (const { fill, points = [], oval, glow } of shapes) {
+    const [first = "#000"] = fill;
+    const ys = oval ? [oval[1] - oval[3], oval[1] + oval[3]] : points.map((p) => p[1]);
+    g.fillStyle = fill.length > 1 ? vertical(Math.min(...ys), Math.max(...ys), ...fill) : first;
+    if (glow) {
+      const [x, y, r] = [glow[0] * w, glow[1] * h, glow[2] * w];
+      const light = g.createRadialGradient(x, y, 0, x, y, r);
+      light.addColorStop(0, first);
+      // A mesma cor, já transparente: terminar em preto escureceria o céu claro em volta.
+      light.addColorStop(1, first.replace(/\/ [\d.]+\)$/, "/ 0)"));
+      g.fillStyle = light;
+      g.fillRect(0, 0, w, h);
+      continue;
+    }
+    g.beginPath();
+    if (oval) g.ellipse(oval[0] * w, oval[1] * h, oval[2] * w, oval[3] * h, 0, 0, 7);
+    for (const [x, y] of points) g.lineTo(x * w, y * h);
+    g.fill();
+  }
   if (scene === "beach") paintBeach();
   if (scene === "mountains") paintMountains();
   if (scene === "city") paintCity();

@@ -259,13 +259,12 @@ describe("IA desligável", () => {
     const owner = await t.newAccount("dono@example.test");
     const guest = await t.newAccount("visita@example.test");
     await t.db.query("insert into public.user_role values ($1, 'admin')", [owner.id]);
-    await t.db.query("update public.profile set ai_access = 'free_tier' where id = $1", [owner.id]);
     t.deps.ai = createSimulatedProvider({});
     const ai = async (b: typeof owner) =>
       ((await (await b.send("GET", "/me")).json()) as { ai: string }).ai;
-    expect([await ai(owner), await ai(guest)]).toEqual(["on", "not_available"]);
+    expect([await ai(owner), await ai(guest)]).toEqual(["on", "on"]);
     expect((await owner.send("PUT", "/admin/flags/ai_enabled", { value: false })).status).toBe(204);
-    expect(await ai(owner)).toBe("disabled");
+    expect([await ai(owner), await ai(guest)]).toEqual(["disabled", "disabled"]);
     expect((await owner.send("PUT", "/admin/flags/outra", { value: false })).status).toBe(404);
   });
 });
