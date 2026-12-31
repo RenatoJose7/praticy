@@ -1,5 +1,5 @@
 // Gera as imagens da identidade visual. Uso: pnpm art [character|landscape|stage|people|builder|outfits|icon]
-// Uma roupa só: pnpm art outfits pirate. Rápido, para olhar: acrescente --rascunho.
+// Uma roupa só: pnpm art outfits pirate. Uma paisagem só: pnpm art landscape trail-a2. Rápido, para olhar: acrescente --rascunho.
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { FLOOR_W, NEAR, PERSON, PROPS, STAGE } from "../../apps/stories/src/map/layout.ts";
@@ -246,22 +246,27 @@ for (const [part, name, tint] of extras)
     })(),
   );
 if (!only || only === "stage" || only === "people") jobs.push(...stageJobs(only === "people"));
+const TRAIL = { w: 960, h: 1600, dot: 4.4, blur: 0, quality: 0.5 };
 if (!only || only === "landscape")
   for (const [name, options] of Object.entries<LandscapeOptions>({
     "landscape.webp": { w: 900, h: 1150, dot: 4.2, blur: 0, quality: 0.6 },
     "panorama.webp": { w: 1300, h: 480, dot: 3.6, blur: 0, quality: 0.6 },
-    "trail.webp": { w: 640, h: 1280, dot: 3.4, blur: 0, quality: 0.55, scene: "trail" },
+    "trail-a1.webp": { ...TRAIL, scene: "trail" },
+    "trail-a2.webp": { ...TRAIL, scene: "beach" },
+    "trail-b1.webp": { ...TRAIL, scene: "mountains" },
+    "trail-b2.webp": { ...TRAIL, scene: "city" },
     "backdrop.webp": { w: 1280, h: 800, dot: 5, blur: 18, quality: 0.5 },
     "lobby.webp": { w: 1280, h: 640, dot: 3.4, blur: 0, quality: 0.6, scene: "lobby" },
   }))
-    jobs.push(
-      (async () =>
-        save(
-          name === "lobby.webp" ? storyFolder : landscapeFolder,
-          name,
-          await (await page()).evaluate(drawLandscape, options),
-        ))(),
-    );
+    if (!one || one.startsWith("--") || name.startsWith(one))
+      jobs.push(
+        (async () =>
+          save(
+            name === "lobby.webp" ? storyFolder : landscapeFolder,
+            name,
+            await (await page()).evaluate(drawLandscape, options),
+          ))(),
+      );
 if (!only || only === "icon")
   jobs.push(
     (async () => {

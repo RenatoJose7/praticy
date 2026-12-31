@@ -40,15 +40,15 @@ Quatro destinos fixos: Hoje, Curso, Vocabulário, Progresso. No celular, barra i
 
 O motivo aparece só quando há um, em uma linha, com link para a evidência.
 
-**Como está no código (30/12/2026, `apps/academy/src/today.tsx` e `trail.tsx`):** três colunas a partir de 1024 px. Abaixo disso, uma só, na ordem abaixo.
+**Como está no código (30/12/2026, `apps/academy/src/today.tsx` e `trail.tsx`):** três colunas a partir de 1024 px, em até 1792 px de largura. O menu e as laterais ficam parados e só o centro rola; em janela baixa, a lateral que não couber rola sozinha. Abaixo de 1024 px, uma coluna só, na ordem abaixo.
 
 1. **Esquerda, quem estuda:** mascote com a roupa escolhida dentro da roda de XP, nome, etapa, ponto de partida do teste de nível e semana de segunda a domingo, com os dias em que houve estudo ou consulta. Dia vazio não é cobrado. Abaixo, aulas concluídas, histórias terminadas, palavras consultadas e "Amigos", com cadeado e "Ainda não disponível".
 2. **Centro, o que fazer:** convite ao teste de nível, enquanto não for feito nem pulado, e a próxima aula em destaque, com objetivo e motivo.
 3. "Se sobrar tempo": as outras aulas sugeridas.
-4. "Seu caminho": trilha das unidades de A1 ou B1 sobre a paisagem (`trail.webp`, que se repete na vertical). Concluída: verde com sinal de feito. Atual: azul. Prevista: tracejada e não abre. Os nomes estão em `course.ts` e vêm do currículo.
+4. "Seu caminho": trilha das unidades sobre o cenário do nível, que se repete na vertical (`trail-*.webp`): campos no A1, praia no A2, serra no B1 e cidade no B2. Concluída: verde com sinal de feito. Atual: azul. Sem aula: cadeado, e não abre. Nível sem aula também tem cadeado, mas dá para olhar. Os nomes das unidades estão em `course.ts` e vêm do currículo; A2 e B2 ainda não têm unidades planejadas.
 5. **Direita, o resto:** história em andamento.
 6. "Você lembra?": até 6 palavras consultadas nas histórias, com a tradução escondida. Não gera evidência.
-7. "Novidades": as três mais novas de `news.ts`, escritas à mão a cada entrega.
+7. "Novidades": cartão com as três mais novas de `news.ts`, escritas à mão a cada entrega. Cada linha tem ícone e é um link inteiro.
 
 **Tutorial (`tutorial.tsx`):** cinco passos com o mascote, em tela própria. Abre no primeiro acesso à tela Hoje. Terminar ou pular vale para a conta toda, e dá para rever pela Conta.
 

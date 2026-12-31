@@ -108,6 +108,10 @@
 }
 
 @layer base {
+  /* O menu parado no topo não pode cobrir o que recebe o foco. */
+  html {
+    scroll-padding-top: 5rem;
+  }
   body {
     background: var(--bg);
     color: var(--text);

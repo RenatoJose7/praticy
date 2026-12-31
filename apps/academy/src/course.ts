@@ -17,6 +17,8 @@ export const COURSE = {
       ["Um dia com visitante", "Receber alguém por um dia"],
     ],
   },
+  /** Sem unidades planejadas ainda: a trilha aparece trancada. */
+  A2: { name: "Básico (A2)", units: [] },
   B1: {
     name: "Intermediário (B1)",
     units: [
@@ -40,6 +42,7 @@ export const COURSE = {
       ["Defender uma proposta", "Convencer um grupo"],
     ],
   },
+  B2: { name: "Intermediário avançado (B2)", units: [] },
 } as const satisfies Record<
   string,
   { name: string; units: readonly (readonly [string, string])[] }

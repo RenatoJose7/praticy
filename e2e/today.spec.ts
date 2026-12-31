@@ -37,4 +37,37 @@ test("Hoje: três colunas no computador, uma no celular, sem nada por cima de na
     expect(outside).toEqual([]);
     await expectAccessible(page);
   }
+  // Só o centro rola: as laterais e o menu não saem do lugar, nem no fim da página.
+  if (info.project.name === "computador") {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const menu = page.getByRole("navigation", { name: "Aplicações" });
+    const places = async () => [
+      (await boxOf(profile)).y,
+      (await boxOf(news)).y,
+      (await boxOf(menu)).y,
+    ];
+    const before = await places();
+    const center = (await boxOf(next)).y;
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(async () => (await boxOf(next)).y).toBeLessThan(center - 300);
+    expect(await places()).toEqual(before);
+    await page.evaluate(() => scrollTo(0, 0));
+  }
+
+  // Nível sem aula aparece trancado, com cenário, e nada nele abre.
+  const path = page.getByRole("region", { name: "Seu caminho" });
+  for (const name of [
+    "Básico (A2), ainda sem aula",
+    "Intermediário avançado (B2), ainda sem aula",
+  ]) {
+    await path.getByRole("button", { name }).click();
+    await expect(path.getByText("Nível ainda não disponível")).toBeVisible();
+    await expect(path.getByRole("link")).toHaveCount(0);
+    await expectAccessible(page);
+  }
+  await path.getByRole("button", { name: "Do zero (A1)" }).click();
+  await expect(path.getByText("2. Pessoas e família (ainda não disponível)")).toBeVisible();
+
+  await news.getByRole("link", { name: "Avise um erro" }).click();
+  await expect(page).toHaveURL(/\/avisar$/);
 });
